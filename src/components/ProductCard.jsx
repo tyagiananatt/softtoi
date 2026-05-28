@@ -54,12 +54,7 @@ export default function ProductCard({ product, index = 0 }) {
   const handlePreOrder = (e) => {
     e.preventDefault()
     e.stopPropagation()
-    if (!isCustomerAuth) {
-      addToast('Please log in first to pre-order', 'info')
-      navigate('/login')
-      return
-    }
-    addToast('Items that are out of stock usually take some time to ship. You can pre-order now — we will notify you when we ship your product. Thanks for shopping with Softtoi! 🎀', 'info')
+    navigate(`/products/${product._id}`)
   }
 
   const handleAddToCart = (e) => {
