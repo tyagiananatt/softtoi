@@ -12,8 +12,8 @@ const LINKS = [
   { label: 'Keychains', to: '/products?category=keychains' },
   { label: 'Soft Toys', to: '/products?category=soft-toys' },
   { label: 'Flowers', to: '/products?category=flowers' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
+  // { label: 'About', to: '/about' },
+  // { label: 'Contact', to: '/contact' },
 ]
 
 export default function Navbar() {

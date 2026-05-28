@@ -45,15 +45,16 @@ const TESTIMONIALS = [
 ]
 
 // ─── Add / remove URLs here — everything else adapts automatically ────────────
-/*const INSTA_POST_URLS = [
+/*
+const INSTA_POST_URLS = [
   'https://www.instagram.com/p/DXm13kbko2L/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
   'https://www.instagram.com/p/DXmziThEl3e/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
   'https://www.instagram.com/p/DXbD1G0kvbV/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
   'https://www.instagram.com/reel/DXU41OHkuBJ/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
   'https://www.instagram.com/reel/DWR5QOCErjO/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
   'https://www.instagram.com/p/DXm13kbko2L/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
-]*/
-
+]
+*/
 // Particle data — generated once
 const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
   id: i,
@@ -605,7 +606,8 @@ function ReviewCard({ review: r, index = 0 }) {
 
 // ─── Instagram Card ───────────────────────────────────────────────────────────
 // ─── Instagram Card ───────────────────────────────────────────────────────────
-/*function InstagramCard({ url, index }) {
+/*
+function InstagramCard({ url, index }) {
   useEffect(() => {
     if (window.instgrm) {
       window.instgrm.Embeds.process()
@@ -735,6 +737,8 @@ function ReviewCard({ review: r, index = 0 }) {
     </motion.a>
   )
 }*/
+
+
 // ─── Home Page ────────────────────────────────────────────────────────────────
 export default function Home() {
   const [featured, setFeatured] = useState([])
