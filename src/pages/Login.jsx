@@ -186,7 +186,7 @@ export default function Login() {
             <div style={{ marginBottom: '20px' }}>
               <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#7A5C4E', marginBottom: '6px' }}>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h2>
               <p style={{ color: '#9E7B6C', lineHeight: 1.7 }}>
-                  {mode === 'login' ? 'Sign in to manage your profile, orders, saved details, or use your admin username to open the dashboard.' : 'Set up your Softtoi account for faster, prettier shopping.'}
+                  {mode === 'login' ? 'Sign in to manage your profile, orders, and saved details.' : 'Set up your Softtoi account for faster, prettier shopping.'}
               </p>
             </div>
 
@@ -198,7 +198,7 @@ export default function Login() {
 
             <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '14px' }}>
               {mode === 'register' && <Field icon={User} label="Full Name" value={form.fullName} onChange={value => update('fullName', value)} placeholder="Your name" />}
-              <Field icon={Mail} label={mode === 'login' ? 'Email or admin username' : 'Email Address'} type={mode === 'login' ? 'text' : 'email'} value={form.email} onChange={value => update('email', value)} placeholder={mode === 'login' ? 'hello@softtoi.in or admin' : 'hello@softtoi.in'} />
+              <Field icon={Mail} label={mode === 'login' ? 'Email Address' : 'Email Address'} type={mode === 'login' ? 'text' : 'email'} value={form.email} onChange={value => update('email', value)} placeholder="hello@softtoi.in" />
               <Field icon={LockKeyhole} label="Password" type="password" value={form.password} onChange={value => update('password', value)} placeholder="At least 6 characters" />
 
               <button type="submit" className="btn-primary" disabled={loading} style={{ width: '100%', justifyContent: 'center', padding: '14px 20px', marginTop: '4px' }}>

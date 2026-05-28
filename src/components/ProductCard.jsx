@@ -51,6 +51,17 @@ export default function ProductCard({ product, index = 0 }) {
     navigate('/checkout')
   }
 
+  const handlePreOrder = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    if (!isCustomerAuth) {
+      addToast('Please log in first to pre-order', 'info')
+      navigate('/login')
+      return
+    }
+    addToast('Items that are out of stock usually take some time to ship. You can pre-order now — we will notify you when we ship your product. Thanks for shopping with Softtoi! 🎀', 'info')
+  }
+
   const handleAddToCart = (e) => {
     e.preventDefault()
     e.stopPropagation()
@@ -254,20 +265,37 @@ export default function ProductCard({ product, index = 0 }) {
             >
               <ShoppingBag size={12} /> Add
             </button>
-            <button
-              onClick={handleBuyNow}
-              style={{
-                background: 'linear-gradient(135deg, #C44569, #E8607B)',
-                border: 'none', borderRadius: '50px',
-                padding: '8px 0', fontSize: '0.75rem', fontWeight: 700,
-                color: '#fff', cursor: 'pointer', transition: 'all 0.2s',
-                boxShadow: '0 4px 12px rgba(196,69,105,0.28)',
-              }}
-              onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 6px 18px rgba(196,69,105,0.42)' }}
-              onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 4px 12px rgba(196,69,105,0.28)' }}
-            >
-              Buy Now
-            </button>
+            {product.inStock ? (
+              <button
+                onClick={handleBuyNow}
+                style={{
+                  background: 'linear-gradient(135deg, #C44569, #E8607B)',
+                  border: 'none', borderRadius: '50px',
+                  padding: '8px 0', fontSize: '0.75rem', fontWeight: 700,
+                  color: '#fff', cursor: 'pointer', transition: 'all 0.2s',
+                  boxShadow: '0 4px 12px rgba(196,69,105,0.28)',
+                }}
+                onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 6px 18px rgba(196,69,105,0.42)' }}
+                onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 4px 12px rgba(196,69,105,0.28)' }}
+              >
+                Buy Now
+              </button>
+            ) : (
+              <button
+                onClick={handlePreOrder}
+                style={{
+                  background: 'linear-gradient(135deg, #9E7B6C, #C4A696)',
+                  border: 'none', borderRadius: '50px',
+                  padding: '8px 0', fontSize: '0.75rem', fontWeight: 700,
+                  color: '#fff', cursor: 'pointer', transition: 'all 0.2s',
+                  boxShadow: '0 4px 12px rgba(158,123,108,0.28)',
+                }}
+                onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 6px 18px rgba(158,123,108,0.42)' }}
+                onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 4px 12px rgba(158,123,108,0.28)' }}
+              >
+                Pre-order
+              </button>
+            )}
           </div>
         </div>
       </Link>

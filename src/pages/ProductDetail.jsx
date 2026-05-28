@@ -107,6 +107,16 @@ export default function ProductDetail() {
     navigate('/checkout')
   }
 
+  const handlePreOrder = () => {
+    if (!isCustomerAuth) {
+      addToast('Please log in first to pre-order', 'info')
+      navigate('/login')
+      return
+    }
+    addToCart(product, qty)
+    navigate('/checkout')
+  }
+
   const handleWishlist = () => {
     if (!isCustomerAuth) {
       addToast('Please log in first to use your wishlist', 'info')
@@ -326,9 +336,22 @@ export default function ProductDetail() {
                 <button onClick={handleAddToCart} className="btn-secondary" style={{ flex: '1 1 140px', justifyContent: 'center' }}>
                   <ShoppingBag size={16} /> Add to Cart
                 </button>
-                <button onClick={handleBuyNow} className="btn-primary" style={{ flex: '1 1 140px', justifyContent: 'center' }}>
-                  Buy Now
-                </button>
+                {product.inStock ? (
+                  <button onClick={handleBuyNow} className="btn-primary" style={{ flex: '1 1 140px', justifyContent: 'center' }}>
+                    Buy Now
+                  </button>
+                ) : (
+                  <button onClick={handlePreOrder} style={{
+                    flex: '1 1 140px', justifyContent: 'center',
+                    display: 'flex', alignItems: 'center', gap: '6px',
+                    background: 'linear-gradient(135deg, #9E7B6C, #C4A696)',
+                    border: 'none', borderRadius: '50px', padding: '12px 20px',
+                    fontSize: '0.9375rem', fontWeight: 700, color: '#fff', cursor: 'pointer',
+                    boxShadow: '0 4px 14px rgba(158,123,108,0.3)',
+                  }}>
+                    🕐 Pre-order
+                  </button>
+                )}
                 <button onClick={handleWishlist}
                   style={{
                     width: '48px', height: '48px', border: `2px solid ${wishlisted ? '#E8A0B8' : '#EED6C4'}`,
@@ -342,6 +365,20 @@ export default function ProductDetail() {
                   <Share2 size={18} color="#9E7B6C" />
                 </button>
               </div>
+
+              {/* Pre-order notice */}
+              {!product.inStock && (
+                <div style={{
+                  display: 'flex', gap: '10px', alignItems: 'flex-start',
+                  background: 'rgba(158,123,108,0.08)', border: '1px solid rgba(158,123,108,0.2)',
+                  borderRadius: '14px', padding: '14px 16px', marginBottom: '24px',
+                }}>
+                  <span style={{ fontSize: '1.1rem', flexShrink: 0 }}>🕐</span>
+                  <p style={{ margin: 0, fontSize: '0.8375rem', color: '#7A5C4E', lineHeight: 1.7 }}>
+                    Items that are out of stock usually take some time to ship. You can pre-order now — we will notify you when we ship your product. Thanks for shopping with Softtoi! 🎀
+                  </p>
+                </div>
+              )}
 
               {/* Features */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '24px' }}>
