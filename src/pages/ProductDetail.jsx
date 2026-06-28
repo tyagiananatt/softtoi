@@ -80,7 +80,18 @@ export default function ProductDetail() {
     </div>
   )
 
-  const images = [product.image, ...(product.images || [])]
+  const rawImages = [product.image, ...(product.images || [])]
+  // Cloudinary URLs may have transformation segments baked in (e.g. /c_limit,.../f_auto/...)
+  // Strip them so the browser gets a clean deliverable URL
+  const sanitizeCloudinaryUrl = (url) => {
+    if (!url) return url
+    // Match Cloudinary upload URLs with transformation path segments
+    return url.replace(
+      /(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)([^v][^/]*\/)+/,
+      '$1'
+    )
+  }
+  const images = rawImages.map(sanitizeCloudinaryUrl)
   const discount = product.originalPrice ? Math.round((1 - product.price / product.originalPrice) * 100) : null
   const wishlisted = isWishlisted(product._id)
 

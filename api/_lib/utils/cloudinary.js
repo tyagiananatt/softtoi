@@ -19,9 +19,8 @@ async function uploadBase64Image(base64Image, folder = 'softtoi') {
       folder: folder,
       resource_type: 'auto',
       transformation: [
-        { width: 1000, height: 1000, crop: 'limit' }, // max 1000x1000
-        { quality: 'auto:good' }, // auto quality optimization
-        { fetch_format: 'auto' }, // auto format (WebP when supported)
+        { width: 1000, height: 1000, crop: 'limit' },
+        { quality: 'auto:good' },
       ],
     });
     return result.secure_url;
