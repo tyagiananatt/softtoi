@@ -85,7 +85,10 @@ export default function AdminProducts() {
       const res = await api.get(`/products/${p._id}`)
       const full = res.data
       setEditing(full._id)
-      setForm({ name: full.name, description: full.description, price: full.price, originalPrice: full.originalPrice || '', category: full.category, image: full.image, images: full.images || [], badge: full.badge || '', inStock: full.inStock, featured: full.featured, variantGroup: full.variantGroup || '', variantLabel: full.variantLabel || '' })
+      // full.image is the proxy URL (/api/products/:id/image), not the real stored image.
+      // Set image to empty string so we know the admin hasn't changed it yet.
+      // The real image stays in DB untouched unless admin explicitly uploads a new one.
+      setForm({ name: full.name, description: full.description, price: full.price, originalPrice: full.originalPrice || '', category: full.category, image: '', images: full.images || [], badge: full.badge || '', inStock: full.inStock, featured: full.featured, variantGroup: full.variantGroup || '', variantLabel: full.variantLabel || '' })
       setImageUrlInput(''); setCustomCatName(''); setModal(true)
     } catch { addToast('Failed to load product details', 'error') }
   }
@@ -110,14 +113,20 @@ export default function AdminProducts() {
     e.preventDefault()
     setSaving(true)
     try {
-      if (!form.image) { addToast('Please upload at least one photo', 'error'); setSaving(false); return }
+      // For new products, image is required. For edits, empty means "keep existing".
+      if (!editing && !form.image) { addToast('Please upload at least one photo', 'error'); setSaving(false); return }
       // Guard: if category is still __custom__ (user didn't finish creating), block save
       if (!form.category || form.category === '__custom__') {
         addToast('Please create or select a valid category first', 'error'); setSaving(false); return
       }
       const data = { ...form, price: Number(form.price), originalPrice: form.originalPrice ? Number(form.originalPrice) : undefined }
-      if (editing) await api.put(`/products/${editing}`, data, adminRequestConfig)
-      else await api.post('/products', data, adminRequestConfig)
+      if (editing) {
+        // Don't overwrite the stored image if admin didn't upload a new one
+        if (!data.image) delete data.image
+        await api.put(`/products/${editing}`, data, adminRequestConfig)
+      } else {
+        await api.post('/products', data, adminRequestConfig)
+      }
       addToast(editing ? 'Product updated!' : 'Product created!', 'success')
       setModal(false); fetch()
     } catch { addToast('Failed to save product', 'error') }
@@ -422,6 +431,13 @@ export default function AdminProducts() {
                   </div>
                   <input type="file" accept="image/*" multiple onChange={handleImageUpload} style={{ display: 'none' }} />
                 </label>
+                {/* When editing, show a note that existing image is preserved if no new one uploaded */}
+                {editing && !form.image && (form.images || []).length === 0 && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '10px', padding: '10px 14px', background: 'rgba(22,163,74,0.07)', border: '1px solid rgba(22,163,74,0.2)', borderRadius: '10px' }}>
+                    <span style={{ fontSize: '1rem' }}>🖼️</span>
+                    <span style={{ fontSize: '0.78rem', color: '#15803d', fontWeight: 600 }}>Current image kept — upload a new photo above to replace it</span>
+                  </div>
+                )}
                 {[form.image, ...(form.images || [])].filter(Boolean).length > 0 && (
                   <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '12px' }}>
                     {[form.image, ...(form.images || [])].filter(Boolean).map((img, i) => (
