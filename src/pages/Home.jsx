@@ -8,6 +8,7 @@ import CategoryCard from '../components/CategoryCard'
 import LoadingQuote from '../components/LoadingQuote'
 import KeychainCarousel from '../components/KeychainCarousel'
 import BouquetGarden from '../components/BouquetGarden'
+import AdCarousel from '../components/AdCarousel'
 import api from '../utils/api'
 
 const FEATURES = [
@@ -750,6 +751,7 @@ export default function Home() {
   const [apiError, setApiError] = useState(null)
   const [recentReviews, setRecentReviews] = useState([])
   const [reviewsLoading, setReviewsLoading] = useState(true)
+  const [ads, setAds] = useState([])
 
   useEffect(() => {
     Promise.all([
@@ -776,8 +778,15 @@ export default function Home() {
       .finally(() => setReviewsLoading(false))
   }, [])
 
+  useEffect(() => {
+    api.get('/ads?active=true')
+      .then(r => setAds(r.data))
+      .catch(() => setAds([]))
+  }, [])
+
   return (
     <div>
+      <AdCarousel ads={ads} />
 
       {/* ═══ HERO ═══ */}
       <section style={{
