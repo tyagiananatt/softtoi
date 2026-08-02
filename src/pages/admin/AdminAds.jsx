@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Plus, Edit2, Trash2, Image as ImageIcon, Link2, Eye, EyeOff } from 'lucide-react';
+import { Plus, Edit2, Trash2, Image as ImageIcon, Link2, Eye, EyeOff, Upload, X } from 'lucide-react';
 import { AdminLayout } from './Dashboard';
 import { useToast } from '../../context/ToastContext';
 import api, { adminRequestConfig } from '../../utils/api';
 
 const EMPTY = { title: '', image: '', link: '', isActive: true, order: 0 };
+const IMAGE_DIMENSIONS = { recommended: '1920 × 1080px', mobile: '800 × 450px', desktop: '1200 × 675px', ratio: '16:9' };
 
 export default function AdminAds() {
   const [ads, setAds] = useState([]);
@@ -14,6 +15,9 @@ export default function AdminAds() {
   const [form, setForm] = useState(EMPTY);
   const [saving, setSaving] = useState(false);
   const [deleteId, setDeleteId] = useState(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
+  const [imagePreview, setImagePreview] = useState(null);
   const { addToast } = useToast();
 
   const fetchAds = () => {
@@ -31,6 +35,7 @@ export default function AdminAds() {
   const openAdd = () => {
     setEditingId(null);
     setForm(EMPTY);
+    setImagePreview(null);
     setModalOpen(true);
   };
 
@@ -43,6 +48,7 @@ export default function AdminAds() {
       isActive: ad.isActive !== false,
       order: ad.order || 0,
     });
+    setImagePreview(ad.image || null);
     setModalOpen(true);
   };
 
@@ -82,26 +88,67 @@ export default function AdminAds() {
     }
   };
 
-  const handleImageUpload = async (e) => {
-    const files = Array.from(e.target.files || []);
-    e.target.value = '';
-
-    for (const file of files) {
-      try {
-        const base64 = await new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onload = (ev) => resolve(ev.target.result);
-          reader.readAsDataURL(file);
-        });
-
-        addToast('Uploading image...', 'info');
-        const response = await api.post('/upload', { image: base64, folder: 'softtoi/ads' });
-        setForm((f) => ({ ...f, image: response.data.url }));
-        addToast('Image uploaded', 'success');
-      } catch (error) {
-        addToast(error.response?.data?.message || 'Failed to upload image', 'error');
-      }
+  const processFile = async (file) => {
+    if (!file.type.startsWith('image/')) {
+      addToast('Please upload an image file', 'error');
+      return;
     }
+
+    if (file.size > 5 * 1024 * 1024) {
+      addToast('Image must be smaller than 5MB', 'error');
+      return;
+    }
+
+    setUploadingImage(true);
+    try {
+      // Show preview
+      const reader = new FileReader();
+      reader.onload = (e) => setImagePreview(e.target.result);
+      reader.readAsDataURL(file);
+
+      // Upload
+      const base64 = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => resolve(ev.target.result);
+        reader.readAsDataURL(file);
+      });
+
+      addToast('Uploading image...', 'info');
+      const response = await api.post('/upload', { image: base64, folder: 'softtoi/ads' });
+      setForm((f) => ({ ...f, image: response.data.url }));
+      addToast('Image uploaded successfully!', 'success');
+    } catch (error) {
+      addToast(error.response?.data?.message || 'Failed to upload image', 'error');
+      setImagePreview(null);
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (file) processFile(file);
+  };
+
+  const handleDrag = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === 'dragenter' || e.type === 'dragover') setDragActive(true);
+    else setDragActive(false);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+    const file = e.dataTransfer?.files?.[0];
+    if (file) processFile(file);
+  };
+
+  const removeImage = () => {
+    setForm((f) => ({ ...f, image: '' }));
+    setImagePreview(null);
   };
 
   return (
@@ -115,7 +162,7 @@ export default function AdminAds() {
 
       {loading ? (
         <div style={{ display: 'grid', gap: '16px' }}>
-          {[1,2,3].map((i) => <div key={i} className="skeleton" style={{ height: '120px', borderRadius: '16px' }} />)}
+          {[1, 2, 3].map((i) => <div key={i} className="skeleton" style={{ height: '120px', borderRadius: '16px' }} />)}
         </div>
       ) : ads.length === 0 ? (
         <div style={{ background: '#fff', borderRadius: '16px', padding: '28px', textAlign: 'center', color: '#9E7B6C', border: '1px solid rgba(248,200,220,0.2)' }}>
@@ -130,16 +177,61 @@ export default function AdminAds() {
                 <div style={{ flex: 1, minWidth: '220px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
                     <span style={{ fontWeight: 800, color: '#7A5C4E' }}>{ad.title || 'Untitled ad'}</span>
-                    <span style={{ fontSize: '0.7rem', padding: '4px 8px', borderRadius: '999px', background: ad.isActive ? 'rgba(34,197,94,0.12)' : 'rgba(107,91,246,0.1)', color: ad.isActive ? '#15803d' : '#6B5CF6', fontWeight: 700 }}>
-                      {ad.isActive ? 'Active' : 'Hidden'}
+                    <span style={{ fontSize: '0.7rem', padding: '4px 8px', borderRadius: '999px', background: ad.isActive ? 'rgba(34,197,94,0.12)' : 'rgba(107,91,246,0.1)', color: ad.isActive ? '#22c55e' : '#6b5cf6' }}>
+                      {ad.isActive ? '✓ Active' : '✗ Hidden'}
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: '#9E7B6C', marginBottom: '8px' }}>{ad.link ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><Link2 size={13} /> {ad.link}</span> : 'No link set'}</div>
+                  <div style={{ fontSize: '0.82rem', color: '#9E7B6C', marginBottom: '8px' }}>
+                    {ad.link ? (
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        <Link2 size={13} />
+                        <a href={ad.link} target="_blank" rel="noreferrer" style={{ color: '#C44569', textDecoration: 'none' }}>
+                          {ad.link.substring(0, 40)}...
+                        </a>
+                      </span>
+                    ) : (
+                      'No link'
+                    )}
+                  </div>
                   <div style={{ fontSize: '0.78rem', color: '#B48C78' }}>Order: {ad.order || 0}</div>
                 </div>
                 <div style={{ display: 'flex', gap: '8px', marginLeft: 'auto', alignItems: 'center' }}>
-                  <button onClick={() => openEdit(ad)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '38px', height: '38px', borderRadius: '10px', border: '1px solid #EED6C4', background: '#fff', cursor: 'pointer' }}><Edit2 size={15} color="#7A5C4E" /></button>
-                  <button onClick={() => setDeleteId(ad._id)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '38px', height: '38px', borderRadius: '10px', border: '1px solid #F8C8DC', background: '#fff', cursor: 'pointer' }}><Trash2 size={15} color="#C44569" /></button>
+                  <button
+                    onClick={() => openEdit(ad)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: '38px',
+                      height: '38px',
+                      borderRadius: '10px',
+                      border: '1px solid rgba(196,69,105,0.2)',
+                      background: '#FFF6EC',
+                      cursor: 'pointer',
+                      color: '#C44569',
+                    }}
+                    title="Edit ad"
+                  >
+                    <Edit2 size={16} />
+                  </button>
+                  <button
+                    onClick={() => setDeleteId(ad._id)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: '38px',
+                      height: '38px',
+                      borderRadius: '10px',
+                      border: '1px solid rgba(196,69,105,0.2)',
+                      background: '#FFF6EC',
+                      cursor: 'pointer',
+                      color: '#E85D75',
+                    }}
+                    title="Delete ad"
+                  >
+                    <Trash2 size={16} />
+                  </button>
                 </div>
               </div>
             </div>
@@ -147,63 +239,225 @@ export default function AdminAds() {
         </div>
       )}
 
+      {/* ═══ ADD/EDIT MODAL ═══ */}
       {modalOpen && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(26,10,5,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', zIndex: 1200 }}>
-          <div style={{ width: '100%', maxWidth: '620px', background: '#fff', borderRadius: '20px', padding: '24px', boxShadow: '0 20px 60px rgba(0,0,0,0.16)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#7A5C4E' }}>{editingId ? 'Edit ad' : 'Add ad'}</h3>
-              <button onClick={() => setModalOpen(false)} style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: '#9E7B6C' }}>Close</button>
+          <div style={{ width: '100%', maxWidth: '680px', background: '#fff', borderRadius: '20px', padding: '28px', boxShadow: '0 20px 60px rgba(0,0,0,0.16)', maxHeight: '90vh', overflowY: 'auto' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#7A5C4E' }}>{editingId ? '✏️ Edit Ad' : '➕ Create New Ad'}</h3>
+              <button
+                onClick={() => setModalOpen(false)}
+                style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: '#9E7B6C', fontSize: '1.5rem' }}
+              >
+                ×
+              </button>
             </div>
-            <form onSubmit={handleSave} style={{ display: 'grid', gap: '14px' }}>
+
+            <form onSubmit={handleSave} style={{ display: 'grid', gap: '18px' }}>
+              {/* Title */}
               <div>
-                <label style={{ display: 'block', marginBottom: '6px', fontWeight: 700, color: '#7A5C4E' }}>Title</label>
-                <input className="form-input" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="Summer sale" />
+                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: '#7A5C4E' }}>Ad Title</label>
+                <input
+                  className="form-input"
+                  value={form.title}
+                  onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
+                  placeholder="e.g., Summer Sale 2024"
+                />
               </div>
 
+              {/* Image Upload Section */}
               <div>
-                <label style={{ display: 'block', marginBottom: '6px', fontWeight: 700, color: '#7A5C4E' }}>Image</label>
-                <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
-                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 14px', borderRadius: '10px', border: '1px solid #EED6C4', background: '#FFF6EC', color: '#7A5C4E', cursor: 'pointer', fontWeight: 600 }}>
-                    <ImageIcon size={15} /> Upload image
-                    <input type="file" accept="image/*" onChange={handleImageUpload} hidden />
-                  </label>
-                  {form.image && <img src={form.image} alt="Preview" style={{ width: '88px', height: '56px', objectFit: 'cover', borderRadius: '10px', border: '1px solid rgba(248,200,220,0.2)' }} />}
+                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: '#7A5C4E' }}>
+                  Ad Image <span style={{ color: '#C44569' }}>*</span>
+                </label>
+
+                {/* Dimension Guidelines */}
+                <div style={{
+                  background: '#F8F6F2',
+                  border: '1px solid rgba(196,69,105,0.08)',
+                  borderRadius: '12px',
+                  padding: '12px 14px',
+                  marginBottom: '12px',
+                  fontSize: '0.8rem',
+                  color: '#7A5C4E'
+                }}>
+                  <div style={{ fontWeight: 700, marginBottom: '6px' }}>📐 Recommended Dimensions:</div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
+                    <div>Mobile: {IMAGE_DIMENSIONS.mobile}</div>
+                    <div>Desktop: {IMAGE_DIMENSIONS.desktop}</div>
+                    <div>Optimal: {IMAGE_DIMENSIONS.recommended}</div>
+                    <div>Ratio: {IMAGE_DIMENSIONS.ratio}</div>
+                  </div>
+                </div>
+
+                {/* Drag & Drop Upload Area */}
+                {!form.image && (
+                  <div
+                    onDragEnter={handleDrag}
+                    onDragLeave={handleDrag}
+                    onDragOver={handleDrag}
+                    onDrop={handleDrop}
+                    style={{
+                      border: dragActive ? '2px dashed #C44569' : '2px dashed #EED6C4',
+                      borderRadius: '14px',
+                      padding: '28px',
+                      textAlign: 'center',
+                      background: dragActive ? 'rgba(196,69,105,0.05)' : '#FFF6EC',
+                      cursor: 'pointer',
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    <label style={{ cursor: 'pointer', display: 'block' }}>
+                      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
+                        <Upload size={32} color="#C44569" />
+                      </div>
+                      <div style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '4px' }}>
+                        {dragActive ? 'Drop image here' : 'Drag and drop or click to upload'}
+                      </div>
+                      <div style={{ fontSize: '0.85rem', color: '#9E7B6C' }}>PNG, JPG, WebP • Max 5MB</div>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageUpload}
+                        hidden
+                        disabled={uploadingImage}
+                      />
+                    </label>
+                  </div>
+                )}
+
+                {/* Image Preview */}
+                {(form.image || imagePreview) && (
+                  <div style={{ marginTop: '12px', position: 'relative' }}>
+                    <div style={{ borderRadius: '12px', overflow: 'hidden', background: '#FFF6EC', maxHeight: '300px' }}>
+                      <img
+                        src={form.image || imagePreview}
+                        alt="Preview"
+                        style={{ width: '100%', height: 'auto', display: 'block' }}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={removeImage}
+                      disabled={uploadingImage}
+                      style={{
+                        position: 'absolute',
+                        top: '8px',
+                        right: '8px',
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '50%',
+                        background: 'rgba(26,10,5,0.7)',
+                        border: 'none',
+                        color: '#fff',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <X size={16} />
+                    </button>
+                    {uploadingImage && (
+                      <div style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: 'rgba(26,10,5,0.4)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        borderRadius: '12px',
+                      }}>
+                        <div style={{ color: '#fff', fontSize: '0.9rem', fontWeight: 700 }}>⏳ Uploading...</div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Link */}
+              <div>
+                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: '#7A5C4E' }}>Link (optional)</label>
+                <input
+                  className="form-input"
+                  value={form.link}
+                  onChange={(e) => setForm((f) => ({ ...f, link: e.target.value }))}
+                  placeholder="https://example.com"
+                />
+                <div style={{ fontSize: '0.75rem', color: '#9E7B6C', marginTop: '4px' }}>
+                  Leave blank to show image without a link
                 </div>
               </div>
 
-              <div>
-                <label style={{ display: 'block', marginBottom: '6px', fontWeight: 700, color: '#7A5C4E' }}>Link (optional)</label>
-                <input className="form-input" value={form.link} onChange={(e) => setForm((f) => ({ ...f, link: e.target.value }))} placeholder="https://example.com" />
-              </div>
-
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#7A5C4E', fontWeight: 600 }}>
-                  <input type="checkbox" checked={form.isActive} onChange={(e) => setForm((f) => ({ ...f, isActive: e.target.checked }))} />
+              {/* Active Status & Order */}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#7A5C4E', fontWeight: 600, cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={form.isActive}
+                    onChange={(e) => setForm((f) => ({ ...f, isActive: e.target.checked }))}
+                    style={{ width: '16px', height: '16px', cursor: 'pointer' }}
+                  />
                   Show on homepage
                 </label>
-                <div style={{ flex: 1, minWidth: '140px' }}>
-                  <label style={{ display: 'block', marginBottom: '6px', fontWeight: 700, color: '#7A5C4E' }}>Order</label>
-                  <input className="form-input" type="number" value={form.order} onChange={(e) => setForm((f) => ({ ...f, order: Number(e.target.value) || 0 }))} />
+                <div>
+                  <label style={{ display: 'block', marginBottom: '6px', fontWeight: 700, color: '#7A5C4E' }}>Display Order</label>
+                  <input
+                    className="form-input"
+                    type="number"
+                    value={form.order}
+                    onChange={(e) => setForm((f) => ({ ...f, order: Number(e.target.value) || 0 }))}
+                  />
                 </div>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '6px' }}>
-                <button type="button" onClick={() => setModalOpen(false)} className="btn-secondary" style={{ padding: '10px 16px' }}>Cancel</button>
-                <button type="submit" className="btn-primary" disabled={saving} style={{ padding: '10px 16px' }}>{saving ? 'Saving...' : 'Save ad'}</button>
+              {/* Action Buttons */}
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '10px', paddingTop: '14px', borderTop: '1px solid rgba(196,69,105,0.1)' }}>
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  className="btn-secondary"
+                  style={{ padding: '11px 18px' }}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn-primary"
+                  disabled={saving || uploadingImage || !form.image}
+                  style={{ padding: '11px 18px', opacity: !form.image ? 0.5 : 1 }}
+                >
+                  {saving ? '⏳ Saving...' : editingId ? '💾 Update Ad' : '✨ Create Ad'}
+                </button>
               </div>
             </form>
           </div>
         </div>
       )}
 
+      {/* ═══ DELETE CONFIRMATION ═══ */}
       {deleteId && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(26,10,5,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', zIndex: 1300 }}>
-          <div style={{ background: '#fff', borderRadius: '16px', padding: '20px', width: '100%', maxWidth: '420px' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#7A5C4E', marginBottom: '8px' }}>Delete ad?</h3>
-            <p style={{ color: '#9E7B6C', marginBottom: '16px' }}>This will remove the ad banner from the homepage.</p>
+          <div style={{ background: '#fff', borderRadius: '16px', padding: '24px', width: '100%', maxWidth: '420px', boxShadow: '0 10px 40px rgba(0,0,0,0.12)' }}>
+            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#7A5C4E', marginBottom: '8px' }}>🗑️ Delete Ad?</h3>
+            <p style={{ color: '#9E7B6C', marginBottom: '20px', lineHeight: 1.5 }}>
+              This will permanently remove the ad banner from the homepage. This action cannot be undone.
+            </p>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
-              <button onClick={() => setDeleteId(null)} className="btn-secondary" style={{ padding: '10px 14px' }}>Cancel</button>
-              <button onClick={handleDelete} className="btn-primary" style={{ padding: '10px 14px', background: '#C44569' }}>Delete</button>
+              <button
+                onClick={() => setDeleteId(null)}
+                className="btn-secondary"
+                style={{ padding: '10px 14px' }}
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleDelete}
+                className="btn-primary"
+                style={{ padding: '10px 14px', background: '#C44569' }}
+              >
+                Delete
+              </button>
             </div>
           </div>
         </div>
