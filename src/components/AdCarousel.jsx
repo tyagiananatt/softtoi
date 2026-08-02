@@ -18,33 +18,133 @@ export default function AdCarousel({ ads = [] }) {
   const activeAd = normalizedAds[activeIndex];
 
   return (
-    <section style={{ padding: '20px 1.5rem 0', background: 'linear-gradient(180deg, #fff 0%, #fff7fa 100%)' }}>
-      <div className="page-container" style={{ width: '100%' }}>
-        <div style={{ position: 'relative', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 24px 70px rgba(196,69,105,0.12)', border: '1px solid rgba(196,69,105,0.12)' }}>
+    <section style={{
+      padding: '16px 0',
+      background: '#fff',
+      width: '100%',
+      marginTop: '8px',
+    }}>
+      {/* Full-width container - NO page-container constraint */}
+      <div style={{ width: '100%', paddingRight: 0, paddingLeft: 0 }}>
+        <div style={{
+          position: 'relative',
+          borderRadius: 0,
+          overflow: 'hidden',
+          boxShadow: 'none',
+          border: 'none',
+          width: '100%',
+        }}>
           {activeAd.link ? (
-            <a href={activeAd.link} target="_blank" rel="noreferrer" style={{ display: 'block', textDecoration: 'none' }}>
-              <img src={activeAd.image} alt={activeAd.title || 'Advertisement'} style={{ width: '100%', height: 'clamp(180px, 32vw, 320px)', objectFit: 'cover', display: 'block' }} />
+            <a
+              href={activeAd.link}
+              target="_blank"
+              rel="noreferrer"
+              style={{ display: 'block', textDecoration: 'none' }}
+            >
+              <img
+                src={activeAd.image}
+                alt={activeAd.title || 'Advertisement'}
+                style={{
+                  width: '100%',
+                  height: 'clamp(120px, 25vw, 300px)',
+                  objectFit: 'cover',
+                  display: 'block',
+                }}
+              />
             </a>
           ) : (
-            <img src={activeAd.image} alt={activeAd.title || 'Advertisement'} style={{ width: '100%', height: 'clamp(180px, 32vw, 320px)', objectFit: 'cover', display: 'block' }} />
+            <img
+              src={activeAd.image}
+              alt={activeAd.title || 'Advertisement'}
+              style={{
+                width: '100%',
+                height: 'clamp(120px, 25vw, 300px)',
+                objectFit: 'cover',
+                display: 'block',
+              }}
+            />
           )}
 
+          {/* Overlay with gradient for text readability */}
           {(activeAd.title || normalizedAds.length > 1) && (
-            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.5) 100%)', display: 'flex', alignItems: 'flex-end' }}>
-              <div style={{ width: '100%', padding: '24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
-                <div>
-                  {activeAd.title && <div style={{ fontSize: 'clamp(1rem, 2vw, 1.25rem)', fontWeight: 800, color: '#fff' }}>{activeAd.title}</div>}
-                  {activeAd.link && <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.82)', marginTop: '4px' }}>Tap to open</div>}
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.3) 100%)',
+                display: 'flex',
+                alignItems: 'flex-end',
+              }}
+            >
+              <div
+                style={{
+                  width: '100%',
+                  padding: 'clamp(16px, 3vw, 24px)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  paddingLeft: 'clamp(16px, 5vw, 40px)',
+                  paddingRight: 'clamp(16px, 5vw, 40px)',
+                }}
+              >
+                {/* Left: Title and subtitle */}
+                <div style={{ minWidth: 0 }}>
+                  {activeAd.title && (
+                    <div
+                      style={{
+                        fontSize: 'clamp(0.9rem, 2vw, 1.2rem)',
+                        fontWeight: 800,
+                        color: '#fff',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                      }}
+                    >
+                      {activeAd.title}
+                    </div>
+                  )}
+                  {activeAd.link && (
+                    <div
+                      style={{
+                        fontSize: 'clamp(0.7rem, 1.5vw, 0.8rem)',
+                        color: 'rgba(255,255,255,0.75)',
+                        marginTop: '3px',
+                      }}
+                    >
+                      Tap to explore →
+                    </div>
+                  )}
                 </div>
 
+                {/* Right: Navigation dots */}
                 {normalizedAds.length > 1 && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      flexShrink: 0,
+                    }}
+                  >
                     {normalizedAds.map((ad, idx) => (
                       <button
                         key={ad._id || `${ad.image}-${idx}`}
                         onClick={() => setActiveIndex(idx)}
                         aria-label={`Show ad ${idx + 1}`}
-                        style={{ width: '10px', height: '10px', borderRadius: '50%', border: 'none', background: idx === activeIndex ? '#fff' : 'rgba(255,255,255,0.45)', cursor: 'pointer', padding: 0 }}
+                        style={{
+                          width: '8px',
+                          height: '8px',
+                          borderRadius: '50%',
+                          border: 'none',
+                          background:
+                            idx === activeIndex
+                              ? '#fff'
+                              : 'rgba(255,255,255,0.4)',
+                          cursor: 'pointer',
+                          padding: 0,
+                          transition: 'all 0.2s ease',
+                        }}
                       />
                     ))}
                   </div>
