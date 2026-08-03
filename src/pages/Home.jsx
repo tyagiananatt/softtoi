@@ -786,7 +786,10 @@ export default function Home() {
 
   return (
     <div>
-      <AdCarousel ads={ads} />
+      {/* ═══ AD BANNER (sits between fixed navbar and hero) ═══ */}
+      <section style={{ paddingTop: '70px', width: '100%' }}>
+        <AdCarousel ads={ads} />
+      </section>
 
       {/* ═══ HERO ═══ */}
       <section style={{
