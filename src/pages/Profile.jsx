@@ -542,7 +542,7 @@ export default function Profile() {
 
       <style>{`
         .profile-stat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 28px; }
-        .profile-tabs { display: flex; gap: 6px; background: #fff; border-radius: 16px; padding: 6px; border: 1px solid rgba(196,69,105,0.1); margin-bottom: 24px; width: 100%; }
+        .profile-tabs { display: flex; gap: 6px; background: #fff; border-radius: 16px; padding: 6px; border: 1px solid rgba(196,69,105,0.1); margin-bottom: 24px; width: 100%; flex-wrap: nowrap; }
         .profile-tab-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 12px; border-radius: 12px; border: none; cursor: pointer; font-weight: 700; font-size: 0.82rem; transition: all 0.2s; white-space: nowrap; }
         .profile-hero-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
         .profile-address-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -552,11 +552,11 @@ export default function Profile() {
           .profile-stat-grid > div > div:first-child { width: 28px !important; height: 28px !important; margin-bottom: 6px !important; }
           .profile-stat-grid > div > div:nth-child(2) { font-size: 1rem !important; }
           .profile-stat-grid > div > div:nth-child(3) { font-size: 0.65rem !important; }
-          .profile-tabs { gap: 4px; padding: 4px; }
-          .profile-tab-btn { padding: 8px 6px !important; font-size: 0.72rem !important; gap: 4px !important; }
+          .profile-tabs { gap: 6px; padding: 6px; flex-wrap: wrap; }
+          .profile-tab-btn { padding: 10px 6px !important; font-size: 0.75rem !important; gap: 4px !important; flex: 1 1 calc(50% - 6px) !important; }
           .profile-hero-row { flex-direction: column; align-items: flex-start; gap: 12px; }
           .profile-address-grid { grid-template-columns: 1fr !important; }
-          .profile-settings-box { padding: 18px !important; max-width: 100% !important; }
+          .profile-settings-box { padding: 18px !important; max-width: 100% !important; box-sizing: border-box !important; }
           .profile-order-meta { flex-direction: column !important; gap: 8px !important; }
           .profile-order-meta > div:last-child { text-align: left !important; }
         }

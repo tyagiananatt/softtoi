@@ -13,19 +13,19 @@ import api from '../utils/api'
 
 const FEATURES = [
   {
-    icon: Gift, title: 'Handmade with Love', desc: 'Every piece crafted by skilled artisans with passion and care.',
+    icon: Gift, title: 'Handmade with Love',
     color: '#FDE8F0', iconColor: '#C44569',
   },
   {
-    icon: Truck, title: 'Free Delivery on Campus', desc: 'Inside LPU campus delivery is free. Outside campus: ₹39 flat charge.',
+    icon: Truck, title: 'Free Delivery on Campus',
     color: '#FFF6EC', iconColor: '#D4956B',
   },
   {
-    icon: Shield, title: 'Quality Assured', desc: 'Each product passes our strict quality standards.',
+    icon: Shield, title: 'Quality Assured',
     color: '#F0F0FF', iconColor: '#6B5CF6',
   },
   {
-    icon: Zap, title: '4.8★ Rated Store', desc: 'Trusted by hundreds of happy customers across India.',
+    icon: Zap, title: '4.8★ Rated Store',
     color: '#FFFBEB', iconColor: '#D97706',
   },
 ]
@@ -1004,27 +1004,38 @@ export default function Home() {
       {keychains.length > 0 && <KeychainCarousel products={keychains} />}
 
       {/* ═══ FEATURE STRIP ═══ */}
-      <section style={{ background: '#fff', borderTop: '1px solid rgba(196,69,105,0.08)', borderBottom: '1px solid rgba(196,69,105,0.08)', padding: '16px 0' }}>
-        <div className="page-container">
-          <div className="feature-strip-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0' }}>
+      <section style={{ padding: 'clamp(32px, 5vw, 56px) 0', background: 'linear-gradient(180deg, #fff, #fffafb)', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '100%', height: '100%', background: 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(248,200,220,0.15) 50%, rgba(255,255,255,0) 100%)', pointerEvents: 'none', zIndex: 0 }} />
+        
+        <div className="page-container" style={{ position: 'relative', zIndex: 1 }}>
+          <div className="feature-strip-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
             {FEATURES.map((f, i) => (
               <AnimatedSection key={f.title} delay={i * 0.08}>
-                <div className="feature-strip-item" style={{
-                  display: 'flex', gap: '16px', alignItems: 'flex-start',
-                  padding: '32px 24px',
-                  borderRight: i < FEATURES.length - 1 ? '1px solid rgba(196,69,105,0.08)' : 'none',
-                }}>
+                <motion.div
+                  whileHover={{ y: -4, boxShadow: '0 12px 32px rgba(196,69,105,0.12)', borderColor: 'rgba(196,69,105,0.18)' }}
+                  transition={{ duration: 0.3 }}
+                  style={{
+                    display: 'flex', gap: '16px', alignItems: 'center', justifyContent: 'center',
+                    padding: '24px',
+                    background: 'rgba(255, 255, 255, 0.85)',
+                    backdropFilter: 'blur(12px)',
+                    border: '1px solid rgba(196,69,105,0.08)',
+                    borderRadius: '24px',
+                    boxShadow: '0 8px 24px rgba(196,69,105,0.05)',
+                    cursor: 'default',
+                  }}
+                >
                   <div style={{
-                    width: '50px', height: '50px', borderRadius: '14px',
+                    width: '48px', height: '48px', borderRadius: '16px',
                     background: f.color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                    boxShadow: `0 4px 12px ${f.iconColor}20`,
                   }}>
                     <f.icon size={22} color={f.iconColor} />
                   </div>
-                  <div>
-                    <div className="feature-title" style={{ fontWeight: 700, color: '#1A0A05', marginBottom: '4px', fontSize: '0.9375rem' }}>{f.title}</div>
-                    <div className="feature-desc" style={{ fontSize: '0.8rem', color: '#8B6655', lineHeight: 1.6 }}>{f.desc}</div>
+                  <div className="feature-title" style={{ fontWeight: 800, color: '#1A0A05', fontSize: '1.05rem', letterSpacing: '-0.01em' }}>
+                    {f.title}
                   </div>
-                </div>
+                </motion.div>
               </AnimatedSection>
             ))}
           </div>
