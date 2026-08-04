@@ -554,7 +554,17 @@ body {
 
 /* Section spacing */
 .section { padding: 96px 0; }
-@media (max-width: 768px) { .section { padding: 64px 0; } }
+@media (max-width: 768px) { .section { padding: 40px 0; } }
+
+/* Home page sections — reduce excessive padding on mobile */
+@media (max-width: 640px) {
+  /* Any section with inline padding using clamp will already shrink.
+     This catches any remaining fixed-padding sections */
+  main section, div > section {
+    padding-top: max(28px, min(5vw, 48px));
+    padding-bottom: max(28px, min(5vw, 48px));
+  }
+}
 
 /* Rating stars */
 .stars { color: #F59E0B; }
@@ -714,5 +724,72 @@ body {
 
   .navbar-mobile-actions {
     grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* ═══ Footer mobile optimisation ═══ */
+@media (max-width: 640px) {
+
+  /* Newsletter section — tighter */
+  .site-footer .footer-newsletter {
+    padding: 28px 0 !important;
+  }
+  .site-footer .footer-newsletter h3 {
+    font-size: 1.2rem !important;
+  }
+  .site-footer .footer-newsletter p {
+    font-size: 0.8rem !important;
+    margin-bottom: 16px !important;
+  }
+
+  /* Main columns grid → 2-col on mobile */
+  .footer-col-content > div {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 24px 16px !important;
+  }
+
+  /* Reduce padding in the columns section */
+  .footer-col-content {
+    padding: 28px 1rem 32px !important;
+  }
+
+  /* Brand col spans full width on mobile */
+  .footer-col-content > div > div:first-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Brand description shorter */
+  .footer-col-content > div > div:first-child p {
+    font-size: 0.78rem !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* Column headings */
+  .footer-col-content h4 {
+    font-size: 0.8rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  /* Links */
+  .footer-col-content a[style] {
+    font-size: 0.78rem !important;
+    margin-bottom: 7px !important;
+  }
+
+  /* Contact items */
+  .footer-col-content span[style] {
+    font-size: 0.78rem !important;
+  }
+
+  /* Bottom bar */
+  .site-footer .footer-bottom {
+    padding: 14px 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 4px !important;
+    text-align: center !important;
+  }
+  .site-footer .footer-bottom span {
+    font-size: 0.72rem !important;
   }
 }

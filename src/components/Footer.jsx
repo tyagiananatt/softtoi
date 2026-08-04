@@ -370,7 +370,7 @@ export default function Footer() {
       `}</style>
 
       {/* Newsletter */}
-      <div style={{ background: 'linear-gradient(135deg, #F8C8DC22, #EED6C422)', borderBottom: '1px solid rgba(248,200,220,0.2)', padding: '48px 0' }}>
+      <div className="footer-newsletter" style={{ background: 'linear-gradient(135deg, #F8C8DC22, #EED6C422)', borderBottom: '1px solid rgba(248,200,220,0.2)', padding: '48px 0' }}>
         <div className="page-container" style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#E8A0B8', marginBottom: '10px' }}>Newsletter</div>
           <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 800, color: '#7A5C4E', marginBottom: '8px' }}>Stay in the Loop</h3>
@@ -518,8 +518,8 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div style={{ borderTop: '1px solid rgba(248,200,220,0.3)', padding: '20px 0', position: 'relative', zIndex: 2, background: '#FFF6EC' }}>
-        <div className="page-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+      <div className="footer-bottom" style={{ borderTop: '1px solid rgba(248,200,220,0.3)', padding: '20px 0', position: 'relative', zIndex: 2, background: '#FFF6EC', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+        <div className="page-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', width: '100%' }}>
           <span style={{ fontSize: '0.8125rem', color: '#9E7B6C' }}>
             © {new Date().getFullYear()} Softoi. All rights reserved.
           </span>

@@ -793,7 +793,7 @@ export default function Home() {
 
       {/* ═══ HERO ═══ */}
       <section style={{
-        minHeight: '92vh',
+        minHeight: 'clamp(480px, 92vh, 900px)',
         background: 'linear-gradient(150deg, #fff 0%, #fff5f8 40%, #fffaf5 100%)',
         position: 'relative', overflow: 'hidden', paddingTop: '20px',
         display: 'flex', alignItems: 'center',
@@ -936,10 +936,10 @@ export default function Home() {
       </section>
 
       {/* ═══ FEATURED PRODUCTS ═══ */}
-      <section style={{ background: '#fff', padding: '96px 0 48px', overflow: 'hidden' }}>
+      <section style={{ background: '#fff', padding: 'clamp(40px, 6vw, 72px) 0 clamp(24px, 4vw, 48px)', overflow: 'hidden' }}>
         <div className="page-container">
           <AnimatedSection>
-            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '56px', flexWrap: 'wrap', gap: '16px' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 'clamp(24px, 4vw, 48px)', flexWrap: 'wrap', gap: '16px' }}>
               <div>
                 <div className="section-label">Curated Selection</div>
                 <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', fontWeight: 900, color: '#1A0A05', letterSpacing: '-0.025em' }}>
@@ -972,10 +972,10 @@ export default function Home() {
       </section>
 
       {/* ═══ CATEGORIES ═══ */}
-      <section style={{ background: 'linear-gradient(180deg, #fff5f8 0%, #fffaf5 100%)', padding: '96px 0' }}>
+      <section style={{ background: 'linear-gradient(180deg, #fff5f8 0%, #fffaf5 100%)', padding: 'clamp(36px, 6vw, 72px) 0' }}>
         <div className="page-container">
           <AnimatedSection>
-            <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+            <div style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 48px)' }}>
               <div className="section-label">Browse Collection</div>
               <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', fontWeight: 900, color: '#1A0A05', letterSpacing: '-0.025em' }}>
                 Shop by Category
@@ -1109,7 +1109,7 @@ export default function Home() {
       </section>
 
       {/* ═══ CUSTOMER REVIEWS ═══ */}
-      <section style={{ padding: 'clamp(48px, 8vw, 96px) 0', background: 'linear-gradient(180deg, #fff 0%, #fff5f8 100%)' }}>
+      <section style={{ padding: 'clamp(36px, 6vw, 72px) 0', background: 'linear-gradient(180deg, #fff 0%, #fff5f8 100%)' }}>
         <div className="page-container">
           <AnimatedSection>
             <div style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 56px)' }}>
@@ -1269,7 +1269,7 @@ export default function Home() {
       </section> */}
 
       {/* ═══ CTA BANNER ═══ */}
-      <section style={{ padding: '96px 0', background: '#fff' }}>
+      <section style={{ padding: 'clamp(36px, 6vw, 72px) 0', background: '#fff' }}>
         <div className="page-container">
           <AnimatedSection>
             <div style={{
