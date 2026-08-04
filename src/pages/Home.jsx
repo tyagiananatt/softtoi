@@ -793,16 +793,16 @@ export default function Home() {
 
       {/* ═══ HERO ═══ */}
       <section style={{
-        minHeight: '100vh',
+        minHeight: '92vh',
         background: 'linear-gradient(150deg, #fff 0%, #fff5f8 40%, #fffaf5 100%)',
-        position: 'relative', overflow: 'hidden', paddingTop: '80px',
+        position: 'relative', overflow: 'hidden', paddingTop: '20px',
         display: 'flex', alignItems: 'center',
       }}>
         <div className="dot-pattern" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', top: '-8%', right: '-8%', width: '600px', height: '600px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(196,69,105,0.12) 0%, transparent 70%)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', bottom: '-15%', left: '-8%', width: '500px', height: '500px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(238,214,196,0.28) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
-        <div className="page-container" style={{ width: '100%', padding: '48px 1.5rem' }}>
+        <div className="page-container" style={{ width: '100%', padding: '24px 1.5rem' }}>
           <div className="hero-grid">
             <div>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>

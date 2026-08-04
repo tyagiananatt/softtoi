@@ -139,6 +139,37 @@ body {
   box-shadow: 0 24px 56px rgba(196, 69, 105, 0.13), 0 8px 20px rgba(122,92,78,0.08);
 }
 
+/* Mobile: compact card layout for 2-column grid */
+@media (max-width: 640px) {
+  .product-card .card-info {
+    padding: 10px 10px 12px !important;
+  }
+  .product-card .card-name {
+    font-size: 0.78rem !important;
+    margin-bottom: 5px !important;
+  }
+  .product-card .card-price {
+    font-size: 0.875rem !important;
+  }
+  .product-card .card-price-original {
+    font-size: 0.68rem !important;
+  }
+  .product-card .card-chip {
+    font-size: 0.55rem !important;
+    padding: 2px 6px !important;
+  }
+  .product-card .card-rating {
+    margin-bottom: 6px !important;
+  }
+  .product-card .card-buttons {
+    gap: 5px !important;
+  }
+  .product-card .card-buttons button {
+    font-size: 0.68rem !important;
+    padding: 6px 0 !important;
+  }
+}
+
 /* Animations */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(24px); }

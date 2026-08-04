@@ -203,24 +203,24 @@ export default function ProductCard({ product, index = 0 }) {
         </div>
 
         {/* Info */}
-        <div style={{ padding: '16px 18px 18px' }}>
+        <div className="card-info" style={{ padding: '16px 18px 18px' }}>
           {/* Category chip */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <span style={{
+            <span className="card-chip" style={{
               fontSize: '0.63rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
               background: cat.bg, color: cat.color, padding: '3px 9px', borderRadius: '50px',
             }}>
               {formatCategory(product.category)}
             </span>
             {!product.inStock && (
-              <span style={{ fontSize: '0.63rem', fontWeight: 700, color: '#dc2626', background: '#FEF2F2', padding: '3px 9px', borderRadius: '50px' }}>
+              <span className="card-chip" style={{ fontSize: '0.63rem', fontWeight: 700, color: '#dc2626', background: '#FEF2F2', padding: '3px 9px', borderRadius: '50px' }}>
                 Out of Stock
               </span>
             )}
           </div>
 
           {/* Name */}
-          <div style={{
+          <div className="card-name" style={{
             fontSize: '0.9375rem', fontWeight: 700, color: '#1A0A05', marginBottom: '8px',
             lineHeight: 1.3,
             display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
@@ -229,24 +229,24 @@ export default function ProductCard({ product, index = 0 }) {
           </div>
 
           {/* Rating row */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '12px' }}>
+          <div className="card-rating" style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '12px' }}>
             <StarRating rating={product.rating} />
             <span style={{ fontSize: '0.7rem', color: '#9E7B6C', fontWeight: 500 }}>({product.reviewCount})</span>
           </div>
 
           {/* Price row */}
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '7px', marginBottom: '10px' }}>
-            <span style={{ fontSize: '1.05rem', fontWeight: 800, color: '#C44569' }}>
+            <span className="card-price" style={{ fontSize: '1.05rem', fontWeight: 800, color: '#C44569' }}>
               ₹{product.price.toLocaleString('en-IN')}
             </span>
             {product.originalPrice && (
-              <span style={{ fontSize: '0.78rem', color: '#C4A696', textDecoration: 'line-through' }}>
+              <span className="card-price-original" style={{ fontSize: '0.78rem', color: '#C4A696', textDecoration: 'line-through' }}>
                 ₹{product.originalPrice.toLocaleString('en-IN')}
               </span>
             )}
           </div>
           {/* Buttons — full width row, never crops */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
+          <div className="card-buttons" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
             <button
               onClick={handleAddToCart}
               style={{
