@@ -985,11 +985,13 @@ export default function Home() {
               </p>
             </div>
           </AnimatedSection>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '28px' }}>
+
+          {/* Desktop: 3-column grid | Mobile: horizontal scroll row */}
+          <div className="category-grid">
             {loading
-              ? [0, 1, 2].map(i => <div key={i} className="skeleton" style={{ aspectRatio: '4/5', borderRadius: '24px' }} />)
+              ? [0, 1, 2].map(i => <div key={i} className="skeleton category-skeleton" style={{ borderRadius: '24px' }} />)
               : apiError
-                ? <p style={{ color: '#C44569', gridColumn: '1/-1', textAlign: 'center', padding: '40px 0' }}>{apiError}</p>
+                ? <p style={{ color: '#C44569', textAlign: 'center', padding: '40px 0' }}>{apiError}</p>
                 : categories
                     .filter(cat => ['keychains', 'soft-toys', 'flowers', 'cute-vault-1775019784062'].includes(cat.slug))
                     .map((cat, i) => <CategoryCard key={cat._id} category={cat} index={i} />)
@@ -1004,10 +1006,10 @@ export default function Home() {
       {/* ═══ FEATURE STRIP ═══ */}
       <section style={{ background: '#fff', borderTop: '1px solid rgba(196,69,105,0.08)', borderBottom: '1px solid rgba(196,69,105,0.08)', padding: '16px 0' }}>
         <div className="page-container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0' }}>
+          <div className="feature-strip-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0' }}>
             {FEATURES.map((f, i) => (
               <AnimatedSection key={f.title} delay={i * 0.08}>
-                <div style={{
+                <div className="feature-strip-item" style={{
                   display: 'flex', gap: '16px', alignItems: 'flex-start',
                   padding: '32px 24px',
                   borderRight: i < FEATURES.length - 1 ? '1px solid rgba(196,69,105,0.08)' : 'none',
@@ -1019,8 +1021,8 @@ export default function Home() {
                     <f.icon size={22} color={f.iconColor} />
                   </div>
                   <div>
-                    <div style={{ fontWeight: 700, color: '#1A0A05', marginBottom: '4px', fontSize: '0.9375rem' }}>{f.title}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#8B6655', lineHeight: 1.6 }}>{f.desc}</div>
+                    <div className="feature-title" style={{ fontWeight: 700, color: '#1A0A05', marginBottom: '4px', fontSize: '0.9375rem' }}>{f.title}</div>
+                    <div className="feature-desc" style={{ fontSize: '0.8rem', color: '#8B6655', lineHeight: 1.6 }}>{f.desc}</div>
                   </div>
                 </div>
               </AnimatedSection>

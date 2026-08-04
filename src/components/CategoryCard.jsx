@@ -21,7 +21,7 @@ export default function CategoryCard({ category, index = 0 }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      style={{ borderRadius: '24px', overflow: 'hidden', position: 'relative', aspectRatio: '4/5', cursor: 'pointer' }}
+      style={{ borderRadius: '24px', overflow: 'hidden', position: 'relative', aspectRatio: '4/5', cursor: 'pointer', minWidth: 0 }}
     >
       <Link to={href} style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
         <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
