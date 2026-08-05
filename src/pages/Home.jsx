@@ -13,19 +13,19 @@ import api from '../utils/api'
 
 const FEATURES = [
   {
-    icon: Gift, title: 'Handmade with Love',
+    icon: Gift, title: 'Handmade', desc: 'Crafted with love',
     color: '#FDE8F0', iconColor: '#C44569',
   },
   {
-    icon: Truck, title: 'Free Delivery on Campus',
+    icon: Truck, title: 'Free Delivery', desc: 'Inside LPU campus',
     color: '#FFF6EC', iconColor: '#D4956B',
   },
   {
-    icon: Shield, title: 'Quality Assured',
+    icon: Shield, title: 'Quality', desc: 'Strict quality check',
     color: '#F0F0FF', iconColor: '#6B5CF6',
   },
   {
-    icon: Zap, title: '4.8★ Rated Store',
+    icon: Zap, title: '4.8★ Rated', desc: 'Loved by customers',
     color: '#FFFBEB', iconColor: '#D97706',
   },
 ]
@@ -786,23 +786,23 @@ export default function Home() {
 
   return (
     <div>
-      {/* ═══ AD BANNER (sits between fixed navbar and hero) ═══ */}
-      <section style={{ paddingTop: '70px', width: '100%' }}>
-        <AdCarousel ads={ads} />
-      </section>
-
       {/* ═══ HERO ═══ */}
-      <section style={{
-        minHeight: 'clamp(480px, 92vh, 900px)',
+      <section className="hero-section" style={{
         background: 'linear-gradient(150deg, #fff 0%, #fff5f8 40%, #fffaf5 100%)',
-        position: 'relative', overflow: 'hidden', paddingTop: '20px',
-        display: 'flex', alignItems: 'center',
+        position: 'relative', overflow: 'hidden',
       }}>
         <div className="dot-pattern" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', top: '-8%', right: '-8%', width: '600px', height: '600px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(196,69,105,0.12) 0%, transparent 70%)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', bottom: '-15%', left: '-8%', width: '500px', height: '500px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(238,214,196,0.28) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
-        <div className="page-container" style={{ width: '100%', padding: '24px 1.5rem' }}>
+        {/* ═══ AD BANNER (sits between fixed navbar and hero content) ═══ */}
+        {ads && ads.length > 0 && (
+          <div style={{ width: '100%', position: 'relative', zIndex: 10 }}>
+            <AdCarousel ads={ads} />
+          </div>
+        )}
+
+        <div className="page-container" style={{ width: '100%', padding: '16px 1.5rem', position: 'relative', zIndex: 10 }}>
           <div className="hero-grid">
             <div>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
@@ -1004,36 +1004,37 @@ export default function Home() {
       {keychains.length > 0 && <KeychainCarousel products={keychains} />}
 
       {/* ═══ FEATURE STRIP ═══ */}
-      <section style={{ padding: 'clamp(32px, 5vw, 56px) 0', background: 'linear-gradient(180deg, #fff, #fffafb)', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '100%', height: '100%', background: 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(248,200,220,0.15) 50%, rgba(255,255,255,0) 100%)', pointerEvents: 'none', zIndex: 0 }} />
-        
-        <div className="page-container" style={{ position: 'relative', zIndex: 1 }}>
-          <div className="feature-strip-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
+      <section style={{ padding: 'clamp(24px, 4vw, 48px) 0', background: '#FFF6EC' }}>
+        <div className="page-container">
+          <div className="feature-strip-grid">
             {FEATURES.map((f, i) => (
               <AnimatedSection key={f.title} delay={i * 0.08}>
                 <motion.div
-                  whileHover={{ y: -4, boxShadow: '0 12px 32px rgba(196,69,105,0.12)', borderColor: 'rgba(196,69,105,0.18)' }}
-                  transition={{ duration: 0.3 }}
+                  className="feature-card"
+                  whileHover={{ y: -3, boxShadow: '0 10px 28px rgba(196,69,105,0.12)' }}
+                  transition={{ duration: 0.25 }}
                   style={{
-                    display: 'flex', gap: '16px', alignItems: 'center', justifyContent: 'center',
-                    padding: '24px',
-                    background: 'rgba(255, 255, 255, 0.85)',
-                    backdropFilter: 'blur(12px)',
-                    border: '1px solid rgba(196,69,105,0.08)',
-                    borderRadius: '24px',
-                    boxShadow: '0 8px 24px rgba(196,69,105,0.05)',
-                    cursor: 'default',
+                    background: '#fff',
+                    border: '1px solid rgba(248,200,220,0.35)',
+                    borderRadius: '20px',
+                    boxShadow: '0 2px 12px rgba(196,69,105,0.06)',
                   }}
                 >
-                  <div style={{
-                    width: '48px', height: '48px', borderRadius: '16px',
-                    background: f.color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                    boxShadow: `0 4px 12px ${f.iconColor}20`,
+                  <div className="feature-icon-wrapper" style={{
+                    width: '48px', height: '48px', borderRadius: '14px',
+                    background: f.color,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    boxShadow: `0 4px 10px ${f.iconColor}25`,
                   }}>
-                    <f.icon size={22} color={f.iconColor} />
+                    <f.icon size={20} color={f.iconColor} />
                   </div>
-                  <div className="feature-title" style={{ fontWeight: 800, color: '#1A0A05', fontSize: '1.05rem', letterSpacing: '-0.01em' }}>
-                    {f.title}
+                  <div>
+                    <div className="feature-title" style={{ fontWeight: 800, color: '#1A0A05', fontSize: '0.875rem', lineHeight: 1.3 }}>
+                      {f.title}
+                    </div>
+                    <div className="feature-desc" style={{ fontSize: '0.72rem', color: '#9E7B6C', marginTop: '3px', lineHeight: 1.5 }}>
+                      {f.desc}
+                    </div>
                   </div>
                 </motion.div>
               </AnimatedSection>

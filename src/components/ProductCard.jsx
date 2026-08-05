@@ -98,7 +98,7 @@ export default function ProductCard({ product, index = 0 }) {
         transition: 'border-color 0.3s ease',
       }}
     >
-      <Link to={`/products/${product._id}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
+      <Link to={`/products/${product._id}`} style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', height: '100%' }}>
         {/* Image */}
         <div style={{ position: 'relative', aspectRatio: '1/1', overflow: 'hidden', background: '#FFF6EC' }}>
           {!imgLoaded && <div className="skeleton" style={{ position: 'absolute', inset: 0, borderRadius: 0 }} />}
@@ -203,7 +203,7 @@ export default function ProductCard({ product, index = 0 }) {
         </div>
 
         {/* Info */}
-        <div className="card-info" style={{ padding: '16px 18px 18px' }}>
+        <div className="card-info" style={{ padding: '16px 18px 18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
           {/* Category chip */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
             <span className="card-chip" style={{
@@ -235,7 +235,7 @@ export default function ProductCard({ product, index = 0 }) {
           </div>
 
           {/* Price row */}
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '7px', marginBottom: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '7px', marginBottom: '10px', marginTop: 'auto' }}>
             <span className="card-price" style={{ fontSize: '1.05rem', fontWeight: 800, color: '#C44569' }}>
               ₹{product.price.toLocaleString('en-IN')}
             </span>

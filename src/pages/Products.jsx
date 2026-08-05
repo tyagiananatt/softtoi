@@ -219,10 +219,10 @@ export default function Products() {
           .show-on-mobile { display: flex !important; }
           .products-grid {
             grid-template-columns: repeat(2, 1fr) !important;
-            gap: 12px !important;
+            gap: 10px !important;
           }
+          .page-container { padding-left: 10px !important; padding-right: 10px !important; }
         }
-        /* Hide scrollbar on category pills */
         div::-webkit-scrollbar { display: none; }
       `}</style>
     </div>
