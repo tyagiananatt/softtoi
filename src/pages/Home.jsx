@@ -17,7 +17,7 @@ const FEATURES = [
     color: '#FDE8F0', iconColor: '#C44569',
   },
   {
-    icon: Truck, title: 'Free Delivery', desc: 'Inside LPU campus',
+    icon: Truck, title: 'Fast Shipping', desc: 'Inside LPU campus',
     color: '#FFF6EC', iconColor: '#D4956B',
   },
   {
