@@ -807,7 +807,7 @@ export default function Home() {
       </section>
 
       {/* ═══ CIRCULAR CATEGORIES ═══ */}
-      <section style={{ background: '#fff', padding: 'clamp(30px, 6vw, 60px) 0 clamp(10px, 2vw, 20px) 0' }}>
+      <section style={{ background: '#fff', padding: 'clamp(12px, 3vw, 24px) 0 clamp(10px, 2vw, 20px) 0' }}>
         <div className="page-container">
           <div style={{
             display: 'flex',
@@ -839,18 +839,19 @@ export default function Home() {
                         whileHover={{ scale: 1.05 }}
                         transition={{ type: "spring", stiffness: 300 }}
                         style={{ 
-                          width: 'clamp(60px, 17vw, 220px)', 
-                          height: 'clamp(60px, 17vw, 220px)', 
+                          width: 'clamp(64px, 18vw, 230px)', 
+                          height: 'clamp(64px, 18vw, 230px)', 
                           borderRadius: '50%', 
-                          background: '#fff3f6', 
+                          background: 'linear-gradient(45deg, #eb677d, #f8c8dc, #eb677d)', 
                           display: 'flex', 
                           justifyContent: 'center', 
                           alignItems: 'center',
-                          overflow: 'hidden',
-                          boxShadow: '0 4px 15px rgba(235, 103, 125, 0.08)'
+                          padding: 'clamp(2px, 0.4vw, 4px)',
+                          boxShadow: '0 4px 15px rgba(235, 103, 125, 0.15)',
+                          boxSizing: 'border-box'
                         }}
                       >
-                        <img src={img} alt={cat.name} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+                        <img src={img} alt={cat.name} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%', border: 'clamp(2px, 0.6vw, 6px) solid #fff', boxSizing: 'border-box' }} />
                       </motion.div>
                       <span style={{ fontSize: 'clamp(0.65rem, 2.2vw, 1.3rem)', fontWeight: 700, color: '#4a3033', textAlign: 'center' }}>
                         {cat.name}
