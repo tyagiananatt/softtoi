@@ -93,6 +93,7 @@ export default function KeychainCarousel({ products = [] }) {
   const [perView, setPerView] = useState(() => {
     if (typeof window === 'undefined') return 4
     const w = window.innerWidth
+    if (w <= 480) return 1
     if (w <= 768) return 2
     if (w <= 1024) return 3
     return 4
@@ -104,6 +105,7 @@ export default function KeychainCarousel({ products = [] }) {
 
   const getPerView = () => {
     const w = window.innerWidth
+    if (w <= 480) return 1
     if (w <= 768) return 2
     if (w <= 1024) return 3
     return 4
@@ -335,7 +337,8 @@ export default function KeychainCarousel({ products = [] }) {
 
         @media (max-width: 480px) {
           .keychain-card {
-            flex: 0 0 calc((100% - 12px) / 2);
+            flex: 0 0 68%;
+            min-width: 0;
             padding-top: 24px;
           }
           .carousel-track { gap: 12px; }
