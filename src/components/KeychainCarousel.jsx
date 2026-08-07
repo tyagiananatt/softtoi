@@ -307,6 +307,7 @@ export default function KeychainCarousel({ products = [] }) {
 
         .keychain-card {
           flex: 0 0 calc((100% - 24px * 3) / 4);
+          min-width: 0;
           position: relative;
           padding-top: 35px;
           cursor: pointer;
@@ -617,7 +618,7 @@ export default function KeychainCarousel({ products = [] }) {
 
         .view-all-wrap {
           text-align: center;
-          margin-top: -10px;
+          margin-top: 20px;
           position: relative;
           z-index: 5;
         }
@@ -663,7 +664,7 @@ export default function KeychainCarousel({ products = [] }) {
         .view-all-btn:hover .arrow { transform: translateX(6px); }
 
         .section-bg {
-          padding: 8px 0 0px;
+          padding: 8px 0 30px;
           background: linear-gradient(180deg, #FFF6EC 0%, #FFEFF5 100%);
         }
       `}</style>
