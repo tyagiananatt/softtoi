@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { IndianRupee, ShoppingBag, Package, Clock, LogOut, LayoutDashboard, List, Star, ChevronRight, Menu, X, Image } from 'lucide-react'
+import { IndianRupee, ShoppingBag, Package, Clock, LogOut, LayoutDashboard, List, Star, ChevronRight, Menu, X, Image, Layers } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import api from '../../utils/api'
 
@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { label: 'Orders', to: '/admin/orders', icon: List },
   { label: 'Reviews', to: '/admin/reviews', icon: Star },
   { label: 'Ads', to: '/admin/ads', icon: Image },
+  { label: 'Slides', to: '/admin/slides', icon: Layers },
 ]
 
 function AdminLayout({ children, title }) {

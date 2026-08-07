@@ -245,17 +245,20 @@ function LogoShowcase() {
 }
 
 // ─── Main Hero Slider Component ───────────────────────────────────────────────
-export default function HeroSlider() {
+export default function HeroSlider({ slides = [] }) {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const slidesCount = 2;
+
+  const dynamicSlidesCount = slides ? slides.length : 0;
+  const slidesCount = 2 + dynamicSlidesCount; // 2 hardcoded slides + dynamic slides
 
   // Auto-play interval
   useEffect(() => {
+    if (slidesCount <= 1) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slidesCount);
     }, 6000);
     return () => clearInterval(timer);
-  }, [currentSlide]);
+  }, [currentSlide, slidesCount]);
 
   const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slidesCount);
   const prevSlide = () => setCurrentSlide((prev) => (prev === 0 ? slidesCount - 1 : prev - 1));
@@ -519,23 +522,59 @@ export default function HeroSlider() {
         </div>
       </div>
 
-      {/* ═══ Navigation Controls ═══ */}
-      <button className="nav-btn prev-btn" onClick={prevSlide}>
-        <svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"></path></svg>
-      </button>
-      <button className="nav-btn next-btn" onClick={nextSlide}>
-        <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"></path></svg>
-      </button>
+      {/* ═══ DYNAMIC SLIDES ═══ */}
+      {slides && slides.map((slide, index) => {
+        const slideIndex = index + 2; // Offset by 2 static slides
+        return (
+          <div key={slide._id || index} className={`slide ${currentSlide === slideIndex ? 'active' : ''}`}>
+            <div
+              className="slide-bg-img"
+              style={{ backgroundImage: `url('${slide.image}')` }}
+            ></div>
+            <div className="layout-1col safe-padding">
+              <h1 className="hero-h1">
+                {slide.mainHeading && (
+                  <span dangerouslySetInnerHTML={{ __html: slide.mainHeading.replace(/\n/g, '<br/>') }} />
+                )}
+              </h1>
+              {slide.subHeading && (
+                <p className="hero-p">
+                  <span dangerouslySetInnerHTML={{ __html: slide.subHeading.replace(/\n/g, '<br/>') }} />
+                </p>
+              )}
+              {(slide.buttonText || slide.buttonLink) && (
+                <div className="btn-group">
+                  <a href={slide.buttonLink || '#'} className="btn btn-solid" style={{ textDecoration: 'none' }}>
+                    {slide.buttonText || 'Explore Now'}
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })}
 
-      <div className="dots">
-        {[0, 1].map((index) => (
-          <div
-            key={index}
-            className={`dot ${currentSlide === index ? 'active' : ''}`}
-            onClick={() => setCurrentSlide(index)}
-          ></div>
-        ))}
-      </div>
+      {/* ═══ Navigation Controls ═══ */}
+      {slidesCount > 1 && (
+        <>
+          <button className="nav-btn prev-btn" onClick={prevSlide}>
+            <svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"></path></svg>
+          </button>
+          <button className="nav-btn next-btn" onClick={nextSlide}>
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"></path></svg>
+          </button>
+
+          <div className="dots">
+            {Array.from({ length: slidesCount }).map((_, index) => (
+              <div
+                key={index}
+                className={`dot ${currentSlide === index ? 'active' : ''}`}
+                onClick={() => setCurrentSlide(index)}
+              ></div>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

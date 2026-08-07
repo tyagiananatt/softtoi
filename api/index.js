@@ -25,6 +25,7 @@ function buildHandler() {
   app.use('/api/contact',    require('./_lib/routes/contact'));
   app.use('/api/reviews',    require('./_lib/routes/reviews'));
   app.use('/api/ads',        require('./_lib/routes/ads'));
+  app.use('/api/slides',     require('./_lib/routes/slides'));
   app.use('/api/upload',     require('./_lib/routes/upload'));
   app.get('/api/health', (_req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));
   app.use((err, _req, res, _next) => {

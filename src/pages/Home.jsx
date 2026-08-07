@@ -753,6 +753,7 @@ export default function Home() {
   const [recentReviews, setRecentReviews] = useState([])
   const [reviewsLoading, setReviewsLoading] = useState(true)
   const [ads, setAds] = useState([])
+  const [slides, setSlides] = useState([])
 
   useEffect(() => {
     Promise.all([
@@ -761,12 +762,14 @@ export default function Home() {
       api.get('/products?sort=newest&limit=8'),
       api.get('/products?category=keychains&limit=12'),
       api.get('/products?category=flowers&limit=12'),
-    ]).then(([p, c, n, k, f]) => {
+      api.get('/slides?active=true'),
+    ]).then(([p, c, n, k, f, s]) => {
       setFeatured(p.data)
       setCategories(c.data)
       setNewArrivals(n.data)
       setKeychains(k.data)
       setFlowers(f.data)
+      setSlides(s.data)
       setApiError(null)
     }).catch(err => setApiError(err.response?.data?.message || err.message || 'Failed to load data'))
       .finally(() => setLoading(false))
@@ -803,7 +806,7 @@ export default function Home() {
           </div>
         )}
 
-        <HeroSlider />
+        <HeroSlider slides={slides} />
       </section>
 
       {/* ═══ CIRCULAR CATEGORIES ═══ */}
