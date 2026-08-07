@@ -53,7 +53,7 @@ function KeychainCard({ product }) {
                 fill={wishlisted ? 'white' : 'none'}
                 stroke={wishlisted ? 'white' : 'currentColor'}
                 strokeWidth="2.5">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
               </svg>
             </button>
             {/* Real product image */}
@@ -73,8 +73,8 @@ function KeychainCard({ product }) {
               <div style={{ display: 'flex', gap: 5 }}>
                 <button className="keychain-cart" onClick={handleCart}>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
                   </svg>
                 </button>
                 <button className="keychain-buy" onClick={handleBuy}>Buy</button>
@@ -219,12 +219,12 @@ export default function KeychainCarousel({ products = [] }) {
           max-width: 1300px;
           margin: 0 auto;
           position: relative;
-          padding: 60px 20px 80px;
+          padding: 10px 20px 0px;
         }
 
         .section-header {
           text-align: center;
-          margin-bottom: 60px;
+          margin-bottom: 24px;
         }
 
         .section-tag {
@@ -237,7 +237,7 @@ export default function KeychainCarousel({ products = [] }) {
           text-transform: uppercase;
           padding: 8px 18px;
           border-radius: 50px;
-          margin-bottom: 16px;
+          margin-bottom: 12px;
         }
         .section-tag::before { content: '🔑 '; }
 
@@ -245,7 +245,7 @@ export default function KeychainCarousel({ products = [] }) {
           font-size: clamp(1.8rem, 4vw, 2.8rem);
           font-weight: 800;
           color: #7A5C4E;
-          margin-bottom: 12px;
+          margin-bottom: 8px;
           letter-spacing: -0.5px;
         }
         .section-title .accent {
@@ -271,7 +271,7 @@ export default function KeychainCarousel({ products = [] }) {
         .carousel-wrapper::before {
           content: '';
           position: absolute;
-          top: 70px;
+          top: 35px;
           left: 70px;
           right: 70px;
           height: 2px;
@@ -290,7 +290,7 @@ export default function KeychainCarousel({ products = [] }) {
         .carousel-viewport {
           overflow: hidden;
           position: relative;
-          padding-top: 50px;
+          padding-top: 15px;
         }
 
         .carousel-track {
@@ -298,7 +298,7 @@ export default function KeychainCarousel({ products = [] }) {
           gap: 24px;
           transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
           will-change: transform;
-          padding-bottom: 20px;
+          padding-bottom: 8px;
         }
 
         .carousel-track.no-transition {
@@ -328,16 +328,19 @@ export default function KeychainCarousel({ products = [] }) {
           }
           .carousel-track { gap: 16px; }
           .carousel-wrapper { padding: 0 44px; }
+          .section-header { margin-bottom: 16px; }
+          .keychain-section { padding: 16px 16px 4px; }
         }
 
         @media (max-width: 480px) {
           .keychain-card {
             flex: 0 0 calc((100% - 12px) / 2);
-            padding-top: 28px;
+            padding-top: 24px;
           }
           .carousel-track { gap: 12px; }
           .carousel-wrapper { padding: 0 36px; }
-          .carousel-wrapper::before { left: 50px; right: 50px; top: 56px; }
+          .carousel-wrapper::before { left: 50px; right: 50px; top: 40px; }
+          .carousel-viewport { padding-top: 10px; }
 
           .keychain-ring { width: 22px; height: 22px; border-width: 3px; }
           .keychain-chain { top: 22px; height: 14px; }
@@ -614,8 +617,9 @@ export default function KeychainCarousel({ products = [] }) {
 
         .view-all-wrap {
           text-align: center;
-          margin-top: 50px;
+          margin-top: -10px;
           position: relative;
+          z-index: 5;
         }
 
         .view-all-btn {
@@ -626,13 +630,13 @@ export default function KeychainCarousel({ products = [] }) {
           background: linear-gradient(135deg, #E8A0B8 0%, #F8C8DC 100%);
           color: white;
           font-weight: 700;
-          font-size: 0.95rem;
+          font-size: 0.9rem;
           letter-spacing: 0.04em;
-          padding: 16px 36px;
+          padding: 12px 30px;
           border-radius: 50px;
           border: none;
           cursor: pointer;
-          box-shadow: 0 8px 24px rgba(232, 160, 184, 0.4);
+          box-shadow: 0 6px 20px rgba(232, 160, 184, 0.4);
           transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
           overflow: hidden;
           z-index: 2;
@@ -659,7 +663,7 @@ export default function KeychainCarousel({ products = [] }) {
         .view-all-btn:hover .arrow { transform: translateX(6px); }
 
         .section-bg {
-          padding: 60px 0;
+          padding: 8px 0 0px;
           background: linear-gradient(180deg, #FFF6EC 0%, #FFEFF5 100%);
         }
       `}</style>
@@ -682,13 +686,13 @@ export default function KeychainCarousel({ products = [] }) {
           <div className="carousel-wrapper">
             <button className="carousel-arrow left" onClick={prev} aria-label="Previous">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="15 18 9 12 15 6"/>
+                <polyline points="15 18 9 12 15 6" />
               </svg>
             </button>
 
             <button className="carousel-arrow right" onClick={next} aria-label="Next">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="9 18 15 12 9 6"/>
+                <polyline points="9 18 15 12 9 6" />
               </svg>
             </button>
 
@@ -710,8 +714,8 @@ export default function KeychainCarousel({ products = [] }) {
             <Link to="/products?category=keychains" className="view-all-btn">
               <span>Explore All Keychains</span>
               <svg className="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/>
-                <polyline points="12 5 19 12 12 19"/>
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
               </svg>
             </Link>
           </div>

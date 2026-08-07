@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from 'framer-motion'
-import { Sparkles, ShoppingBag, BookOpen, Gift, Truck, Shield, Star, ArrowRight, Heart, Zap, Instagram } from 'lucide-react'
+import { Sparkles, ShoppingBag, BookOpen, Gift, Truck, Shield, Star, ArrowRight, Heart, Zap, Instagram, RefreshCw, Headset, ShieldCheck } from 'lucide-react'
 import AnimatedSection from '../components/AnimatedSection'
 import ProductCard from '../components/ProductCard'
 import CategoryCard from '../components/CategoryCard'
@@ -10,23 +10,24 @@ import KeychainCarousel from '../components/KeychainCarousel'
 import BouquetGarden from '../components/BouquetGarden'
 import AdCarousel from '../components/AdCarousel'
 import api from '../utils/api'
+import HeroSlider from './HeroSlider'
 
 const FEATURES = [
   {
-    icon: Gift, title: 'Handmade', desc: 'Crafted with love',
-    color: '#FDE8F0', iconColor: '#C44569',
+    icon: Truck, title: 'Free Shipping', desc: 'on orders above ₹499',
+    color: '#fef0f2', iconColor: '#ee677f',
   },
   {
-    icon: Truck, title: 'Fast Shipping', desc: 'Inside LPU campus',
-    color: '#FFF6EC', iconColor: '#D4956B',
+    icon: ShieldCheck, title: 'Secure Payment', desc: '100% secure payments',
+    color: '#fef0f2', iconColor: '#ee677f',
   },
   {
-    icon: Shield, title: 'Quality', desc: 'Strict quality check',
-    color: '#F0F0FF', iconColor: '#6B5CF6',
+    icon: RefreshCw, title: 'Easy Returns', desc: 'Hassle-free returns',
+    color: '#fef0f2', iconColor: '#ee677f',
   },
   {
-    icon: Zap, title: '4.8★ Rated', desc: 'Loved by customers',
-    color: '#FFFBEB', iconColor: '#D97706',
+    icon: Headset, title: 'Support 24/7', desc: "We're here to help",
+    color: '#fef0f2', iconColor: '#ee677f',
   },
 ]
 
@@ -541,7 +542,7 @@ function ReviewCard({ review: r, index = 0 }) {
 
       <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '10px' }}>
-          {[1,2,3,4,5].map(s => (
+          {[1, 2, 3, 4, 5].map(s => (
             <motion.div key={s} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: index * 0.08 + s * 0.05, type: 'spring', stiffness: 400 }}>
               <Star size={14} fill={s <= r.rating ? '#F59E0B' : 'rgba(245,158,11,0.15)'} stroke={s <= r.rating ? '#F59E0B' : 'rgba(245,158,11,0.25)'} />
             </motion.div>
@@ -774,7 +775,7 @@ export default function Home() {
   useEffect(() => {
     api.get('/reviews/recent')
       .then(r => setRecentReviews(r.data))
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setReviewsLoading(false))
   }, [])
 
@@ -802,136 +803,89 @@ export default function Home() {
           </div>
         )}
 
-        <div className="page-container" style={{ width: '100%', padding: '16px 1.5rem', position: 'relative', zIndex: 10 }}>
-          <div className="hero-grid">
-            <div>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-                <div style={{
-                  display: 'inline-flex', alignItems: 'center', gap: '8px',
-                  padding: '8px 18px', borderRadius: '50px', marginBottom: '28px',
-                  background: 'linear-gradient(135deg, rgba(196,69,105,0.1), rgba(238,214,196,0.2))',
-                  border: '1px solid rgba(196,69,105,0.2)',
-                }}>
-                  <Sparkles size={13} color="#C44569" />
-                  <span style={{ fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#C44569' }}>
-                    Handmade with Love
-                  </span>
+        <HeroSlider />
+      </section>
+
+      {/* ═══ CIRCULAR CATEGORIES ═══ */}
+      <section style={{ background: '#fff', padding: 'clamp(30px, 6vw, 60px) 0 clamp(10px, 2vw, 20px) 0' }}>
+        <div className="page-container">
+          <div style={{
+            display: 'flex',
+            justifyContent: 'center',
+            gap: 'clamp(12px, 8vw, 240px)',
+            flexWrap: 'nowrap'
+          }}>
+            {loading ? (
+              [...Array(4)].map((_, i) => (
+                <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
+                   <div className="skeleton" style={{ width: 'clamp(60px, 17vw, 220px)', height: 'clamp(60px, 17vw, 220px)', borderRadius: '50%' }}></div>
+                   <div className="skeleton" style={{ width: '60px', height: '14px', borderRadius: '4px' }}></div>
                 </div>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}
-                style={{ fontSize: 'clamp(2.4rem, 5.5vw, 4rem)', fontWeight: 900, lineHeight: 1.06, marginBottom: '22px', letterSpacing: '-0.032em', color: '#1A0A05' }}
-              >
-                Discover{' '}
-                <span style={{ background: 'linear-gradient(135deg, #C44569 10%, #E8607B 60%, #D4956B 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                  Unique
-                </span>
-                <br />
-                Handmade{' '}
-                <span style={{ position: 'relative', display: 'inline-block' }}>
-                  Treasures
-                  <svg style={{ position: 'absolute', bottom: '-4px', left: 0, width: '100%' }} viewBox="0 0 200 8" fill="none">
-                    <path d="M2 6 C50 2, 150 2, 198 6" stroke="#E8A0B8" strokeWidth="3" strokeLinecap="round" />
-                  </svg>
-                </span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-                style={{ fontSize: '1.075rem', color: '#6B4533', lineHeight: 1.78, marginBottom: '36px', maxWidth: '430px', fontWeight: 400 }}
-              >
-                Discover cutest and affordable handmade products crafted with love.
-                <div>
-                  <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#1A0A05', marginTop: '20px', marginBottom: '8px' }}>
-                    Why Choose Handmade Gifts?
-                  </h2>
-                  <p>
-                    Handmade gifts are unique, personal, and crafted with care. At Softoi, we offer handmade keychains, soft toys, and gifts perfect for every occasion in India.
-                  </p>
-                </div>
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
-                style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginBottom: '48px' }}
-              >
-                <Link to="/products" style={{ textDecoration: 'none' }}>
-                  <button className="btn-primary" style={{ padding: '15px 32px', fontSize: '0.9375rem' }}>
-                    <ShoppingBag size={17} /> Shop Now
-                  </button>
-                </Link>
-                <Link to="/about" style={{ textDecoration: 'none' }}>
-                  <button className="btn-secondary" style={{ padding: '15px 28px', fontSize: '0.9375rem' }}>
-                    <BookOpen size={17} /> Our Story
-                  </button>
-                </Link>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}
-                style={{ display: 'flex', paddingTop: '24px', borderTop: '1px solid rgba(196,69,105,0.12)' }}
-              >
-                {[['500+', 'Happy Customers'], ['200+', 'Unique Products'], ['100%', 'Handmade']].map(([n, l], idx) => (
-                  <div key={l} style={{
-                    flex: 1, paddingRight: '20px', marginRight: '20px',
-                    borderRight: idx < 2 ? '1px solid rgba(196,69,105,0.12)' : 'none',
-                  }}>
-                    <div style={{ fontSize: '1.75rem', fontWeight: 900, background: 'linear-gradient(135deg, #C44569, #D4956B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', letterSpacing: '-0.03em' }}>{n}</div>
-                    <div style={{ fontSize: '0.78rem', color: '#9E7B6C', fontWeight: 500, marginTop: '3px' }}>{l}</div>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-
-            <LogoShowcase />
-
-            <motion.div
-              className="show-mobile"
-              initial={{ opacity: 0, scale: 0.88 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.25 }}
-              style={{ justifyContent: 'center', padding: '8px 0 4px' }}
-            >
-              <motion.div
-                animate={{ y: [0, -14, 0], scale: [1, 1.03, 1] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                style={{ position: 'relative', filter: 'drop-shadow(0 18px 40px rgba(196,69,105,0.28))' }}
-              >
-                <div style={{ position: 'absolute', inset: '-18px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(248,180,210,0.5) 0%, transparent 65%)', filter: 'blur(14px)', pointerEvents: 'none' }} />
-                <img src="/logo.jpeg" alt="SoftToi" style={{ width: '240px', height: '240px', objectFit: 'contain', borderRadius: '50%', display: 'block', position: 'relative', zIndex: 2, boxShadow: '0 12px 36px rgba(196,69,105,0.22)' }} />
-              </motion.div>
-            </motion.div>
+              ))
+            ) : apiError ? null : (
+              categories
+                .filter(cat => ['keychains', 'soft-toys', 'flowers', 'cute-vault-1775019784062'].includes(cat.slug))
+                .map((cat, i) => {
+                  const img = {
+                    keychains: '/category_card/keychain.png',
+                    'soft-toys': '/category_card/softtoy.png',
+                    flowers: '/category_card/flowers.png',
+                    'cute-vault-1775019784062': '/category_card/softtoy.png'
+                  }[cat.slug] || cat.image;
+                  
+                  return (
+                    <Link to={`/products?category=${cat.slug}`} key={cat._id} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(8px, 1.5vw, 16px)', cursor: 'pointer' }}>
+                      <motion.div 
+                        whileHover={{ scale: 1.05 }}
+                        transition={{ type: "spring", stiffness: 300 }}
+                        style={{ 
+                          width: 'clamp(60px, 17vw, 220px)', 
+                          height: 'clamp(60px, 17vw, 220px)', 
+                          borderRadius: '50%', 
+                          background: '#fff3f6', 
+                          display: 'flex', 
+                          justifyContent: 'center', 
+                          alignItems: 'center',
+                          overflow: 'hidden',
+                          boxShadow: '0 4px 15px rgba(235, 103, 125, 0.08)'
+                        }}
+                      >
+                        <img src={img} alt={cat.name} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+                      </motion.div>
+                      <span style={{ fontSize: 'clamp(0.65rem, 2.2vw, 1.3rem)', fontWeight: 700, color: '#4a3033', textAlign: 'center' }}>
+                        {cat.name}
+                      </span>
+                    </Link>
+                  )
+                })
+            )}
           </div>
         </div>
       </section>
 
-      {/* ═══ BRAND STRIP ═══ */}
-      <section style={{
-        background: '#fff8f9',
-        borderTop: '1px solid rgba(196,69,105,0.1)',
-        borderBottom: '1px solid rgba(196,69,105,0.1)',
-        padding: '20px 0',
-      }}>
-        <div className="marquee-outer">
-          <div className="marquee-track">
-            {[...Array(4)].map((_, dupIdx) => (
-              <div key={dupIdx} style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-                {[
-                  '/strip_logos/handmade.png',
-                  '/strip_logos/gift.png',
-                  '/strip_logos/eco.png',
-                  '/strip_logos/fast.png',
-                  '/strip_logos/sustainable.png',
-                  '/strip_logos/image.png',
-                ].map((src) => (
-                  <div key={src + dupIdx} style={{ padding: '0 44px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <img src={src} alt="" style={{ height: 70, width: 'auto', objectFit: 'contain', display: 'block' }} />
+      {/* ═══ FEATURE STRIP ═══ */}
+      <section style={{ padding: 'clamp(24px, 4vw, 48px) 0', background: '#fff' }}>
+        <div className="page-container">
+          <AnimatedSection>
+            <div className="unified-feature-strip">
+              {FEATURES.map((f, i) => (
+                <div key={f.title} className="unified-feature-item">
+                  <div className="unified-feature-content">
+                    <div className="unified-feature-icon" style={{ background: f.color }}>
+                      <f.icon color={f.iconColor} strokeWidth={2.5} />
+                    </div>
+                    <div className="unified-feature-text">
+                      <div className="unified-feature-title">{f.title}</div>
+                      <div className="unified-feature-desc">{f.desc}</div>
+                    </div>
                   </div>
-                ))}
-              </div>
-            ))}
-          </div>
+                  {i < FEATURES.length - 1 && (
+                    <div className="unified-feature-divider" />
+                  )}
+                </div>
+              ))}
+            </div>
+          </AnimatedSection>
         </div>
       </section>
 
@@ -971,73 +925,34 @@ export default function Home() {
         )}
       </section>
 
-      {/* ═══ CATEGORIES ═══ */}
-      <section style={{ background: 'linear-gradient(180deg, #fff5f8 0%, #fffaf5 100%)', padding: 'clamp(36px, 6vw, 72px) 0' }}>
-        <div className="page-container">
-          <AnimatedSection>
-            <div style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 48px)' }}>
-              <div className="section-label">Browse Collection</div>
-              <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', fontWeight: 900, color: '#1A0A05', letterSpacing: '-0.025em' }}>
-                Shop by Category
-              </h2>
-              <p style={{ color: '#8B6655', marginTop: '14px', fontSize: '1rem', maxWidth: '440px', margin: '14px auto 0', lineHeight: 1.7 }}>
-                Three unique collections, each handcrafted with finest materials and heartfelt care.
-              </p>
-            </div>
-          </AnimatedSection>
-
-          {/* Desktop: 3-column grid | Mobile: horizontal scroll row */}
-          <div className="category-grid">
-            {loading
-              ? [0, 1, 2].map(i => <div key={i} className="skeleton category-skeleton" style={{ borderRadius: '24px' }} />)
-              : apiError
-                ? <p style={{ color: '#C44569', textAlign: 'center', padding: '40px 0' }}>{apiError}</p>
-                : categories
-                    .filter(cat => ['keychains', 'soft-toys', 'flowers', 'cute-vault-1775019784062'].includes(cat.slug))
-                    .map((cat, i) => <CategoryCard key={cat._id} category={cat} index={i} />)
-            }
-          </div>
-        </div>
-      </section>
 
       {/* ═══ KEYCHAIN CAROUSEL ═══ */}
       {keychains.length > 0 && <KeychainCarousel products={keychains} />}
 
-      {/* ═══ FEATURE STRIP ═══ */}
-      <section style={{ padding: 'clamp(24px, 4vw, 48px) 0', background: '#FFF6EC' }}>
-        <div className="page-container">
-          <div className="feature-strip-grid">
-            {FEATURES.map((f, i) => (
-              <AnimatedSection key={f.title} delay={i * 0.08}>
-                <motion.div
-                  className="feature-card"
-                  whileHover={{ y: -3, boxShadow: '0 10px 28px rgba(196,69,105,0.12)' }}
-                  transition={{ duration: 0.25 }}
-                  style={{
-                    background: '#fff',
-                    border: '1px solid rgba(248,200,220,0.35)',
-                    borderRadius: '20px',
-                    boxShadow: '0 2px 12px rgba(196,69,105,0.06)',
-                  }}
-                >
-                  <div className="feature-icon-wrapper" style={{
-                    width: '48px', height: '48px', borderRadius: '14px',
-                    background: f.color,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    boxShadow: `0 4px 10px ${f.iconColor}25`,
-                  }}>
-                    <f.icon size={20} color={f.iconColor} />
+      {/* ═══ BRAND STRIP ═══ */}
+      <section style={{
+        background: '#fff8f9',
+        borderTop: '1px solid rgba(196,69,105,0.1)',
+        borderBottom: '1px solid rgba(196,69,105,0.1)',
+        padding: '20px 0',
+      }}>
+        <div className="marquee-outer">
+          <div className="marquee-track">
+            {[...Array(4)].map((_, dupIdx) => (
+              <div key={dupIdx} style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+                {[
+                  '/strip_logos/handmade.png',
+                  '/strip_logos/gift.png',
+                  '/strip_logos/eco.png',
+                  '/strip_logos/fast.png',
+                  '/strip_logos/sustainable.png',
+                  '/strip_logos/image.png',
+                ].map((src) => (
+                  <div key={src + dupIdx} style={{ padding: '0 44px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <img src={src} alt="" style={{ height: 70, width: 'auto', objectFit: 'contain', display: 'block' }} />
                   </div>
-                  <div>
-                    <div className="feature-title" style={{ fontWeight: 800, color: '#1A0A05', fontSize: '0.875rem', lineHeight: 1.3 }}>
-                      {f.title}
-                    </div>
-                    <div className="feature-desc" style={{ fontSize: '0.72rem', color: '#9E7B6C', marginTop: '3px', lineHeight: 1.5 }}>
-                      {f.desc}
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatedSection>
+                ))}
+              </div>
             ))}
           </div>
         </div>
@@ -1164,7 +1079,7 @@ export default function Home() {
         </div>
       </section>
 
-    {/* ═══ INSTAGRAM FEED ═══ */}
+      {/* ═══ INSTAGRAM FEED ═══ */}
       {/*  {INSTA_POST_URLS.length > 0 && (
         <section style={{ padding: 'clamp(48px, 8vw, 96px) 0', background: 'linear-gradient(180deg, #fffaf5 0%, #fff5f8 100%)' }}>
           <div className="page-container">
