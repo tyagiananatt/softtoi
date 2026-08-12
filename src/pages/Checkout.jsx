@@ -16,6 +16,7 @@ const empty = { firstName: '', lastName: '', email: '', phone: '', address: '', 
 export default function Checkout() {
   const [step, setStep] = useState(0)
   const [form, setForm] = useState(empty)
+  const [paymentMethod, setPaymentMethod] = useState('COD')
   const [errors, setErrors] = useState({})
   const [placing, setPlacing] = useState(false)
   const [order, setOrder] = useState(null)
@@ -70,43 +71,125 @@ export default function Checkout() {
     setStep(s => s + 1)
   }
 
+  const loadRazorpayScript = () => {
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.onload = () => {
+        resolve(true);
+      };
+      script.onerror = () => {
+        resolve(false);
+      };
+      document.body.appendChild(script);
+    });
+  };
+
   const handlePlace = async () => {
     setPlacing(true)
     try {
       const payload = {
         items: items.map(i => ({ product: i._id, name: i.name, image: i.imageUrl || i.image, price: i.price, quantity: i.quantity })),
-        shipping: form, subtotal, shippingCost, total, paymentMethod: 'COD',
+        shipping: form, subtotal, shippingCost, total, paymentMethod
       }
-      const res = await api.post('/orders', payload)
-      setOrder(res.data)
-      clearCart()
-      setStep(3)
+      
+      if (paymentMethod === 'Razorpay') {
+        const res = await loadRazorpayScript();
+        if (!res) {
+          addToast("Razorpay SDK failed to load. Are you online?", 'error');
+          setPlacing(false);
+          return;
+        }
 
-      // Send order confirmation via EmailJS (non-blocking)
-      const itemsList = payload.items.map(i => `${i.name} × ${i.quantity} — ₹${(i.price * i.quantity).toLocaleString('en-IN')}`).join('\n')
-      emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        {
-          to_email:   form.email,
-          to_name:    `${form.firstName} ${form.lastName}`,
-          order_id:   res.data.orderId,
-          items_list: itemsList,
-          subtotal:   `₹${subtotal.toLocaleString('en-IN')}`,
-          shipping:   shippingCost === 0 ? 'FREE' : `₹${shippingCost}`,
-          total:      `₹${total.toLocaleString('en-IN')}`,
-          address:    `${form.address}, ${form.city}, ${form.state} - ${form.zipCode}`,
-          phone:      form.phone,
-        },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      ).then(() => console.log('✅ Order email sent'))
-       .catch(err => console.error('❌ EmailJS error:', err))
+        const result = await api.post('/orders/razorpay/create-order', { total });
+        if (!result) {
+          addToast("Server error. Please try again.", 'error');
+          setPlacing(false);
+          return;
+        }
 
-    } catch {
-      addToast('Failed to place order. Please try again.', 'error')
+        const { amount, orderId, keyId, currency } = result.data;
+
+        const options = {
+          key: keyId,
+          amount: amount,
+          currency: currency,
+          name: "Softtoi",
+          description: "Purchase from Softtoi",
+          order_id: orderId,
+          handler: async function (response) {
+            try {
+              const verifyPayload = {
+                ...payload,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_signature: response.razorpay_signature,
+              };
+
+              const verifyRes = await api.post('/orders/razorpay/verify-payment', verifyPayload);
+              
+              setOrder(verifyRes.data.order);
+              clearCart();
+              setStep(3);
+              sendEmail(verifyRes.data.order);
+            } catch (err) {
+              addToast('Payment verification failed.', 'error');
+            }
+          },
+          prefill: {
+            name: `${form.firstName} ${form.lastName}`,
+            email: form.email,
+            contact: form.phone,
+          },
+          theme: {
+            color: "#F8C8DC",
+          },
+        };
+
+        const paymentObject = new window.Razorpay(options);
+        paymentObject.on('payment.failed', function (response) {
+          addToast(response.error.description, 'error');
+        });
+        paymentObject.open();
+
+      } else {
+        const res = await api.post('/orders', payload)
+        setOrder(res.data)
+        clearCart()
+        setStep(3)
+        sendEmail(res.data)
+      }
+
+    } catch (error) {
+      addToast(error.response?.data?.message || 'Failed to place order. Please try again.', 'error')
     } finally {
       setPlacing(false)
     }
+  }
+
+  const sendEmail = (orderData) => {
+    const payload = {
+      items: items.map(i => ({ product: i._id, name: i.name, image: i.imageUrl || i.image, price: i.price, quantity: i.quantity })),
+      shipping: form, subtotal, shippingCost, total, paymentMethod
+    }
+    const itemsList = payload.items.map(i => `${i.name} × ${i.quantity} — ₹${(i.price * i.quantity).toLocaleString('en-IN')}`).join('\n')
+    emailjs.send(
+      import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      {
+        to_email:   form.email,
+        to_name:    `${form.firstName} ${form.lastName}`,
+        order_id:   orderData.orderId,
+        items_list: itemsList,
+        subtotal:   `₹${subtotal.toLocaleString('en-IN')}`,
+        shipping:   shippingCost === 0 ? 'FREE' : `₹${shippingCost}`,
+        total:      `₹${total.toLocaleString('en-IN')}`,
+        address:    `${form.address}, ${form.city}, ${form.state} - ${form.zipCode}`,
+        phone:      form.phone,
+      },
+      import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    ).then(() => console.log('✅ Order email sent'))
+     .catch(err => console.error('❌ EmailJS error:', err))
   }
 
   const set = (k, v) => { setForm(f => ({ ...f, [k]: v })); setErrors(e => ({ ...e, [k]: '' })) }
@@ -256,15 +339,26 @@ export default function Checkout() {
                 {step === 2 && (
                   <div>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#7A5C4E', marginBottom: '24px' }}>Payment Method</h2>
-                    <label style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', background: '#FFF6EC', borderRadius: '16px', padding: '20px', border: '2px solid #F8C8DC', cursor: 'pointer' }}>
-                      <input type="radio" checked readOnly style={{ marginTop: '2px' }} />
-                      <div>
-                        <div style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '4px' }}>Cash on Delivery (COD)</div>
-                        <div style={{ fontSize: '0.8125rem', color: '#9E7B6C', lineHeight: 1.6 }}>
-                          Pay in cash when your order arrives at your doorstep. No online payment required. Safe and convenient.
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                      <label style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', background: paymentMethod === 'Razorpay' ? 'rgba(248,200,220,0.1)' : '#FFF6EC', borderRadius: '16px', padding: '20px', border: `2px solid ${paymentMethod === 'Razorpay' ? '#C44569' : 'transparent'}`, cursor: 'pointer', transition: 'all 0.2s' }}>
+                        <input type="radio" name="payment" value="Razorpay" checked={paymentMethod === 'Razorpay'} onChange={() => setPaymentMethod('Razorpay')} style={{ marginTop: '2px', accentColor: '#C44569' }} />
+                        <div>
+                          <div style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '4px' }}>Online Payment (Razorpay)</div>
+                          <div style={{ fontSize: '0.8125rem', color: '#9E7B6C', lineHeight: 1.6 }}>
+                            Pay securely using UPI, Credit/Debit Cards, NetBanking, or Wallets.
+                          </div>
                         </div>
-                      </div>
-                    </label>
+                      </label>
+                      <label style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', background: paymentMethod === 'COD' ? 'rgba(248,200,220,0.1)' : '#FFF6EC', borderRadius: '16px', padding: '20px', border: `2px solid ${paymentMethod === 'COD' ? '#C44569' : 'transparent'}`, cursor: 'pointer', transition: 'all 0.2s' }}>
+                        <input type="radio" name="payment" value="COD" checked={paymentMethod === 'COD'} onChange={() => setPaymentMethod('COD')} style={{ marginTop: '2px', accentColor: '#C44569' }} />
+                        <div>
+                          <div style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '4px' }}>Cash on Delivery (COD)</div>
+                          <div style={{ fontSize: '0.8125rem', color: '#9E7B6C', lineHeight: 1.6 }}>
+                            Pay in cash when your order arrives at your doorstep. Safe and convenient.
+                          </div>
+                        </div>
+                      </label>
+                    </div>
                     <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
                       <button onClick={() => setStep(1)} className="btn-secondary">← Back</button>
                       <button onClick={handlePlace} disabled={placing} className="btn-primary">

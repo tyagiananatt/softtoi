@@ -66,7 +66,7 @@ export default function App() {
         <Route path="/cart" element={<PublicLayout><CustomerProtectedRoute><Cart /></CustomerProtectedRoute></PublicLayout>} />
         <Route path="/checkout" element={<PublicLayout><CustomerProtectedRoute><Checkout /></CustomerProtectedRoute></PublicLayout>} />
         <Route path="/login" element={<PublicLayout><Login /></PublicLayout>} />
-        <Route path="/orders" element={<PublicLayout><Orders /></PublicLayout>} />
+        <Route path="/orders" element={<PublicLayout><CustomerProtectedRoute><Orders /></CustomerProtectedRoute></PublicLayout>} />
         <Route path="/profile" element={<PublicLayout><CustomerProtectedRoute><Profile /></CustomerProtectedRoute></PublicLayout>} />
         <Route path="/wishlist" element={<PublicLayout><CustomerProtectedRoute><Wishlist /></CustomerProtectedRoute></PublicLayout>} />
         <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />

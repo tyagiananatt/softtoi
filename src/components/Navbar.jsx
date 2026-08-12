@@ -92,11 +92,6 @@ export default function Navbar() {
 
           {/* Right icons */}
           <div className="navbar-right" style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0, minWidth: 0, marginLeft: 'auto' }}>
-            <Link to="/" className="show-mobile" style={{ textDecoration: 'none' }}>
-              <IconBtn label="Home" as="div">
-                <Home size={19} />
-              </IconBtn>
-            </Link>
             <Link to="/products" className="show-mobile" style={{ textDecoration: 'none' }}>
               <IconBtn label="Shop" as="div">
                 <Store size={19} />
@@ -117,8 +112,8 @@ export default function Navbar() {
                 {itemCount > 0 && <Badge count={itemCount} animate />}
               </IconBtn>
             </Link>
-            <Link to={accountPath} style={{ textDecoration: 'none' }}>
-              <IconBtn label="Admin" as="div">
+            <Link to={accountPath} className="hide-mobile" style={{ textDecoration: 'none' }}>
+              <IconBtn label="Profile" as="div">
                 <User size={20} />
               </IconBtn>
             </Link>
