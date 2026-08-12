@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { Heart, ArrowRight } from 'lucide-react'
 
 // ── Single keychain card (matches HTML structure exactly) ─────────────────
 function KeychainCard({ product }) {
@@ -676,14 +677,21 @@ export default function KeychainCarousel({ products = [] }) {
         <div className="keychain-section">
 
           {/* Header */}
-          <div className="section-header">
-            <span className="section-tag">Our Bestsellers</span>
-            <h2 className="section-title">
-              Adorable <span className="accent">Keychains</span>
-            </h2>
-            <p className="section-subtitle">
-              Handcrafted with love — tiny treasures that bring big smiles. Each keychain tells its own little story.
-            </p>
+          <div style={{ display: 'flex', flexDirection: 'column', marginBottom: 'clamp(24px, 4vw, 48px)', padding: '0 clamp(16px, 4vw, 24px)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'nowrap', gap: '8px' }}>
+              <h2 style={{ fontSize: 'clamp(1.2rem, 4.5vw, 2rem)', fontWeight: 700, color: '#4a3033', margin: 0, fontFamily: 'Georgia, serif', whiteSpace: 'nowrap' }}>
+                Adorable Keychains
+              </h2>
+              <Link to="/products?category=keychains" style={{ textDecoration: 'none', flexShrink: 0 }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#eb677d', fontSize: 'clamp(0.75rem, 3vw, 0.9rem)', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                  View All <ArrowRight size={14} />
+                </span>
+              </Link>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '6px' }}>
+              <div style={{ width: '40px', height: '3px', backgroundColor: '#eb677d', borderRadius: '4px' }} />
+              <Heart fill="#eb677d" color="#eb677d" size={12} />
+            </div>
           </div>
 
           {/* Carousel */}

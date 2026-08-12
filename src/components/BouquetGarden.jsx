@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { Heart, ArrowRight } from 'lucide-react'
 
 // ── CSS injected once ──────────────────────────────────────────────────────
 const STYLES = `
@@ -568,17 +569,21 @@ export default function BouquetGarden({ products = [] }) {
       ))}
 
       {/* Header */}
-      <div style={{ textAlign:'center', marginBottom:60, position:'relative', zIndex:5 }}>
-        <span style={{ display:'inline-flex', alignItems:'center', gap:6, background:'linear-gradient(135deg,#FFE4EC,#EED6C4)', color:'#7A5C4E', fontSize:'0.78rem', fontWeight:700, letterSpacing:'0.18em', textTransform:'uppercase', padding:'10px 22px', borderRadius:50, marginBottom:18, boxShadow:'0 4px 14px rgba(248,200,220,0.4)' }}>
-          🌸 Handmade Blooms
-        </span>
-        <h2 style={{ fontSize:'clamp(2rem,5vw,3.4rem)', fontWeight:800, color:'#7A5C4E', marginBottom:14, letterSpacing:-1, lineHeight:1.1 }}>
-          Bouquets That <br />
-          <span style={{ background:'linear-gradient(135deg,#E8A0B8,#C44569)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>Bloom Forever</span>
-        </h2>
-        <p style={{ color:'#9E7B6C', fontSize:'1.05rem', maxWidth:580, margin:'0 auto', lineHeight:1.6 }}>
-          Crocheted with patience, gifted with love. Our flowers never wilt — they're here to bring joy season after season.
-        </p>
+      <div style={{ position: 'relative', zIndex: 5, display: 'flex', flexDirection: 'column', marginBottom: 'clamp(24px, 4vw, 48px)', padding: '0 clamp(16px, 4vw, 24px)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'nowrap', gap: '8px' }}>
+          <h2 style={{ fontSize: 'clamp(1.2rem, 4.5vw, 2rem)', fontWeight: 700, color: '#4a3033', margin: 0, fontFamily: 'Georgia, serif', whiteSpace: 'nowrap' }}>
+            Handmade Blooms
+          </h2>
+          <Link to="/products?category=flowers" style={{ textDecoration: 'none', flexShrink: 0 }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#eb677d', fontSize: 'clamp(0.75rem, 3vw, 0.9rem)', fontWeight: 600, whiteSpace: 'nowrap' }}>
+              View All <ArrowRight size={14} />
+            </span>
+          </Link>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '6px' }}>
+          <div style={{ width: '40px', height: '3px', backgroundColor: '#eb677d', borderRadius: '4px' }} />
+          <Heart fill="#eb677d" color="#eb677d" size={12} />
+        </div>
       </div>
 
       {/* Stage */}

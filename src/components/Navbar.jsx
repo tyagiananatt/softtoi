@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Home, Search, Heart, ShoppingBag, ShoppingCart, User, Menu, X, Store } from 'lucide-react'
+import { Search, Heart, ShoppingBag, ShoppingCart, User, Menu, X, Package } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
@@ -12,14 +12,12 @@ const LINKS = [
   { label: 'Keychains', to: '/products?category=keychains' },
   { label: 'Soft Toys', to: '/products?category=soft-toys' },
   { label: 'Flowers', to: '/products?category=flowers' },
-  // { label: 'About', to: '/about' },
-  // { label: 'Contact', to: '/contact' },
 ]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
   const [searchQ, setSearchQ] = useState('')
   const { itemCount } = useCart()
   const { items: wishItems } = useWishlist()
@@ -41,7 +39,9 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handler)
   }, [])
 
-  useEffect(() => { setMobileOpen(false) }, [location.pathname, location.search])
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [location.pathname, location.search])
 
   const handleSearch = (e) => {
     e.preventDefault()
@@ -57,82 +57,102 @@ export default function Navbar() {
       <nav className="navbar-shell" style={{
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
         transition: 'background 0.35s, box-shadow 0.35s, border-color 0.35s',
-        background: scrolled ? 'rgba(255,255,255,0.97)' : 'transparent',
+        background: scrolled ? 'rgba(255,255,255,0.98)' : '#fff',
         backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        boxShadow: scrolled ? '0 1px 0 rgba(196,69,105,0.1), 0 4px 24px rgba(26,10,5,0.06)' : 'none',
+        boxShadow: scrolled ? '0 4px 24px rgba(122,92,78,0.06)' : '0 1px 0 rgba(248,200,220,0.3)',
       }}>
-        <div className="page-container navbar-inner" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '70px', gap: '12px', width: '100%', minWidth: 0 }}>
+        <div className="page-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '70px', gap: '12px', width: '100%', minWidth: 0, padding: '0 1rem' }}>
 
           {/* Logo */}
-          <Link to="/" className="navbar-logo" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+          <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
             <img
               src="/navlogo.png"
               alt="SoftToi"
-              style={{ height: '52px', width: 'auto', objectFit: 'contain', display: 'block', flexShrink: 0 }}
+              style={{ height: '48px', width: 'auto', objectFit: 'contain', display: 'block' }}
             />
           </Link>
 
-          {/* Desktop nav */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '2px', flex: 1, justifyContent: 'center' }} className="hide-mobile">
+          {/* Desktop Links (Hidden on Mobile) */}
+          <div className="hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: '4px', flex: 1, justifyContent: 'center' }}>
             {LINKS.map(l => (
               <Link key={l.to} to={l.to} style={{
-                padding: '8px 14px', borderRadius: '10px', fontSize: '0.875rem', fontWeight: 500,
-                color: isActive(l.to) ? '#C44569' : '#4A2E20',
+                padding: '8px 16px', fontSize: '0.875rem', fontWeight: 600,
+                color: isActive(l.to) ? '#C44569' : '#7A5C4E',
                 textDecoration: 'none', transition: 'all 0.2s',
-                background: isActive(l.to) ? 'rgba(196,69,105,0.08)' : 'transparent',
+                borderBottom: isActive(l.to) ? '2px solid #C44569' : '2px solid transparent',
                 whiteSpace: 'nowrap',
               }}
-                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(196,69,105,0.07)'; e.currentTarget.style.color = '#C44569' }}
-                onMouseLeave={e => { e.currentTarget.style.background = isActive(l.to) ? 'rgba(196,69,105,0.08)' : 'transparent'; e.currentTarget.style.color = isActive(l.to) ? '#C44569' : '#4A2E20' }}
+                onMouseEnter={e => e.currentTarget.style.color = '#C44569'}
+                onMouseLeave={e => e.currentTarget.style.color = isActive(l.to) ? '#C44569' : '#7A5C4E'}
               >
                 {l.label}
               </Link>
             ))}
           </div>
 
-          {/* Right icons */}
-          <div className="navbar-right" style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0, minWidth: 0, marginLeft: 'auto' }}>
-            <Link to="/products" className="show-mobile" style={{ textDecoration: 'none' }}>
-              <IconBtn label="Shop" as="div">
-                <Store size={19} />
-              </IconBtn>
-            </Link>
+          {/* Right Icons */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0, marginRight: '-4px' }}>
             <IconBtn label="Search" onClick={() => setSearchOpen(true)}>
-              <Search size={20} />
+              <Search size={22} />
             </IconBtn>
-            <Link to="/wishlist" style={{ position: 'relative', textDecoration: 'none' }}>
-              <IconBtn label="Wishlist" as="div">
-                <Heart size={20} />
-                {wishItems.length > 0 && <Badge count={wishItems.length} />}
-              </IconBtn>
-            </Link>
+
             <Link to="/cart" style={{ position: 'relative', textDecoration: 'none' }}>
               <IconBtn label="Cart" as="div">
-                <ShoppingCart size={20} />
+                <ShoppingBag size={22} />
                 {itemCount > 0 && <Badge count={itemCount} animate />}
               </IconBtn>
             </Link>
-            <Link to={accountPath} className="hide-mobile" style={{ textDecoration: 'none' }}>
-              <IconBtn label="Profile" as="div">
-                <User size={20} />
-              </IconBtn>
-            </Link>
-            {/* Hamburger */}
+
+            {/* Desktop Only Icons */}
+            <div className="hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Link to="/wishlist" style={{ position: 'relative', textDecoration: 'none' }}>
+                <IconBtn label="Wishlist" as="div">
+                  <Heart size={22} />
+                  {wishItems.length > 0 && <Badge count={wishItems.length} />}
+                </IconBtn>
+              </Link>
+              <Link to={accountPath} style={{ textDecoration: 'none' }}>
+                <IconBtn label="Profile" as="div">
+                  <User size={22} />
+                </IconBtn>
+              </Link>
+            </div>
+
             <button
               onClick={() => setMobileOpen(v => !v)}
-              className="show-mobile"
+              className="mobile-flex"
               style={{
                 background: 'none', border: 'none', cursor: 'pointer',
-                width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                width: '36px', height: '36px', alignItems: 'center', justifyContent: 'center',
                 borderRadius: '10px', color: '#7A5C4E',
               }}
             >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
 
-        {/* Mobile menu */}
+        {/* Mobile Extra Rows (Hidden on Desktop) */}
+        <div className="mobile-block mobile-extra-rows">
+          {/* Mobile Links Row (Scrollable) */}
+          <div className="mobile-links-container" style={{
+            display: 'flex', overflowX: 'auto', WebkitOverflowScrolling: 'touch', justifyContent: 'space-between',
+            padding: '0 0.5rem', scrollbarWidth: 'none', msOverflowStyle: 'none', borderBottom: '1px solid rgba(248,200,220,0.2)'
+          }}>
+            {LINKS.map(l => (
+              <Link key={l.to} to={l.to} style={{
+                padding: '12px 12px', fontSize: '0.85rem', fontWeight: 600,
+                color: isActive(l.to) ? '#C44569' : '#7A5C4E',
+                textDecoration: 'none', whiteSpace: 'nowrap',
+                borderBottom: isActive(l.to) ? '2px solid #C44569' : '2px solid transparent',
+              }}>
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile Hamburger Menu Dropdown */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
@@ -142,8 +162,10 @@ export default function Navbar() {
                 background: 'rgba(255,255,255,0.98)', backdropFilter: 'blur(16px)',
                 borderTop: '1px solid rgba(248,200,220,0.3)',
                 padding: '16px',
+                position: 'absolute', top: '70px', left: 0, right: 0,
+                boxShadow: '0 10px 24px rgba(122,92,78,0.1)'
               }}
-              className="navbar-mobile-panel"
+              className="mobile-block"
             >
               {LINKS.map(l => (
                 <Link key={l.to} to={l.to} style={{
@@ -155,15 +177,28 @@ export default function Navbar() {
                   {l.label}
                 </Link>
               ))}
-              <div className="navbar-mobile-actions" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', padding: '8px 0 4px' }}>
-                <Link to={accountPath} style={{ minWidth: 0 }}>
+
+              <div style={{ borderTop: '1px solid rgba(248,200,220,0.4)', margin: '12px 0 8px' }}></div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                <Link to={accountPath} style={{ minWidth: 0, textDecoration: 'none' }}>
                   <button className="btn-secondary" style={{ width: '100%', justifyContent: 'center', padding: '12px 14px' }}>
                     <User size={16} /> {isCustomerAuth ? 'Profile' : 'Login'}
                   </button>
                 </Link>
-                <Link to="/wishlist" style={{ minWidth: 0 }}>
-                  <button className="btn-secondary" style={{ width: '100%', justifyContent: 'center' }}>
-                    <Heart size={16} /> Wishlist
+                <Link to="/orders" style={{ minWidth: 0, textDecoration: 'none' }}>
+                  <button className="btn-secondary" style={{ width: '100%', justifyContent: 'center', padding: '12px 14px' }}>
+                    <Package size={16} /> My Orders
+                  </button>
+                </Link>
+                <Link to="/cart" style={{ minWidth: 0, textDecoration: 'none' }}>
+                  <button className="btn-secondary" style={{ width: '100%', justifyContent: 'center', padding: '12px 14px' }}>
+                    <ShoppingBag size={16} /> Cart {itemCount > 0 ? `(${itemCount})` : ''}
+                  </button>
+                </Link>
+                <Link to="/wishlist" style={{ minWidth: 0, textDecoration: 'none' }}>
+                  <button className="btn-secondary" style={{ width: '100%', justifyContent: 'center', padding: '12px 14px' }}>
+                    <Heart size={16} /> Wishlist {wishItems.length > 0 ? `(${wishItems.length})` : ''}
                   </button>
                 </Link>
               </div>
@@ -172,7 +207,7 @@ export default function Navbar() {
         </AnimatePresence>
       </nav>
 
-      {/* Search modal */}
+      {/* Desktop Search Modal */}
       <AnimatePresence>
         {searchOpen && (
           <motion.div
@@ -218,8 +253,17 @@ export default function Navbar() {
       </AnimatePresence>
 
       <style>{`
-        @media (max-width: 768px) { .hide-mobile { display: none !important; } }
-        @media (min-width: 769px) { .show-mobile { display: none !important; } }
+        .mobile-links-container::-webkit-scrollbar { display: none; }
+        .mobile-flex { display: none !important; }
+        .mobile-block { display: none !important; }
+        
+        @media (max-width: 768px) { 
+          .hide-mobile { display: none !important; } 
+          .mobile-flex { display: flex !important; }
+          .mobile-block { display: block !important; }
+          /* On mobile, pad for logo row + links row */
+          main > div { padding-top: 108px !important; }
+        }
       `}</style>
     </>
   )
@@ -227,8 +271,8 @@ export default function Navbar() {
 
 function IconBtn({ children, onClick, label, as = 'button' }) {
   const style = {
-    width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-    borderRadius: '10px', color: '#7A5C4E', transition: 'background 0.2s', position: 'relative',
+    width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center',
+    borderRadius: '100px', color: '#7A5C4E', transition: 'all 0.2s', position: 'relative',
     cursor: 'pointer', background: 'transparent', border: 'none',
   }
   if (as === 'div') return (
@@ -252,10 +296,10 @@ function Badge({ count, animate }) {
       initial={animate ? { scale: 1.4 } : {}}
       animate={{ scale: 1 }}
       style={{
-        position: 'absolute', top: '-2px', right: '-2px',
-        background: 'linear-gradient(135deg, #E8A0B8, #F8C8DC)',
+        position: 'absolute', top: '-4px', right: '-4px',
+        background: '#C44569',
         color: '#fff', borderRadius: '50%',
-        width: '18px', height: '18px', fontSize: '0.6rem', fontWeight: 700,
+        width: '18px', height: '18px', fontSize: '0.65rem', fontWeight: 800,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         border: '2px solid #fff', lineHeight: 1,
       }}

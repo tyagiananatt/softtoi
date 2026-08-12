@@ -408,6 +408,7 @@ export default function HeroSlider({ slides = [] }) {
         @media (max-width: 768px) {
             .hero-slider-wrapper {
                 aspect-ratio: 16 / 9; /* Slightly taller than desktop, but not overly tall */
+                border-radius: 0 0 clamp(8px, 4vw, 24px) clamp(8px, 4vw, 24px); /* Flat top, rounded bottom */
             }
             .safe-padding {
                 padding-left: 10vw;

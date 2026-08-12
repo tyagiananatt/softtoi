@@ -792,7 +792,7 @@ export default function Home() {
     <div>
       {/* ═══ HERO ═══ */}
       <section className="hero-section" style={{
-        background: 'linear-gradient(150deg, #fff 0%, #fff5f8 40%, #fffaf5 100%)',
+        background: 'linear-gradient(150deg, #fff5f8 0%, #fff8f4 50%, #fffaf5 100%)',
         position: 'relative', overflow: 'hidden',
       }}>
         <div className="dot-pattern" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
@@ -897,21 +897,21 @@ export default function Home() {
       <section style={{ background: '#fff', padding: 'clamp(40px, 6vw, 72px) 0 clamp(24px, 4vw, 48px)', overflow: 'hidden' }}>
         <div className="page-container">
           <AnimatedSection>
-            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 'clamp(24px, 4vw, 48px)', flexWrap: 'wrap', gap: '16px' }}>
-              <div>
-                <div className="section-label">Curated Selection</div>
-                <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', fontWeight: 900, color: '#1A0A05', letterSpacing: '-0.025em' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', marginBottom: 'clamp(24px, 4vw, 48px)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'nowrap', gap: '8px' }}>
+                <h2 style={{ fontSize: 'clamp(1.2rem, 4.5vw, 2rem)', fontWeight: 700, color: '#4a3033', margin: 0, fontFamily: 'Georgia, serif', whiteSpace: 'nowrap' }}>
                   Featured Products
                 </h2>
-                <p style={{ color: '#8B6655', fontSize: '1rem', maxWidth: '440px', margin: '3px auto 0', lineHeight: 1.7 }}>
-                  Explore our <a href="/products" style={{ color: '#C44569' }}>handmade unique</a> products right now.
-                </p>
+                <Link to="/products" style={{ textDecoration: 'none', flexShrink: 0 }}>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#eb677d', fontSize: 'clamp(0.75rem, 3vw, 0.9rem)', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                    View All <ArrowRight size={14} />
+                  </span>
+                </Link>
               </div>
-              <Link to="/products" style={{ textDecoration: 'none' }}>
-                <button className="btn-secondary" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  View All <ArrowRight size={16} />
-                </button>
-              </Link>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '6px' }}>
+                <div style={{ width: '40px', height: '3px', backgroundColor: '#eb677d', borderRadius: '4px' }} />
+                <Heart fill="#eb677d" color="#eb677d" size={12} />
+              </div>
             </div>
           </AnimatedSection>
         </div>
@@ -1043,14 +1043,21 @@ export default function Home() {
       <section style={{ padding: 'clamp(36px, 6vw, 72px) 0', background: 'linear-gradient(180deg, #fff 0%, #fff5f8 100%)' }}>
         <div className="page-container">
           <AnimatedSection>
-            <div style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 56px)' }}>
-              <div className="section-label">Happy Customers</div>
-              <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.75rem)', fontWeight: 900, color: '#1A0A05', letterSpacing: '-0.025em' }}>
-                What People Are Saying
-              </h2>
-              <p style={{ color: '#8B6655', fontSize: 'clamp(0.875rem, 2vw, 1rem)', maxWidth: '440px', margin: '14px auto 0', lineHeight: 1.7 }}>
-                Real reviews from verified buyers across our collection.
-              </p>
+            <div style={{ display: 'flex', flexDirection: 'column', marginBottom: 'clamp(24px, 4vw, 48px)', padding: '0 clamp(16px, 4vw, 24px)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'nowrap', gap: '8px' }}>
+                <h2 style={{ fontSize: 'clamp(1.2rem, 4.5vw, 2rem)', fontWeight: 700, color: '#4a3033', margin: 0, fontFamily: 'Georgia, serif', whiteSpace: 'nowrap' }}>
+                  Happy Customers
+                </h2>
+                <Link to="/products" style={{ textDecoration: 'none', flexShrink: 0 }}>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#eb677d', fontSize: 'clamp(0.75rem, 3vw, 0.9rem)', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                    Shop & Review <ArrowRight size={14} />
+                  </span>
+                </Link>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '6px' }}>
+                <div style={{ width: '40px', height: '3px', backgroundColor: '#eb677d', borderRadius: '4px' }} />
+                <Heart fill="#eb677d" color="#eb677d" size={12} />
+              </div>
             </div>
           </AnimatedSection>
 
@@ -1069,15 +1076,6 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-              <AnimatedSection>
-                <div style={{ textAlign: 'center', marginTop: '44px' }}>
-                  <Link to="/products" style={{ textDecoration: 'none' }}>
-                    <button className="btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                      Shop & Leave a Review <ArrowRight size={16} />
-                    </button>
-                  </Link>
-                </div>
-              </AnimatedSection>
             </>
           )}
         </div>
