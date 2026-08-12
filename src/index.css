@@ -1023,3 +1023,16 @@ body {
     margin: 0 4px;
   }
 }
+
+/* --- Checkout Grid --- */
+.checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+}

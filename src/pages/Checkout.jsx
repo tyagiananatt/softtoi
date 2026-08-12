@@ -235,8 +235,7 @@ export default function Checkout() {
                 </div>
               ))}
             </div>
-
-            <div className="checkout-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 320px', gap: '28px', alignItems: 'start' }}>
+            <div className="checkout-grid">
 
               {/* Main */}
               <div className="checkout-main" style={{ background: '#fff', borderRadius: '20px', padding: '28px', border: '1px solid rgba(248,200,220,0.2)' }}>
