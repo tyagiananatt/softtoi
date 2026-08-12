@@ -308,8 +308,8 @@ function LogoShowcase() {
 }
 
 // ─── New Arrivals Slider ──────────────────────────────────────────────────────
-const SLIDE_WIDTH = 280
-const SLIDE_GAP = 20
+const SLIDE_WIDTH = 230
+const SLIDE_GAP = 16
 
 function NewArrivalsSlider({ products }) {
   const [current, setCurrent] = useState(0)
@@ -346,7 +346,7 @@ function NewArrivalsSlider({ products }) {
       <div
         style={{
           position: 'relative', display: 'flex', justifyContent: 'center',
-          alignItems: 'center', height: '460px',
+          alignItems: 'center', height: '380px',
           cursor: dragging ? 'grabbing' : 'grab', userSelect: 'none',
         }}
         onMouseDown={e => onDragStart(e.clientX)}
@@ -373,8 +373,9 @@ function NewArrivalsSlider({ products }) {
             <motion.div
               key={product._id}
               animate={{ x, scale, opacity, y: isCenter ? -8 : 0 }}
-              transition={{ type: 'spring', stiffness: 280, damping: 28 }}
+              transition={{ type: 'spring', stiffness: 120, damping: 20, mass: 0.8 }}
               style={{
+                willChange: 'transform, opacity',
                 position: 'absolute', width: SLIDE_WIDTH, zIndex,
                 borderRadius: '24px', overflow: 'hidden', background: '#fff',
                 boxShadow: isCenter
@@ -387,7 +388,7 @@ function NewArrivalsSlider({ products }) {
               }}
               onClick={() => !isCenter && goTo(idx)}
             >
-              <div style={{ position: 'relative', height: '240px', overflow: 'hidden', background: '#fff5f8' }}>
+              <div style={{ position: 'relative', height: '200px', overflow: 'hidden', background: '#fff5f8' }}>
                 <motion.img
                   src={product.imageUrl || product.images?.[0] || product.image}
                   alt={product.name}
@@ -821,8 +822,8 @@ export default function Home() {
             {loading ? (
               [...Array(4)].map((_, i) => (
                 <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
-                   <div className="skeleton" style={{ width: 'clamp(60px, 17vw, 220px)', height: 'clamp(60px, 17vw, 220px)', borderRadius: '50%' }}></div>
-                   <div className="skeleton" style={{ width: '60px', height: '14px', borderRadius: '4px' }}></div>
+                  <div className="skeleton" style={{ width: 'clamp(60px, 17vw, 220px)', height: 'clamp(60px, 17vw, 220px)', borderRadius: '50%' }}></div>
+                  <div className="skeleton" style={{ width: '60px', height: '14px', borderRadius: '4px' }}></div>
                 </div>
               ))
             ) : apiError ? null : (
@@ -835,19 +836,19 @@ export default function Home() {
                     flowers: '/category_card/flowers.png',
                     'cute-vault-1775019784062': '/category_card/softtoy.png'
                   }[cat.slug] || cat.image;
-                  
+
                   return (
                     <Link to={`/products?category=${cat.slug}`} key={cat._id} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(8px, 1.5vw, 16px)', cursor: 'pointer' }}>
-                      <motion.div 
+                      <motion.div
                         whileHover={{ scale: 1.05 }}
                         transition={{ type: "spring", stiffness: 300 }}
-                        style={{ 
-                          width: 'clamp(64px, 18vw, 230px)', 
-                          height: 'clamp(64px, 18vw, 230px)', 
-                          borderRadius: '50%', 
-                          background: 'linear-gradient(45deg, #eb677d, #f8c8dc, #eb677d)', 
-                          display: 'flex', 
-                          justifyContent: 'center', 
+                        style={{
+                          width: 'clamp(64px, 18vw, 230px)',
+                          height: 'clamp(64px, 18vw, 230px)',
+                          borderRadius: '50%',
+                          background: 'linear-gradient(45deg, #eb677d, #f8c8dc, #eb677d)',
+                          display: 'flex',
+                          justifyContent: 'center',
                           alignItems: 'center',
                           padding: 'clamp(2px, 0.4vw, 4px)',
                           boxShadow: '0 4px 15px rgba(235, 103, 125, 0.15)',
