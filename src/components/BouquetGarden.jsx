@@ -307,7 +307,6 @@ function OrbitCircle({ products, currentIdx, posClass, animDirection }) {
           style={{ opacity: i === currentIdx ? 1 : 0 }}
         />
       ))}
-      <div className="bq-orbit-label">{products[currentIdx]?.name || ''}</div>
     </div>
   )
 }
