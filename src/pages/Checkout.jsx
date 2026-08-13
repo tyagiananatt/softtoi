@@ -16,29 +16,37 @@ const empty = { firstName: '', lastName: '', email: '', phone: '', address: '', 
 export default function Checkout() {
   const [step, setStep] = useState(0)
   const [form, setForm] = useState(empty)
+  const [selectedAddressId, setSelectedAddressId] = useState(null)
+  const [isNewAddress, setIsNewAddress] = useState(false)
+  const [savingAddress, setSavingAddress] = useState(false)
   const [paymentMethod, setPaymentMethod] = useState('COD')
   const [errors, setErrors] = useState({})
   const [placing, setPlacing] = useState(false)
   const [order, setOrder] = useState(null)
   const { items, subtotal, shippingCost, total, clearCart, isLPU, setIsLPU } = useCart()
   const { addToast } = useToast()
-  const { customerUser, isCustomerAuth } = useAuth()
+  const { customerUser, isCustomerAuth, refreshCustomer } = useAuth()
   const navigate = useNavigate()
 
   useEffect(() => {
     if (!customerUser) return
-    setForm(current => ({
-      ...current,
-      firstName: current.firstName || customerUser.fullName?.split(' ')[0] || '',
-      lastName: current.lastName || customerUser.fullName?.split(' ').slice(1).join(' ') || '',
-      email: current.email || customerUser.email || '',
-      phone: current.phone || customerUser.phone || '',
-      address: current.address || customerUser.defaultAddress?.address || '',
-      city: current.city || customerUser.defaultAddress?.city || '',
-      state: current.state || customerUser.defaultAddress?.state || '',
-      zipCode: current.zipCode || customerUser.defaultAddress?.zipCode || '',
-    }))
-  }, [customerUser])
+    if (customerUser.addresses && customerUser.addresses.length > 0) {
+      if (!selectedAddressId && !isNewAddress) {
+        const addr = customerUser.addresses[0]
+        setSelectedAddressId(addr._id)
+        setForm(addr)
+      }
+    } else {
+      setIsNewAddress(true)
+      setForm(current => ({
+        ...current,
+        firstName: current.firstName || customerUser.fullName?.split(' ')[0] || '',
+        lastName: current.lastName || customerUser.fullName?.split(' ').slice(1).join(' ') || '',
+        email: current.email || customerUser.email || '',
+        phone: current.phone || customerUser.phone || '',
+      }))
+    }
+  }, [customerUser, selectedAddressId, isNewAddress])
 
   if (items.length === 0 && !order) {
     return (
@@ -66,9 +74,24 @@ export default function Checkout() {
     return Object.keys(e).length === 0
   }
 
-  const handleNext = () => {
-    if (step === 0 && !validate()) return
-    setStep(s => s + 1)
+  const handleNext = async () => {
+    if (step === 0) {
+      if (!validate()) return
+      if (isNewAddress && isCustomerAuth) {
+        setSavingAddress(true)
+        try {
+          await api.post('/users/me/addresses', form)
+          if (refreshCustomer) await refreshCustomer()
+        } catch (err) {
+          console.error('Failed to save address', err)
+        } finally {
+          setSavingAddress(false)
+        }
+      }
+      setStep(1)
+    } else {
+      setStep(s => s + 1)
+    }
   }
 
   const loadRazorpayScript = () => {
@@ -280,30 +303,65 @@ export default function Checkout() {
                       </button>
                     </div>
 
-                    <div className="checkout-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                      <F label="First Name" v={form.firstName} onChange={v => set('firstName', v)} err={errors.firstName} />
-                      <F label="Last Name" v={form.lastName} onChange={v => set('lastName', v)} err={errors.lastName} />
-                      <F label="Email" type="email" v={form.email} onChange={v => set('email', v)} err={errors.email} />
-                      <F label="Phone" type="tel" v={form.phone} onChange={v => set('phone', v)} err={errors.phone} />
-                      <div style={{ gridColumn: '1/-1' }}>
-                        <F label="Address" v={form.address} onChange={v => set('address', v)} err={errors.address} />
+                    {customerUser?.addresses && customerUser.addresses.length > 0 && !isNewAddress && (
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '16px', marginBottom: '24px' }}>
+                        {customerUser.addresses.map(addr => (
+                          <div key={addr._id} onClick={() => { setSelectedAddressId(addr._id); setForm(addr); setErrors({}); }} style={{ border: `2px solid ${selectedAddressId === addr._id ? '#C44569' : '#EED6C4'}`, background: selectedAddressId === addr._id ? 'rgba(196,69,105,0.04)' : '#fff', padding: '16px', borderRadius: '12px', cursor: 'pointer', transition: 'all 0.2s', position: 'relative' }}>
+                            {selectedAddressId === addr._id && <CheckCircle size={20} color="#C44569" style={{ position: 'absolute', top: '16px', right: '16px' }} />}
+                            <div style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '4px' }}>{addr.firstName} {addr.lastName}</div>
+                            <div style={{ fontSize: '0.875rem', color: '#9E7B6C', lineHeight: 1.6 }}>
+                              {addr.address}, {addr.city}, {addr.state} - {addr.zipCode}<br/>
+                              {addr.phone}
+                            </div>
+                          </div>
+                        ))}
+                        <button type="button" onClick={() => {
+                          setIsNewAddress(true);
+                          setSelectedAddressId(null);
+                          setForm({ ...empty, firstName: customerUser.fullName?.split(' ')[0] || '', lastName: customerUser.fullName?.split(' ').slice(1).join(' ') || '', email: customerUser.email || '', phone: customerUser.phone || '' });
+                        }} style={{ padding: '16px', border: '2px dashed #EED6C4', borderRadius: '12px', background: 'transparent', color: '#C44569', fontWeight: 600, cursor: 'pointer' }}>
+                          + Add a New Address
+                        </button>
                       </div>
-                      <F label="City" v={form.city} onChange={v => set('city', v)} err={errors.city} />
-                      <div>
-                        <label className="form-label">State</label>
-                        <select value={form.state} onChange={e => set('state', e.target.value)} className="form-input" style={{ appearance: 'auto' }}>
-                          <option value="">Select State</option>
-                          {INDIAN_STATES.map(s => <option key={s} value={s}>{s}</option>)}
-                        </select>
-                        {errors.state && <span style={{ fontSize: '0.75rem', color: '#dc2626' }}>{errors.state}</span>}
-                      </div>
-                      <F label="PIN Code" v={form.zipCode} onChange={v => set('zipCode', v)} err={errors.zipCode} />
-                      <div style={{ gridColumn: '1/-1' }}>
-                        <label className="form-label">Order Notes (Optional)</label>
-                        <textarea value={form.notes} onChange={e => set('notes', e.target.value)} className="form-input" rows={3} placeholder="Any special instructions..." style={{ resize: 'vertical' }} />
-                      </div>
+                    )}
+                    
+                    {isNewAddress && (
+                      <>
+                        {customerUser?.addresses && customerUser.addresses.length > 0 && (
+                          <button type="button" onClick={() => { setIsNewAddress(false); if (customerUser.addresses.length > 0) { setSelectedAddressId(customerUser.addresses[0]._id); setForm(customerUser.addresses[0]); setErrors({}); } }} style={{ color: '#C44569', background: 'none', border: 'none', fontWeight: 600, marginBottom: '16px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            ← Back to Saved Addresses
+                          </button>
+                        )}
+                        <div className="checkout-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                          <F label="First Name" v={form.firstName} onChange={v => set('firstName', v)} err={errors.firstName} />
+                          <F label="Last Name" v={form.lastName} onChange={v => set('lastName', v)} err={errors.lastName} />
+                          <F label="Email" type="email" v={form.email} onChange={v => set('email', v)} err={errors.email} />
+                          <F label="Phone" type="tel" v={form.phone} onChange={v => set('phone', v)} err={errors.phone} />
+                          <div style={{ gridColumn: '1/-1' }}>
+                            <F label="Address" v={form.address} onChange={v => set('address', v)} err={errors.address} />
+                          </div>
+                          <F label="City" v={form.city} onChange={v => set('city', v)} err={errors.city} />
+                          <div>
+                            <label className="form-label">State</label>
+                            <select value={form.state} onChange={e => set('state', e.target.value)} className="form-input" style={{ appearance: 'auto' }}>
+                              <option value="">Select State</option>
+                              {INDIAN_STATES.map(s => <option key={s} value={s}>{s}</option>)}
+                            </select>
+                            {errors.state && <span style={{ fontSize: '0.75rem', color: '#dc2626' }}>{errors.state}</span>}
+                          </div>
+                          <F label="PIN Code" v={form.zipCode} onChange={v => set('zipCode', v)} err={errors.zipCode} />
+                        </div>
+                      </>
+                    )}
+                    
+                    <div style={{ gridColumn: '1/-1', marginTop: isNewAddress ? '16px' : '0' }}>
+                      <label className="form-label">Order Notes (Optional)</label>
+                      <textarea value={form.notes || ''} onChange={e => set('notes', e.target.value)} className="form-input" rows={3} placeholder="Any special instructions..." style={{ resize: 'vertical' }} />
                     </div>
-                    <button onClick={handleNext} className="btn-primary" style={{ marginTop: '24px', minWidth: '160px' }}>Next: Review</button>
+                    
+                    <button onClick={handleNext} disabled={savingAddress} className="btn-primary" style={{ marginTop: '24px', minWidth: '160px' }}>
+                      {savingAddress ? 'Saving...' : 'Next: Review'}
+                    </button>
                   </div>
                 )}
 

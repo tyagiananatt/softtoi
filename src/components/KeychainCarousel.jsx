@@ -67,7 +67,6 @@ function KeychainCard({ product }) {
           </div>
 
           <div className="keychain-content">
-            <div className="keychain-tag">Handmade · Keychain</div>
             <h3 className="keychain-name">{product.name}</h3>
             <div className="keychain-footer">
               <span className="keychain-price"><span className="currency">₹</span>{product.price}</span>
@@ -92,12 +91,11 @@ function KeychainCard({ product }) {
 export default function KeychainCarousel({ products = [] }) {
   const trackRef = useRef(null)
   const [perView, setPerView] = useState(() => {
-    if (typeof window === 'undefined') return 4
+    if (typeof window === 'undefined') return 3
     const w = window.innerWidth
     if (w <= 480) return 1
     if (w <= 768) return 2
-    if (w <= 1024) return 3
-    return 4
+    return 3
   })
 
   const currentIndexRef = useRef(perView)
@@ -108,8 +106,7 @@ export default function KeychainCarousel({ products = [] }) {
     const w = window.innerWidth
     if (w <= 480) return 1
     if (w <= 768) return 2
-    if (w <= 1024) return 3
-    return 4
+    return 3
   }
 
   // Build looped items: [last N clones] + [real] + [first N clones]
@@ -309,7 +306,7 @@ export default function KeychainCarousel({ products = [] }) {
         }
 
         .keychain-card {
-          flex: 0 0 calc((100% - 24px * 3) / 4);
+          flex: 0 0 calc((100% - 24px * 2) / 3);
           min-width: 0;
           position: relative;
           padding-top: 35px;
@@ -482,7 +479,7 @@ export default function KeychainCarousel({ products = [] }) {
         .keychain-image {
           position: relative;
           width: 100%;
-          aspect-ratio: 1;
+          aspect-ratio: 5/4;
           border-radius: 20px;
           background: linear-gradient(135deg, #FFE4EC 0%, #FFF0E5 100%);
           display: flex;

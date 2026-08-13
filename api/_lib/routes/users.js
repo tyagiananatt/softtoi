@@ -17,17 +17,36 @@ const createToken = (user) => jwt.sign({
   role: 'user',
 }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
-const sanitizeUser = (user) => ({
-  _id: user._id,
-  fullName: user.fullName,
-  email: user.email,
-  phone: user.phone || '',
-  avatar: user.avatar || '',
-  provider: user.provider,
-  defaultAddress: user.defaultAddress || {},
-  createdAt: user.createdAt,
-  updatedAt: user.updatedAt,
-});
+const sanitizeUser = (user) => {
+  const sanitized = {
+    _id: user._id,
+    fullName: user.fullName,
+    email: user.email,
+    phone: user.phone || '',
+    avatar: user.avatar || '',
+    provider: user.provider,
+    defaultAddress: user.defaultAddress || {},
+    addresses: user.addresses || [],
+    createdAt: user.createdAt,
+    updatedAt: user.updatedAt,
+  };
+  
+  if (sanitized.addresses.length === 0 && sanitized.defaultAddress && sanitized.defaultAddress.address) {
+    sanitized.addresses = [{
+      _id: 'default_migrated',
+      firstName: sanitized.fullName.split(' ')[0] || '',
+      lastName: sanitized.fullName.split(' ').slice(1).join(' ') || '',
+      email: sanitized.email,
+      phone: sanitized.phone,
+      address: sanitized.defaultAddress.address,
+      city: sanitized.defaultAddress.city,
+      state: sanitized.defaultAddress.state,
+      zipCode: sanitized.defaultAddress.zipCode
+    }];
+  }
+  
+  return sanitized;
+};
 
 router.post('/register', async (req, res) => {
   try {
@@ -168,6 +187,33 @@ router.get('/me/orders', userAuth, async (req, res) => {
       ],
     }).sort({ createdAt: -1 }).populate('items.product', 'name image price');
     res.json(orders);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// Addresses
+router.post('/me/addresses', userAuth, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    
+    user.addresses.push(req.body);
+    await user.save();
+    res.json(sanitizeUser(user));
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+router.delete('/me/addresses/:id', userAuth, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    
+    user.addresses = user.addresses.filter(a => String(a._id) !== req.params.id);
+    await user.save();
+    res.json(sanitizeUser(user));
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

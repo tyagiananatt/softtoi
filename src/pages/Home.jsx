@@ -424,12 +424,6 @@ function NewArrivalsSlider({ products }) {
               </div>
               <div style={{ padding: '18px 20px 20px' }}>
                 <div style={{
-                  fontSize: '0.72rem', color: '#C44569', fontWeight: 700,
-                  textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px',
-                }}>
-                  {product.category?.name || 'Handmade'}
-                </div>
-                <div style={{
                   fontWeight: 700, color: '#1A0A05', fontSize: '1rem',
                   marginBottom: '8px', lineHeight: 1.3,
                   whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',

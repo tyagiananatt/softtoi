@@ -168,16 +168,7 @@ export default function ProductDetail() {
     <div style={{ paddingTop: '70px', minHeight: '100vh', background: '#FFF6EC' }}>
       <div className="page-container" style={{ padding: '32px 1.5rem 64px' }}>
 
-        {/* Breadcrumb */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '32px', fontSize: '0.8125rem', color: '#9E7B6C' }}>
-          <Link to="/" style={{ color: '#9E7B6C', textDecoration: 'none' }}>Home</Link>
-          <ChevronRight size={14} />
-          <Link to={`/products?category=${product.category}`} style={{ color: '#9E7B6C', textDecoration: 'none', textTransform: 'capitalize' }}>
-            {formatCategory(product.category)}
-          </Link>
-          <ChevronRight size={14} />
-          <span style={{ color: '#7A5C4E', fontWeight: 600 }}>{product.name}</span>
-        </div>
+        {/* Breadcrumbs Removed */}
 
         {/* Main content */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '48px', alignItems: 'start' }}>
