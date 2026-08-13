@@ -205,7 +205,7 @@ const STYLES = `
     .bq-pos-3 { top:357px !important; left:calc(50% + 111px) !important; }
     .bq-pos-7 { top:357px !important; left:calc(50% - 191px) !important; }
     .bq-pos-8 { top:183px !important; left:calc(50% - 191px) !important; }
-    .bq-nav-btn  { top:390px !important; width:36px !important; height:36px !important; }
+    .bq-nav-btn  { top:310px !important; width:36px !important; height:36px !important; }
     .bq-nav-prev { left:4px !important; }
     .bq-nav-next { left:auto !important; right:4px !important; }
   }
@@ -222,7 +222,7 @@ const STYLES = `
     .bq-pos-3 { top:338px !important; left:calc(50% + 95px) !important; }
     .bq-pos-7 { top:338px !important; left:calc(50% - 163px) !important; }
     .bq-pos-8 { top:175px !important; left:calc(50% - 163px) !important; }
-    .bq-nav-btn { top:370px !important; }
+    .bq-nav-btn { top:290px !important; }
   }
 `
 
