@@ -522,7 +522,7 @@ function ReviewCard({ review: r, index = 0 }) {
         transform: hovered ? 'translateY(-6px) scale(1.01)' : 'translateY(0) scale(1)',
         cursor: 'default',
         flexShrink: 0,
-        width: '260px',
+        width: '220px',
       }}
     >
       <motion.div
@@ -535,8 +535,8 @@ function ReviewCard({ review: r, index = 0 }) {
         }}
       />
 
-      <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '10px' }}>
+      <div style={{ padding: '14px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '8px' }}>
           {[1, 2, 3, 4, 5].map(s => (
             <motion.div key={s} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: index * 0.08 + s * 0.05, type: 'spring', stiffness: 400 }}>
               <Star size={14} fill={s <= r.rating ? '#F59E0B' : 'rgba(245,158,11,0.15)'} stroke={s <= r.rating ? '#F59E0B' : 'rgba(245,158,11,0.25)'} />
@@ -1059,7 +1059,7 @@ export default function Home() {
           {reviewsLoading ? (
             <div style={{ display: 'flex', gap: '20px', overflow: 'hidden' }}>
               {[...Array(3)].map((_, i) => (
-                <div key={i} className="skeleton" style={{ height: '380px', borderRadius: '24px', minWidth: '260px' }} />
+                <div key={i} className="skeleton" style={{ height: '360px', borderRadius: '24px', minWidth: '220px' }} />
               ))}
             </div>
           ) : recentReviews.length === 0 ? null : (
