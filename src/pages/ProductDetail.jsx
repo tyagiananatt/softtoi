@@ -280,14 +280,14 @@ export default function ProductDetail() {
                   {product.description.split('\n').map((line, i) => {
                     const trimmed = line.trim();
                     if (!trimmed) return <div key={i} style={{ height: '16px' }} />;
-                    
+
                     // Headers (lines ending with colon)
                     if (trimmed.endsWith(':')) {
                       return <h4 key={i} style={{ fontSize: '1.1rem', fontWeight: 800, color: '#7A5C4E', marginTop: i > 0 ? '24px' : '0', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                         {trimmed}
                       </h4>;
                     }
-                    
+
                     // Key-Value pairs
                     if (trimmed.includes(':') && !trimmed.startsWith('http')) {
                       const [key, ...rest] = trimmed.split(':');
@@ -298,16 +298,16 @@ export default function ProductDetail() {
                         </div>
                       );
                     }
-                    
+
                     // Bullet points (with emojis or hyphens)
                     const chars = Array.from(trimmed);
                     const firstChar = chars[0];
                     const isEmoji = firstChar && /\p{Emoji}/u.test(firstChar);
-                    
+
                     if (isEmoji || trimmed.startsWith('•')) {
                       const icon = isEmoji ? firstChar : '•';
                       const textContent = (isEmoji ? trimmed.slice(firstChar.length) : trimmed.slice(1)).trim();
-                      
+
                       // Detailed bullet with title and description
                       if (textContent.includes(' - ')) {
                         const [title, ...desc] = textContent.split(' - ');
@@ -323,7 +323,7 @@ export default function ProductDetail() {
                           </div>
                         )
                       }
-                      
+
                       // Simple bullet
                       return (
                         <div key={i} style={{ display: 'flex', gap: '10px', marginBottom: '10px', alignItems: 'center' }}>

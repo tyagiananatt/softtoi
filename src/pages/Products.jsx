@@ -103,10 +103,10 @@ export default function Products() {
 
         {/* Mobile UI */}
         <div className="filter-mobile show-on-mobile" style={{ flexDirection: 'column' }}>
-          <div style={{ padding: '10px 12px', borderBottom: '1px solid rgba(238,214,196,0.5)' }}>
+          <div style={{ padding: '16px 16px', borderBottom: '1px solid rgba(238,214,196,0.5)' }}>
             <div style={{ position: 'relative' }}>
               <Search size={15} color="#C4A696" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search handmade gifts..." className="form-input" style={{ paddingLeft: '38px', paddingRight: search ? '36px' : '12px', height: '40px', fontSize: '0.85rem', width: '100%', borderRadius: '8px' }} />
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search handmade gifts..." className="form-input" style={{ paddingLeft: '38px', paddingRight: search ? '36px' : '12px', height: '44px', fontSize: '0.9rem', width: '100%', borderRadius: '12px' }} />
               {search && <button onClick={() => setSearch('')} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#C4A696', display: 'flex' }}><X size={14} /></button>}
             </div>
           </div>
@@ -207,14 +207,21 @@ export default function Products() {
       </div>
 
       <style>{`
-        .products-page-wrap { padding-top: 70px; }
-        .filter-bar { top: 70px; }
+        .products-page-wrap { padding-top: 0; }
+        .filter-bar { 
+          top: 70px; 
+          transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        body.nav-hidden .filter-bar {
+          top: 0px;
+        }
         .hide-on-mobile { display: flex; }
         .show-on-mobile { display: none; }
         
         @media (max-width: 768px) {
-          .products-page-wrap { padding-top: 64px; }
-          .filter-bar { top: 64px; }
+          .products-page-wrap { padding-top: 0; }
+          .filter-bar { top: 108px; }
+          body.nav-hidden .filter-bar { top: 39px; }
           .hide-on-mobile { display: none !important; }
           .show-on-mobile { display: flex !important; }
           .products-grid {

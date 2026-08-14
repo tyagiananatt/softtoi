@@ -16,6 +16,7 @@ const LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [navHidden, setNavHidden] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchQ, setSearchQ] = useState('')
@@ -34,9 +35,28 @@ export default function Navbar() {
   }
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 10)
-    window.addEventListener('scroll', handler)
-    return () => window.removeEventListener('scroll', handler)
+    let lastScrollY = window.scrollY
+
+    const handler = () => {
+      const currentScrollY = window.scrollY
+      setScrolled(currentScrollY > 10)
+      
+      // Hide top navbar section when scrolling down, show when scrolling up
+      if (currentScrollY > 70 && currentScrollY > lastScrollY) {
+        setNavHidden(true)
+        document.body.classList.add('nav-hidden')
+      } else if (currentScrollY < lastScrollY) {
+        setNavHidden(false)
+        document.body.classList.remove('nav-hidden')
+      }
+      lastScrollY = currentScrollY
+    }
+
+    window.addEventListener('scroll', handler, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', handler)
+      document.body.classList.remove('nav-hidden')
+    }
   }, [])
 
   useEffect(() => {
@@ -52,11 +72,15 @@ export default function Navbar() {
     }
   }
 
+  // Prevent hiding when mobile menu or search is open
+  const isHidden = navHidden && !mobileOpen && !searchOpen
+
   return (
     <>
       <nav className="navbar-shell" style={{
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
-        transition: 'background 0.35s, box-shadow 0.35s, border-color 0.35s',
+        transition: 'background 0.35s, box-shadow 0.35s, border-color 0.35s, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+        transform: isHidden ? 'translateY(-70px)' : 'translateY(0)',
         background: scrolled ? 'rgba(255,255,255,0.98)' : '#fff',
         backdropFilter: scrolled ? 'blur(20px)' : 'none',
         boxShadow: scrolled ? '0 4px 24px rgba(122,92,78,0.06)' : '0 1px 0 rgba(248,200,220,0.3)',

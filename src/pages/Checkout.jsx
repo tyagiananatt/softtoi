@@ -74,6 +74,10 @@ export default function Checkout() {
     return Object.keys(e).length === 0
   }
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [step])
+
   const handleNext = async () => {
     if (step === 0) {
       if (!validate()) return
