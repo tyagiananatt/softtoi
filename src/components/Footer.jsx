@@ -555,18 +555,45 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom bar */}
-      <div className="footer-bottom" style={{ borderTop: '1px solid rgba(248,200,220,0.3)', padding: '20px 0', position: 'relative', zIndex: 2, background: '#FFF6EC', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-        <div className="page-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', width: '100%' }}>
-          <span style={{ fontSize: '0.8125rem', color: '#9E7B6C' }}>
-            © {new Date().getFullYear()} Softoi. All rights reserved.
-          </span>
-          <span style={{ fontSize: '0.8125rem', color: '#9E7B6C', display: 'flex', alignItems: 'center', gap: '4px' }}>
-            Made with <Heart size={12} fill="#E8A0B8" color="#E8A0B8" /> Softoi.
-          </span>
+        {/* Massive Text (behind columns/trademark, above or behind flowers) */}
+        <div style={{
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'flex-start',
+          userSelect: 'none',
+          pointerEvents: 'none',
+          position: 'relative',
+          zIndex: 1
+        }}>
+          <div style={{
+            fontSize: 'clamp(5rem, 24vw, 28rem)',
+            fontWeight: 900,
+            lineHeight: 0.75,
+            letterSpacing: '-0.04em',
+            color: 'rgba(196,69,105, 0.05)',
+            textTransform: 'uppercase',
+            marginLeft: '-1vw',
+            marginBottom: '-1vw',
+            whiteSpace: 'nowrap',
+            fontFamily: 'Inter, system-ui, sans-serif'
+          }}>
+            SOFTOI
+          </div>
         </div>
+
+        {/* Bottom bar (Trademark) */}
+        <div className="footer-bottom" style={{ position: 'relative', zIndex: 2, padding: '20px 0' }}>
+          <div className="page-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', width: '100%' }}>
+            <span style={{ fontSize: '0.8125rem', color: '#9E7B6C', fontWeight: 600 }}>
+              © {new Date().getFullYear()} Softoi. All rights reserved.
+            </span>
+            <span style={{ fontSize: '0.8125rem', color: '#9E7B6C', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
+              Made with <Heart size={12} fill="#E8A0B8" color="#E8A0B8" /> Softoi.
+            </span>
+          </div>
+        </div>
+
       </div>
     </footer>
   )
