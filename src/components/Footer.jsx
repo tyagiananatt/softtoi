@@ -366,6 +366,43 @@ export default function Footer() {
         .footer-col-content {
           position: relative;
           z-index: 2;
+        /* Footer Main Layout */
+        .footer-main-layout {
+          display: grid;
+          grid-template-columns: 1.5fr 3fr;
+          gap: 48px;
+        }
+        .footer-links-layout {
+          display: grid;
+          grid-template-columns: 1fr 1fr 1.5fr;
+          gap: 24px;
+        }
+        
+        @media (max-width: 992px) {
+          .footer-main-layout {
+            grid-template-columns: 1fr;
+            gap: 36px;
+          }
+        }
+        
+        @media (max-width: 576px) {
+          .footer-links-layout {
+            grid-template-columns: 1fr 1fr 1.5fr;
+            gap: 40px;
+          }
+          .footer-links-layout h4 {
+            font-size: 0.8rem !important;
+            margin-bottom: 10px !important;
+          }
+          .footer-links-layout a, .footer-links-layout .contact-text {
+            font-size: 0.7rem !important;
+            line-height: 1.4 !important;
+          }
+          .footer-links-layout .contact-icon {
+            width: 12px !important;
+            height: 12px !important;
+            margin-top: 1px !important;
+          }
         }
       `}</style>
 
@@ -443,10 +480,10 @@ export default function Footer() {
 
         {/* Actual footer column content */}
         <div className="page-container footer-col-content" style={{ padding: '56px 1.5rem 56px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '36px 48px' }}>
+          <div className="footer-main-layout">
 
             {/* Brand */}
-            <div>
+            <div className="footer-brand">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
                 <div style={{
                   width: '38px', height: '38px', borderRadius: '50%',
@@ -477,41 +514,44 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Quick links */}
-            <div>
-              <h4 style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '16px', fontSize: '0.9375rem' }}>Quick Links</h4>
-              {[['Home', '/'], ['Shop All', '/products'], ['Cart', '/cart'], ['Wishlist', '/wishlist'], ['Orders', '/orders']].map(([l, h]) => (
-                <Link key={h} to={h} style={{ display: 'block', color: '#9E7B6C', textDecoration: 'none', fontSize: '0.875rem', marginBottom: '10px', transition: 'color 0.2s' }}
-                  onMouseEnter={e => e.currentTarget.style.color = '#E8A0B8'}
-                  onMouseLeave={e => e.currentTarget.style.color = '#9E7B6C'}
-                >{l}</Link>
-              ))}
-            </div>
+            <div className="footer-links-layout">
+              {/* Quick links */}
+              <div>
+                <h4 style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '16px', fontSize: '0.9375rem' }}>Quick Links</h4>
+                {[['Home', '/'], ['Cart', '/cart'], ['Wishlist', '/wishlist'], ['Orders', '/orders']].map(([l, h]) => (
+                  <Link key={h} to={h} style={{ display: 'block', color: '#9E7B6C', textDecoration: 'none', fontSize: '0.875rem', marginBottom: '10px', transition: 'color 0.2s' }}
+                    onMouseEnter={e => e.currentTarget.style.color = '#E8A0B8'}
+                    onMouseLeave={e => e.currentTarget.style.color = '#9E7B6C'}
+                  >{l}</Link>
+                ))}
+              </div>
 
-            {/* Categories */}
-            <div>
-              <h4 style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '16px', fontSize: '0.9375rem' }}>Categories</h4>
-              {[['Keychains', '/products?category=keychains'], ['Soft Toys', '/products?category=soft-toys'], ['Flowers', '/products?category=flowers'], ['About Us', '/about'], ['Contact', '/contact']].map(([l, h]) => (
-                <Link key={h} to={h} style={{ display: 'block', color: '#9E7B6C', textDecoration: 'none', fontSize: '0.875rem', marginBottom: '10px', transition: 'color 0.2s' }}
-                  onMouseEnter={e => e.currentTarget.style.color = '#E8A0B8'}
-                  onMouseLeave={e => e.currentTarget.style.color = '#9E7B6C'}
-                >{l}</Link>
-              ))}
-            </div>
+              {/* Categories */}
+              <div>
+                <h4 style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '16px', fontSize: '0.9375rem' }}>Categories</h4>
+                {[['Keychains', '/products?category=keychains'], ['Soft Toys', '/products?category=soft-toys'], ['Flowers', '/products?category=flowers'], ['About Us', '/about'], ['Contact', '/contact']].map(([l, h]) => (
+                  <Link key={h} to={h} style={{ display: 'block', color: '#9E7B6C', textDecoration: 'none', fontSize: '0.875rem', marginBottom: '10px', transition: 'color 0.2s' }}
+                    onMouseEnter={e => e.currentTarget.style.color = '#E8A0B8'}
+                    onMouseLeave={e => e.currentTarget.style.color = '#9E7B6C'}
+                  >{l}</Link>
+                ))}
+              </div>
 
-            {/* Contact */}
-            <div>
-              <h4 style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '16px', fontSize: '0.9375rem' }}>Get in Touch</h4>
-              {[
-                [MapPin, 'Jalandhar City, Punjab, India, 144411'],
-                [Phone, '+91 8922090280'],
-                [Mail, 'ilovesoftoi@gmail.com'],
-              ].map(([Icon, text]) => (
-                <div key={text} style={{ display: 'flex', gap: '10px', marginBottom: '12px', alignItems: 'flex-start' }}>
-                  <Icon size={15} color="#E8A0B8" style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <span style={{ fontSize: '0.875rem', color: '#9E7B6C', lineHeight: 1.5 }}>{text}</span>
-                </div>
-              ))}
+              {/* Contact */}
+              <div>
+                <h4 style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '16px', fontSize: '0.9375rem' }}>Get in Touch</h4>
+                {[
+                  [MapPin, 'Jalandhar City, Punjab, India, 144411'],
+                  [Phone, '+91 8922090280'],
+                  [Mail, 'ilovesoftoi@gmail.com'],
+                ].map(([Icon, text]) => (
+                  <div key={text} style={{ display: 'flex', gap: '8px', marginBottom: '12px', alignItems: 'flex-start' }}>
+                    <Icon className="contact-icon" size={15} color="#E8A0B8" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span className="contact-text" style={{ fontSize: '0.875rem', color: '#9E7B6C', lineHeight: 1.5 }}>{text}</span>
+                  </div>
+                ))}
+              </div>
+
             </div>
           </div>
         </div>

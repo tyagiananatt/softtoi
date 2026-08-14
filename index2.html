@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handmade with Love Slider</title>
+    
+    <!-- Google Fonts for typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Reset & Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f4f4f4; /* Darker background to make the slider pop */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- Slider Container --- */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 460px;
+            background-color: #fef1f3; /* The soft pink from your image */
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        /* --- Individual Slides --- */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s;
+            display: flex;
+            align-items: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+        }
+
+        /* --- Background Image & Gradient Fade --- */
+        .slide-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 65%; /* Image takes up right side */
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        /* The gradient that blends the image into the pink background */
+        .slide-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -1px;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #fef1f3 15%, transparent 100%);
+        }
+
+        /* --- Content Layout --- */
+        .slide-content {
+            position: relative;
+            z-index: 10;
+            padding-left: 80px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* --- Typography --- */
+        .tagline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #de6b83;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .tagline svg {
+            width: 14px;
+            height: 14px;
+            fill: #de6b83;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: #3b2325;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .pink-text {
+            color: #de6b83;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+
+        .pink-text svg {
+            width: 40px;
+            height: 40px;
+            fill: none;
+            stroke: #de6b83;
+            stroke-width: 2.5;
+            transform: rotate(15deg);
+        }
+
+        p.description {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            max-width: 85%;
+        }
+
+        /* --- Buttons --- */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #de6b83;
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 15px rgba(222, 107, 131, 0.35);
+        }
+
+        .btn-primary:hover {
+            background-color: #cb5d73;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #de6b83;
+            border: 1px solid #f0b5c1;
+        }
+
+        .btn-secondary:hover {
+            border-color: #de6b83;
+            background-color: #fcf4f5;
+        }
+
+        /* --- Scalloped Discount Badge --- */
+        .discount-badge {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            width: 110px;
+            height: 110px;
+            background-color: #fff;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #de6b83;
+            z-index: 20;
+            /* Simulating the scalloped edge */
+            border: 2px dashed #f0b5c1;
+            box-shadow: 0 0 0 8px #fff, 0 10px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .discount-badge .up-to { font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+        .discount-badge .percent { font-size: 32px; font-weight: 800; margin-bottom: 4px; }
+        .discount-badge .off { font-size: 11px; font-weight: 700; }
+
+        /* --- Controls (Arrows & Dots) --- */
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background-color: #fff;
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            cursor: pointer;
+            z-index: 30;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: #333;
+            transition: fill 0.3s;
+        }
+
+        .nav-btn:hover { background-color: #de6b83; }
+        .nav-btn:hover svg { fill: #fff; }
+
+        .prev-btn { left: 25px; }
+        .next-btn { right: 25px; }
+
+        .pagination {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 30;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .dot.active {
+            width: 30px;
+            border-radius: 10px;
+            background-color: #de6b83;
+        }
+
+        /* --- Responsive Design for Smaller Screens --- */
+        @media (max-width: 900px) {
+            h1 { font-size: 3rem; }
+            .slide-content { padding-left: 50px; }
+            .discount-badge { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .slide-bg { width: 100%; opacity: 0.15; }
+            .slide-bg::after { display: none; }
+            .slide-content { padding: 30px; text-align: center; max-width: 100%; }
+            .tagline { justify-content: center; }
+            .pink-text { justify-content: center; }
+            p.description { margin: 20px auto; max-width: 100%; }
+            .btn-group { justify-content: center; flex-direction: column; }
+            .nav-btn { display: none; } /* Hide arrows on mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slider-container">
+        
+        <!-- SLIDE 1 -->
+        <div class="slide active">
+            <!-- Dummy Image Background -->
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1581557991964-125469da3b8a?auto=format&fit=crop&q=80&w=1000');"></div>
+            
+            <div class="slide-content">
+                <div class="tagline">
+                    <!-- Sparkle SVG -->
+                    <svg viewBox="0 0 24 24"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+                    New Arrival
+                </div>
+                
+                <h1>
+                    Handmade <br>
+                    <span class="pink-text">
+                        with Love 
+                        <!-- Hand-drawn Heart SVG -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </span>
+                </h1>
+                
+                <p class="description">Adorable crochet keychains, soft toys & flowers crafted to bring smiles to your everyday.</p>
+                
+                <div class="btn-group">
+                    <button class="btn btn-primary">Shop Now &rarr;</button>
+                    <button class="btn btn-secondary">Explore Collection</button>
+                </div>
+            </div>
+
+            <div class="discount-badge">
+                <span class="up-to">UP TO</span>
+                <span class="percent">20%</span>
+                <span class="off">OFF</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+            <!-- Dummy Image Background 2 -->
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=1000');"></div>
+            
+            <div class="slide-content">
+                <div class="tagline">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    Featured
+                </div>
+                <h1>Soft Toys <br><span class="pink-text">For Everyone</span></h1>
+                <p class="description">Discover our new range of cuddly companions perfect for gifts, decor, and spreading joy.</p>
+                <div class="btn-group">
+                    <button class="btn btn-primary">Shop Now &rarr;</button>
+                </div>
+            </div>
+            
+            <div class="discount-badge">
+                <span class="up-to">FLAT</span>
+                <span class="percent">15%</span>
+                <span class="off">OFF</span>
+            </div>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button class="nav-btn prev-btn" onclick="moveSlide(-1)">
+            <svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>
+        </button>
+        <button class="nav-btn next-btn" onclick="moveSlide(1)">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+        </button>
+
+        <!-- Pagination Dots -->
+        <div class="pagination">
+            <div class="dot active" onclick="currentSlide(0)"></div>
+            <div class="dot" onclick="currentSlide(1)"></div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Slider Logic -->
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+
+        function showSlide(index) {
+            // Loop back to start or end if out of bounds
+            if (index >= slides.length) slideIndex = 0;
+            if (index < 0) slideIndex = slides.length - 1;
+
+            // Remove active classes
+            slides.forEach(slide => slide.classList.remove("active"));
+            dots.forEach(dot => dot.classList.remove("active"));
+
+            // Add active class to current slide and dot
+            slides[slideIndex].classList.add("active");
+            dots[slideIndex].classList.add("active");
+        }
+
+        // Arrow controls
+        function moveSlide(step) {
+            slideIndex += step;
+            showSlide(slideIndex);
+        }
+
+        // Dot controls
+        function currentSlide(index) {
+            slideIndex = index;
+            showSlide(slideIndex);
+        }
+    </script>
+</body>
+</html>
