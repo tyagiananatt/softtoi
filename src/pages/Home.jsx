@@ -510,90 +510,110 @@ function ReviewCard({ review: r, index = 0 }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        background: 'linear-gradient(145deg, #fdf0f4, #fff5f8)',
-        borderRadius: '24px',
+        background: '#ffffff',
+        borderRadius: '16px',
+        border: '1px solid rgba(196,69,105,0.1)',
         boxShadow: hovered
-          ? '8px 8px 20px rgba(196,69,105,0.18), -4px -4px 14px rgba(255,255,255,0.95), inset 0 0 0 1px rgba(196,69,105,0.12)'
-          : '6px 6px 16px rgba(196,69,105,0.12), -4px -4px 12px rgba(255,255,255,0.9)',
+          ? '0 10px 30px rgba(196,69,105,0.08), 0 4px 10px rgba(0,0,0,0.02)'
+          : '0 4px 16px rgba(0,0,0,0.03)',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
-        transition: 'box-shadow 0.35s ease, transform 0.35s ease',
-        transform: hovered ? 'translateY(-6px) scale(1.01)' : 'translateY(0) scale(1)',
+        transition: 'all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)',
+        transform: hovered ? 'translateY(-4px)' : 'translateY(0)',
         cursor: 'default',
         flexShrink: 0,
-        width: '220px',
+        width: '260px',
       }}
     >
-      <motion.div
-        animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
-        style={{
-          height: '4px',
-          background: 'linear-gradient(90deg, #C44569, #E8607B, #D4956B, #F8C8DC, #C44569)',
-          backgroundSize: '200% 100%',
-        }}
-      />
-
-      <div style={{ padding: '14px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '8px' }}>
-          {[1, 2, 3, 4, 5].map(s => (
-            <motion.div key={s} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: index * 0.08 + s * 0.05, type: 'spring', stiffness: 400 }}>
-              <Star size={14} fill={s <= r.rating ? '#F59E0B' : 'rgba(245,158,11,0.15)'} stroke={s <= r.rating ? '#F59E0B' : 'rgba(245,158,11,0.25)'} />
-            </motion.div>
-          ))}
-          <span style={{ marginLeft: '4px', fontWeight: 800, fontSize: '0.72rem', color: '#F59E0B', background: 'rgba(245,158,11,0.1)', padding: '1px 7px', borderRadius: '50px' }}>{r.rating}.0</span>
+      <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+            {[1, 2, 3, 4, 5].map(s => (
+              <Star 
+                key={s} 
+                size={14} 
+                fill={s <= r.rating ? '#F59E0B' : 'transparent'} 
+                stroke={s <= r.rating ? '#F59E0B' : '#E5E7EB'} 
+                strokeWidth={2} 
+              />
+            ))}
+          </div>
+          <span style={{ fontFamily: 'Georgia, serif', fontSize: '3rem', color: 'rgba(196,69,105,0.08)', lineHeight: 0.5, marginTop: '10px' }}>"</span>
         </div>
 
         {r.productName && (
-          <motion.div whileHover={{ scale: 1.04 }} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: 'linear-gradient(135deg,rgba(196,69,105,0.12),rgba(232,96,123,0.08))', color: '#C44569', fontSize: '0.65rem', fontWeight: 800, padding: '4px 10px', borderRadius: '50px', marginBottom: '10px', width: 'fit-content', boxShadow: 'inset 1px 1px 3px rgba(255,255,255,0.8), inset -1px -1px 3px rgba(196,69,105,0.1)' }}>
-            ✦ {r.productName}
-          </motion.div>
+          <div style={{ 
+            fontSize: '0.7rem', color: '#E8607B', fontWeight: 700, marginBottom: '10px', 
+            textTransform: 'uppercase', letterSpacing: '0.05em',
+            display: 'inline-flex', alignItems: 'center', gap: '4px'
+          }}>
+            <ShoppingBag size={10} /> {r.productName}
+          </div>
         )}
 
-        <div style={{ marginBottom: '12px', flex: 1 }}>
-          <p style={{ color: '#4A2E20', lineHeight: 1.65, fontSize: '0.85rem', margin: 0, fontStyle: 'italic', display: '-webkit-box', WebkitBoxOrient: 'vertical', overflow: 'hidden', WebkitLineClamp: expanded ? 'unset' : 2 }}>
-            "{r.comment}"
+        <div style={{ flex: 1, marginBottom: '16px' }}>
+          <p style={{ 
+            color: '#4A2E20', lineHeight: 1.6, fontSize: '0.85rem', margin: 0, 
+            display: '-webkit-box', WebkitBoxOrient: 'vertical', 
+            overflow: 'hidden', WebkitLineClamp: expanded ? 'unset' : 3 
+          }}>
+            {r.comment}
           </p>
-          {r.comment?.length > 80 && (
-            <button onClick={() => setExpanded(v => !v)} style={{ background: 'none', border: 'none', padding: '3px 0 0', cursor: 'pointer', fontSize: '0.7rem', fontWeight: 700, color: '#C44569' }}>
-              {expanded ? 'Show less' : 'Read more'}
+          {r.comment?.length > 100 && (
+            <button 
+              onClick={() => setExpanded(v => !v)} 
+              style={{ background: 'none', border: 'none', padding: '4px 0 0', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 600, color: '#C44569', textDecoration: 'underline' }}
+            >
+              {expanded ? 'Read Less' : 'Read More'}
             </button>
           )}
         </div>
 
-        <div style={{
-          width: '100%', aspectRatio: '1/1', borderRadius: '16px', overflow: 'hidden', marginBottom: '12px',
-          boxShadow: 'inset 3px 3px 8px rgba(196,69,105,0.15), inset -2px -2px 6px rgba(255,255,255,0.9)',
-          background: 'linear-gradient(145deg,#fde8f0,#fff0f4)',
-        }}>
-          {r.images?.length > 0 ? (
-            <motion.img src={r.images[0]} alt="" whileHover={{ scale: 1.06 }} transition={{ duration: 0.4 }}
-              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-          ) : (
-            <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#E8A0B8', gap: '6px' }}>
-              <span style={{ fontSize: '1.8rem' }}>📷</span>
-              <span style={{ fontSize: '0.65rem', fontWeight: 600 }}>No photo</span>
-            </div>
-          )}
-        </div>
+        {r.images?.length > 0 && (
+          <div style={{ 
+            display: 'flex', gap: '10px', marginBottom: '16px', 
+            overflowX: 'auto', paddingBottom: '4px',
+            WebkitOverflowScrolling: 'touch',
+            scrollbarWidth: 'none', // Firefox
+            msOverflowStyle: 'none', // IE/Edge
+          }}>
+            {r.images.map((img, i) => (
+              <div key={i} style={{ 
+                flexShrink: 0,
+                width: r.images.length === 1 ? '100%' : '100px', 
+                height: r.images.length === 1 ? '100px' : '75px', 
+                borderRadius: '8px', 
+                overflow: 'hidden', 
+                border: '1px solid rgba(0,0,0,0.04)',
+                boxShadow: '0 2px 8px rgba(0,0,0,0.05)'
+              }}>
+                <img src={img} alt="review" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              </div>
+            ))}
+          </div>
+        )}
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', paddingTop: '10px', borderTop: '1px solid rgba(238,214,196,0.5)', marginTop: 'auto' }}>
-          <div style={{
-            width: 32, height: 32, borderRadius: '50%', flexShrink: 0,
-            background: 'linear-gradient(135deg,#C44569,#E8607B)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontWeight: 900, color: '#fff', fontSize: '0.85rem',
-            boxShadow: '3px 3px 8px rgba(196,69,105,0.3), -2px -2px 6px rgba(255,255,255,0.8)',
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', borderTop: '1px solid rgba(0,0,0,0.05)', paddingTop: '16px' }}>
+          <div style={{ 
+            width: 36, height: 36, borderRadius: '50%', 
+            background: 'linear-gradient(135deg, #fdf0f4, #f8c8dc)', 
+            display: 'flex', alignItems: 'center', justifyContent: 'center', 
+            color: '#C44569', fontWeight: 800, fontSize: '0.9rem',
+            border: '1px solid rgba(196,69,105,0.1)'
           }}>
             {(r.userName || 'C').charAt(0).toUpperCase()}
           </div>
+          
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 700, fontSize: '0.8rem', color: '#1A0A05', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.userName || 'Customer'}</div>
-            <div style={{ fontSize: '0.65rem', color: '#9E7B6C' }}>{new Date(r.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
-          </div>
-          <div style={{ background: 'linear-gradient(135deg,#DCFCE7,#bbf7d0)', padding: '3px 8px', borderRadius: '50px', fontSize: '0.58rem', fontWeight: 800, color: '#16a34a', boxShadow: '2px 2px 5px rgba(22,163,74,0.15), -1px -1px 4px rgba(255,255,255,0.9)', flexShrink: 0 }}>
-            ✓ VERIFIED
+            <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#1A0A05', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {r.userName || 'Customer'}
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
+              <ShieldCheck size={12} color="#10B981" />
+              <span style={{ fontSize: '0.65rem', color: '#10B981', fontWeight: 600 }}>Verified</span>
+              <span style={{ fontSize: '0.65rem', color: '#9CA3AF' }}>• {new Date(r.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+            </div>
           </div>
         </div>
       </div>
