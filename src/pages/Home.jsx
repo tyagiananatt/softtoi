@@ -498,7 +498,7 @@ function NewArrivalsSlider({ products }) {
 }
 
 // ─── Review Card ──────────────────────────────────────────────────────────────
-function ReviewCard({ review: r, index = 0 }) {
+function ReviewCard({ review: r, index = 0, onImageClick }) {
   const [expanded, setExpanded] = useState(false)
   const [hovered, setHovered] = useState(false)
 
@@ -579,15 +579,20 @@ function ReviewCard({ review: r, index = 0 }) {
             msOverflowStyle: 'none', // IE/Edge
           }}>
             {r.images.map((img, i) => (
-              <div key={i} style={{ 
-                flexShrink: 0,
-                width: r.images.length === 1 ? '100%' : '100px', 
-                height: r.images.length === 1 ? '100px' : '75px', 
-                borderRadius: '8px', 
-                overflow: 'hidden', 
-                border: '1px solid rgba(0,0,0,0.04)',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.05)'
-              }}>
+              <div 
+                key={i} 
+                onClick={() => onImageClick?.(img)}
+                style={{ 
+                  flexShrink: 0,
+                  width: r.images.length === 1 ? '100%' : '140px', 
+                  height: r.images.length === 1 ? '160px' : '100px', 
+                  borderRadius: '12px', 
+                  overflow: 'hidden', 
+                  border: '1px solid rgba(0,0,0,0.04)',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+                  cursor: 'zoom-in'
+                }}
+              >
                 <img src={img} alt="review" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
             ))}
@@ -758,6 +763,7 @@ function InstagramCard({ url, index }) {
 
 // ─── Home Page ────────────────────────────────────────────────────────────────
 export default function Home() {
+  const [zoomedImage, setZoomedImage] = useState(null)
   const [featured, setFeatured] = useState([])
   const [categories, setCategories] = useState([])
   const [newArrivals, setNewArrivals] = useState([])
@@ -1087,7 +1093,7 @@ export default function Home() {
               <div className="marquee-outer" style={{ paddingBottom: '8px' }}>
                 <div className="marquee-track" style={{ gap: '20px', alignItems: 'stretch', animationDuration: `${Math.max(20, recentReviews.length * 6)}s` }}>
                   {[...recentReviews, ...recentReviews, ...recentReviews, ...recentReviews].map((r, i) => (
-                    <ReviewCard key={`${r._id}-${i}`} review={r} index={i % recentReviews.length} />
+                    <ReviewCard key={`${r._id}-${i}`} review={r} index={i % recentReviews.length} onImageClick={setZoomedImage} />
                   ))}
                 </div>
               </div>
@@ -1276,6 +1282,48 @@ export default function Home() {
         </div>
       </section>
 
+      <AnimatePresence>
+        {zoomedImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setZoomedImage(null)}
+            style={{
+              position: 'fixed', inset: 0, zIndex: 99999,
+              background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(8px)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              cursor: 'zoom-out', padding: '20px'
+            }}
+          >
+            <motion.img
+              src={zoomedImage}
+              initial={{ scale: 0.8 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.8 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+              style={{
+                maxWidth: '100%', maxHeight: '100%', objectFit: 'contain',
+                borderRadius: '12px', boxShadow: '0 24px 64px rgba(0,0,0,0.4)',
+                cursor: 'default'
+              }}
+              onClick={e => e.stopPropagation()}
+            />
+            <button
+              onClick={() => setZoomedImage(null)}
+              style={{
+                position: 'absolute', top: '20px', right: '20px',
+                background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff',
+                width: '40px', height: '40px', borderRadius: '50%',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                cursor: 'pointer', fontSize: '1.2rem'
+              }}
+            >
+              ✕
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
