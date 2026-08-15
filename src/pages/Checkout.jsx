@@ -268,7 +268,7 @@ export default function Checkout() {
               <div className="checkout-main" style={{ background: '#fff', borderRadius: '20px', padding: '28px', border: '1px solid rgba(248,200,220,0.2)' }}>
                 {isCustomerAuth && (
                   <div style={{ marginBottom: '20px', background: 'linear-gradient(135deg, rgba(248,200,220,0.18), rgba(238,214,196,0.24))', border: '1px solid rgba(248,200,220,0.28)', borderRadius: '14px', padding: '12px 14px', color: '#7A5C4E', fontSize: '0.875rem', lineHeight: 1.6 }}>
-                    Signed in as <strong>{customerUser?.email}</strong>. Your saved profile details are pre-filled here.
+                    Signed in as <strong style={{ wordBreak: 'break-all' }}>{customerUser?.email}</strong>. Your saved profile details are pre-filled here.
                   </div>
                 )}
                 {step === 0 && (
@@ -276,7 +276,7 @@ export default function Checkout() {
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#7A5C4E', marginBottom: '20px' }}>Shipping Information</h2>
 
                     {/* Delivery location toggle */}
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '24px' }}>
+                    <div className="delivery-toggles" style={{ display: 'grid', gap: '10px', marginBottom: '24px' }}>
                       <button
                         type="button"
                         onClick={() => setIsLPU(true)}
@@ -374,10 +374,10 @@ export default function Checkout() {
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#7A5C4E', marginBottom: '24px' }}>Review Your Order</h2>
                     <div style={{ background: '#FFF6EC', borderRadius: '12px', padding: '16px', marginBottom: '20px' }}>
                       <div style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '10px', fontSize: '0.9375rem' }}>Shipping to</div>
-                      <div style={{ fontSize: '0.875rem', color: '#9E7B6C', lineHeight: 1.8 }}>
+                      <div style={{ fontSize: '0.875rem', color: '#9E7B6C', lineHeight: 1.8, wordBreak: 'break-word' }}>
                         {form.firstName} {form.lastName}<br />
                         {form.address}, {form.city}, {form.state} - {form.zipCode}<br />
-                        {form.email} | {form.phone}
+                        <span style={{ wordBreak: 'break-all' }}>{form.email}</span> | {form.phone}
                       </div>
                     </div>
                     {items.map(item => (
@@ -390,7 +390,7 @@ export default function Checkout() {
                         <div style={{ fontWeight: 700, color: '#7A5C4E' }}>₹{(item.price * item.quantity).toLocaleString('en-IN')}</div>
                       </div>
                     ))}
-                    <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
+                    <div style={{ display: 'flex', gap: '12px', marginTop: '24px', flexWrap: 'wrap' }}>
                       <button onClick={() => setStep(0)} className="btn-secondary">← Back</button>
                       <button onClick={() => setStep(2)} className="btn-primary">Place Order →</button>
                     </div>
@@ -420,7 +420,7 @@ export default function Checkout() {
                         </div>
                       </label>
                     </div>
-                    <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
+                    <div style={{ display: 'flex', gap: '12px', marginTop: '24px', flexWrap: 'wrap' }}>
                       <button onClick={() => setStep(1)} className="btn-secondary">← Back</button>
                       <button onClick={handlePlace} disabled={placing} className="btn-primary">
                         {placing ? <><span className="animate-spin-slow" style={{ display: 'inline-block', marginRight: '4px' }}>⟳</span> Placing...</> : '✓ Confirm & Place Order'}
@@ -460,13 +460,15 @@ export default function Checkout() {
         )}
       </div>
       <style>{`
+        .delivery-toggles { grid-template-columns: 1fr 1fr; }
         @media(max-width:768px){
-          .checkout-grid { grid-template-columns: 1fr !important; }
-          .checkout-form-grid { grid-template-columns: 1fr !important; }
+          .checkout-grid { grid-template-columns: minmax(0, 1fr) !important; }
+          .checkout-form-grid { grid-template-columns: minmax(0, 1fr) !important; }
           .checkout-main { padding: 18px !important; }
           .checkout-sidebar { position: static !important; }
           .checkout-success { padding: 32px 18px !important; margin: 16px auto !important; }
           .checkout-page { padding: 24px 1rem 40px !important; }
+          .delivery-toggles { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </div>
