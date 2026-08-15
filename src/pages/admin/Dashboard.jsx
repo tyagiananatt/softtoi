@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { IndianRupee, ShoppingBag, Package, Clock, LogOut, LayoutDashboard, List, Star, ChevronRight, Menu, X, Image, Layers } from 'lucide-react'
+import { IndianRupee, ShoppingBag, Package, Clock, LogOut, LayoutDashboard, List, Star, ChevronRight, Menu, X, Image, Layers, Users } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import api from '../../utils/api'
 
@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { label: 'Dashboard', to: '/admin', icon: LayoutDashboard },
   { label: 'Products', to: '/admin/products', icon: Package },
   { label: 'Orders', to: '/admin/orders', icon: List },
+  { label: 'Users', to: '/admin/users', icon: Users },
   { label: 'Reviews', to: '/admin/reviews', icon: Star },
   { label: 'Ads', to: '/admin/ads', icon: Image },
   { label: 'Slides', to: '/admin/slides', icon: Layers },
@@ -92,6 +93,7 @@ export default function AdminDashboard() {
   const STAT_CARDS = stats ? [
     { icon: IndianRupee, label: 'Total Revenue', value: `₹${stats.totalRevenue.toLocaleString('en-IN')}`, color: '#F8C8DC' },
     { icon: ShoppingBag, label: 'Total Orders', value: stats.totalOrders, color: '#EED6C4' },
+    { icon: Users, label: 'Total Users', value: stats.totalUsers || 0, color: '#FFF0F5' },
     { icon: Package, label: 'Products', value: stats.totalProducts, color: '#FDE8F0' },
     { icon: Clock, label: 'Pending Orders', value: stats.pendingOrders, color: '#F0E8DC' },
   ] : []

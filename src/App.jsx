@@ -24,6 +24,7 @@ import AdminOrders from './pages/admin/AdminOrders'
 import AdminReviews from './pages/admin/AdminReviews'
 import AdminAds from './pages/admin/AdminAds'
 import AdminSlides from './pages/admin/AdminSlides'
+import AdminUsers from './pages/admin/AdminUsers'
 
 function ScrollToTop() {
   const { pathname, search } = useLocation()
@@ -80,6 +81,7 @@ export default function App() {
         <Route path="/admin/reviews" element={<ProtectedRoute><AdminReviews /></ProtectedRoute>} />
         <Route path="/admin/ads" element={<ProtectedRoute><AdminAds /></ProtectedRoute>} />
         <Route path="/admin/slides" element={<ProtectedRoute><AdminSlides /></ProtectedRoute>} />
+        <Route path="/admin/users" element={<ProtectedRoute><AdminUsers /></ProtectedRoute>} />
 
         {/* Catch-all */}
         <Route path="*" element={<Navigate to="/" replace />} />

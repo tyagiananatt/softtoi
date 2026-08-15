@@ -180,9 +180,11 @@ export default function Login() {
               backdropFilter: 'blur(18px)',
             }}
           >
-            <div style={{ display: 'flex', gap: '8px', padding: '6px', borderRadius: '999px', background: '#FFF6EC', marginBottom: '24px' }}>
-              <TabButton active={mode === 'login'} onClick={() => setMode('login')}>Sign In</TabButton>
-              <TabButton active={mode === 'register'} onClick={() => setMode('register')}>Create Account</TabButton>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '24px' }}>
+              <div style={{ display: 'flex', width: '100%', maxWidth: '300px', gap: '4px', padding: '4px', borderRadius: '999px', background: '#FFF6EC' }}>
+                <TabButton active={mode === 'login'} onClick={() => setMode('login')}>Sign In</TabButton>
+                <TabButton active={mode === 'register'} onClick={() => setMode('register')}>Create Account</TabButton>
+              </div>
             </div>
 
             <div style={{ marginBottom: '20px' }}>
@@ -277,7 +279,8 @@ function TabButton({ active, onClick, children }) {
         flex: 1,
         border: 'none',
         borderRadius: '999px',
-        padding: '12px 16px',
+        padding: '8px 16px',
+        fontSize: '0.875rem',
         background: active ? 'linear-gradient(135deg, #F8C8DC, #EED6C4)' : 'transparent',
         color: '#7A5C4E',
         fontWeight: 800,

@@ -5,6 +5,7 @@ const jwt = require('jsonwebtoken');
 const Admin = require('../models/Admin');
 const Product = require('../models/Product');
 const Order = require('../models/Order');
+const User = require('../models/User');
 const authMiddleware = require('../middleware/auth');
 
 // POST login
@@ -31,9 +32,10 @@ router.get('/verify', authMiddleware, (req, res) => {
 // GET dashboard stats
 router.get('/stats', authMiddleware, async (req, res) => {
   try {
-    const [orders, productCount] = await Promise.all([
+    const [orders, productCount, userCount] = await Promise.all([
       Order.find(),
       Product.countDocuments(),  // just count, don't load all products
+      User.countDocuments(),
     ]);
     const totalRevenue = orders.filter(o => o.status !== 'cancelled').reduce((sum, o) => sum + o.total, 0);
     const pendingOrders = orders.filter(o => o.status === 'pending').length;
@@ -52,11 +54,22 @@ router.get('/stats', authMiddleware, async (req, res) => {
       totalRevenue,
       totalOrders: orders.length,
       totalProducts: productCount,
+      totalUsers: userCount,
       pendingOrders,
       recentOrders,
       statusBreakdown,
       categoryBreakdown: categoryBreakdownObj,
     });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// GET all users
+router.get('/users', authMiddleware, async (req, res) => {
+  try {
+    const users = await User.find().select('-password').sort({ createdAt: -1 });
+    res.json(users);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
