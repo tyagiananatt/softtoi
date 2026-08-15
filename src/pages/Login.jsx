@@ -118,6 +118,7 @@ export default function Login() {
       <div className="page-container" style={{ padding: '42px 1.5rem 64px' }}>
         <div className="login-shell" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.05fr) minmax(320px, 0.95fr)', gap: '28px', alignItems: 'stretch' }}>
           <motion.section
+            className="info-section"
             initial={{ opacity: 0, x: -24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45 }}
@@ -166,6 +167,7 @@ export default function Login() {
           </motion.section>
 
           <motion.section
+            className="form-section"
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, delay: 0.06 }}
@@ -186,7 +188,7 @@ export default function Login() {
             <div style={{ marginBottom: '20px' }}>
               <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#7A5C4E', marginBottom: '6px' }}>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h2>
               <p style={{ color: '#9E7B6C', lineHeight: 1.7 }}>
-                  {mode === 'login' ? 'Sign in to manage your profile, orders, and saved details.' : 'Set up your Softtoi account for faster, prettier shopping.'}
+                {mode === 'login' ? 'Sign in to manage your profile, orders, and saved details.' : 'Set up your Softtoi account for faster, prettier shopping.'}
               </p>
             </div>
 
@@ -213,9 +215,9 @@ export default function Login() {
             </div>
 
             {GOOGLE_CLIENT_ID ? (
-              <div>
-                <div ref={googleButtonRef} style={{ minHeight: '42px' }} />
-                {!googleReady && !googleLoading && <p style={{ color: '#9E7B6C', fontSize: '0.8125rem', marginTop: '10px' }}>Loading Google sign-in…</p>}
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <div ref={googleButtonRef} style={{ minHeight: '44px', width: '100%', display: 'flex', justifyContent: 'center' }} />
+                {!googleReady && !googleLoading && <p style={{ color: '#DB7093', fontSize: '0.85rem', marginTop: '10px' }}>Summoning Google...</p>}
               </div>
             ) : (
               <div style={{ background: '#FFF6EC', borderRadius: '16px', padding: '14px 16px', color: '#9E7B6C', fontSize: '0.875rem', lineHeight: 1.6 }}>
@@ -236,7 +238,18 @@ export default function Login() {
 
       <style>{`
         @media (max-width: 900px) {
-          .login-shell { grid-template-columns: 1fr !important; }
+          .login-shell { 
+            display: flex !important; 
+            flex-direction: column-reverse !important; 
+            gap: 20px !important;
+          }
+          .form-section, .info-section {
+            padding: 24px !important;
+            border-radius: 24px !important;
+          }
+          .page-container {
+            padding: 24px 1rem 48px !important;
+          }
         }
       `}</style>
     </div>
