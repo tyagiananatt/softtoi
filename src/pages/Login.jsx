@@ -321,3 +321,5 @@ const pillStyle = {
   fontWeight: 700,
   fontSize: '0.8125rem',
 }
+
+
