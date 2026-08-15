@@ -1102,8 +1102,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ INSTAGRAM FEED ═══ */}
-      {/*  {INSTA_POST_URLS.length > 0 && (
+      {/* ═══ INSTAGRAM FEED ═══
+       {INSTA_POST_URLS.length > 0 && (
         <section style={{ padding: 'clamp(48px, 8vw, 96px) 0', background: 'linear-gradient(180deg, #fffaf5 0%, #fff5f8 100%)' }}>
           <div className="page-container">
             <AnimatedSection>
@@ -1164,59 +1164,10 @@ export default function Home() {
             </AnimatedSection>
           </div>
         </section>
-      )}*/}
+      )}
 
-      {/* ═══ TESTIMONIALS ═══ */}
-      {/* <section style={{ padding: '96px 0', background: 'linear-gradient(180deg, #fffaf5 0%, #fff5f8 100%)' }}>
-        <div className="page-container">
-          <AnimatedSection>
-            <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-              <div className="section-label">Loved by Customers</div>
-              <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', fontWeight: 900, color: '#1A0A05', letterSpacing: '-0.025em' }}>
-                Real Stories, Real Love
-              </h2>
-            </div>
-          </AnimatedSection>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
-            {TESTIMONIALS.map((t, i) => (
-              <AnimatedSection key={t.name} delay={i * 0.12}>
-                <div
-                  style={{
-                    background: '#fff', borderRadius: '24px', padding: '32px 28px',
-                    border: '1px solid rgba(196,69,105,0.1)',
-                    boxShadow: '0 4px 24px rgba(61,35,20,0.06)',
-                    transition: 'all 0.3s ease', cursor: 'default',
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 16px 48px rgba(196,69,105,0.12)' }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 24px rgba(61,35,20,0.06)' }}
-                >
-                  <div style={{ display: 'flex', gap: '3px', marginBottom: '20px' }}>
-                    {[...Array(t.stars)].map((_, j) => <Star key={j} size={14} fill="#F59E0B" color="#F59E0B" />)}
-                  </div>
-                  <p style={{ fontSize: '0.9375rem', color: '#4A2E20', lineHeight: 1.75, marginBottom: '24px', fontStyle: 'italic', fontWeight: 400 }}>
-                    "{t.text}"
-                  </p>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <div style={{
-                      width: '46px', height: '46px', borderRadius: '50%',
-                      background: 'linear-gradient(135deg, #F8C8DC, #EED6C4)',
-                      border: '2px solid rgba(196,69,105,0.2)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      flexShrink: 0, fontWeight: 800, fontSize: '1rem', color: '#C44569',
-                    }}>
-                      {t.name.charAt(0)}
-                    </div>
-                    <div>
-                      <div style={{ fontWeight: 700, color: '#1A0A05', fontSize: '0.9375rem' }}>{t.name}</div>
-                      <div style={{ fontSize: '0.75rem', color: '#C44569', fontWeight: 600 }}>{t.role}</div>
-                    </div>
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section> */}
+
+     
 
       {/* ═══ CTA BANNER ═══ */}
       <section style={{ padding: 'clamp(36px, 6vw, 72px) 0', background: '#fff' }}>

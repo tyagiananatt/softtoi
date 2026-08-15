@@ -31,6 +31,7 @@ export default function Navbar() {
   const isActive = (to) => {
     if (to === '/') return location.pathname === '/'
     if (to.includes('?')) return fullPath === to || fullPath.startsWith(to)
+    if (to === '/products') return location.pathname === '/products' && !location.search.includes('category=')
     return location.pathname === to
   }
 
