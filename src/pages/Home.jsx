@@ -399,15 +399,16 @@ function NewArrivalsSlider({ products }) {
                 <motion.div
                   animate={{ opacity: isCenter ? 1 : 0, scale: isCenter ? 1 : 0.7 }}
                   style={{
-                    position: 'absolute', top: 14, left: 14,
+                    position: 'absolute', top: 16, left: 0,
                     background: 'linear-gradient(135deg, #C44569, #E8607B)',
-                    color: '#fff', fontSize: '0.65rem', fontWeight: 800,
-                    letterSpacing: '0.08em', textTransform: 'uppercase',
-                    padding: '5px 12px', borderRadius: '50px',
-                    boxShadow: '0 4px 12px rgba(196,69,105,0.4)',
+                    color: '#fff', fontSize: '0.6rem', fontWeight: 800,
+                    letterSpacing: '0.12em', textTransform: 'uppercase',
+                    padding: '5px 18px 5px 12px',
+                    clipPath: 'polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)',
+                    filter: 'drop-shadow(0 4px 6px rgba(196,69,105,0.4))',
                   }}
                 >
-                  ✦ New
+                  ✦ {product.badge || 'New'}
                 </motion.div>
                 <motion.div
                   animate={{ opacity: isCenter ? 1 : 0 }}

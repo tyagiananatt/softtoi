@@ -348,7 +348,7 @@ export default function KeychainCarousel({ products = [] }) {
           .keychain-chain { top: 22px; height: 14px; }
           .keychain-body { padding: 14px 10px 14px; border-radius: 22px; }
           .keychain-image { border-radius: 16px; margin-bottom: 12px; }
-          .keychain-badge { font-size: 0.55rem; padding: 3px 7px; top: 8px; left: 8px; }
+          .keychain-badge { font-size: 0.55rem; padding: 4px 14px 4px 10px; top: 12px; left: 0; }
           .keychain-heart { width: 26px; height: 26px; top: 8px; right: 8px; }
           .keychain-heart svg { width: 11px; height: 11px; }
           .keychain-tag { font-size: 0.6rem; margin-bottom: 6px; }
@@ -516,18 +516,18 @@ export default function KeychainCarousel({ products = [] }) {
 
         .keychain-badge {
           position: absolute;
-          top: 12px;
-          left: 12px;
+          top: 16px;
+          left: 0;
           background: linear-gradient(135deg, #E8A0B8, #F8C8DC);
           color: white;
-          font-size: 0.65rem;
-          font-weight: 700;
-          letter-spacing: 0.1em;
+          font-size: 0.6rem;
+          font-weight: 800;
+          letter-spacing: 0.12em;
           text-transform: uppercase;
-          padding: 4px 10px;
-          border-radius: 20px;
-          z-index: 2;
-          box-shadow: 0 2px 6px rgba(232, 160, 184, 0.4);
+          padding: 5px 18px 5px 12px;
+          clip-path: polygon(0 0, 100% 0, 88% 50%, 100% 100%, 0 100%);
+          filter: drop-shadow(0 4px 6px rgba(232, 160, 184, 0.4));
+          z-index: 3;
         }
 
         .floating-heart {

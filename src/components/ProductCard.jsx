@@ -114,11 +114,14 @@ export default function ProductCard({ product, index = 0 }) {
           {/* Badge */}
           {product.badge && (
             <div style={{
-              position: 'absolute', top: '12px', left: '12px',
+              position: 'absolute', top: '16px', left: '0',
               background: 'linear-gradient(135deg, #C44569, #E8607B)',
-              color: '#fff', fontSize: '0.62rem', fontWeight: 800,
-              letterSpacing: '0.06em', padding: '4px 11px', borderRadius: '50px',
-              textTransform: 'uppercase', boxShadow: '0 4px 12px rgba(196,69,105,0.35)',
+              color: '#fff', fontSize: '0.6rem', fontWeight: 800,
+              letterSpacing: '0.12em', padding: '5px 18px 5px 12px',
+              textTransform: 'uppercase', 
+              clipPath: 'polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)',
+              filter: 'drop-shadow(0 4px 6px rgba(196,69,105,0.4))',
+              zIndex: 3
             }}>
               {product.badge}
             </div>
@@ -127,9 +130,12 @@ export default function ProductCard({ product, index = 0 }) {
           {/* Discount */}
           {discount && (
             <div style={{
-              position: 'absolute', top: '12px', right: '12px',
+              position: 'absolute', top: '16px', right: '0',
               background: '#1A0A05', color: '#fff',
-              fontSize: '0.62rem', fontWeight: 800, padding: '4px 9px', borderRadius: '50px',
+              fontSize: '0.62rem', fontWeight: 800, padding: '5px 12px 5px 18px',
+              clipPath: 'polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%)',
+              filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))',
+              zIndex: 3
             }}>
               -{discount}%
             </div>
