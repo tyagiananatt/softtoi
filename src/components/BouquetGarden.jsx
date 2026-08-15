@@ -355,7 +355,7 @@ function CenterCard({ products }) {
   const handleBuy = (e) => {
     e.stopPropagation()
     if (!isCustomerAuth) { addToast('Please log in first','info'); navigate('/login'); return }
-    addToCart(p); navigate('/checkout')
+    navigate('/checkout', { state: { directBuy: { ...p, quantity: 1 } } })
   }
 
   return (

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { CheckCircle, ChevronRight, Package } from 'lucide-react'
 import emailjs from '@emailjs/browser'
@@ -23,10 +23,17 @@ export default function Checkout() {
   const [errors, setErrors] = useState({})
   const [placing, setPlacing] = useState(false)
   const [order, setOrder] = useState(null)
-  const { items, subtotal, shippingCost, total, clearCart, isLPU, setIsLPU } = useCart()
+  const { items: cartItems, clearCart, isLPU, setIsLPU } = useCart()
   const { addToast } = useToast()
   const { customerUser, isCustomerAuth, refreshCustomer } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+
+  const directBuyItem = location.state?.directBuy
+  const items = directBuyItem ? [directBuyItem] : cartItems
+  const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0)
+  const shippingCost = subtotal === 0 ? 0 : (isLPU ? 0 : 39)
+  const total = subtotal + shippingCost
 
   useEffect(() => {
     if (!customerUser) return
@@ -156,7 +163,7 @@ export default function Checkout() {
               const verifyRes = await api.post('/orders/razorpay/verify-payment', verifyPayload);
               
               setOrder(verifyRes.data.order);
-              clearCart();
+              if (!directBuyItem) clearCart();
               setStep(3);
               sendEmail(verifyRes.data.order);
             } catch (err) {
@@ -182,7 +189,7 @@ export default function Checkout() {
       } else {
         const res = await api.post('/orders', payload)
         setOrder(res.data)
-        clearCart()
+        if (!directBuyItem) clearCart()
         setStep(3)
         sendEmail(res.data)
       }

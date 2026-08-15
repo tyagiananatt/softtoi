@@ -114,8 +114,7 @@ export default function ProductDetail() {
       navigate('/login')
       return
     }
-    addToCart(product, qty)
-    navigate('/checkout')
+    navigate('/checkout', { state: { directBuy: { ...product, quantity: qty } } })
   }
 
   const handlePreOrder = () => {
@@ -124,8 +123,7 @@ export default function ProductDetail() {
       navigate('/login')
       return
     }
-    addToCart(product, qty)
-    navigate('/checkout')
+    navigate('/checkout', { state: { directBuy: { ...product, quantity: qty } } })
   }
 
   const handleWishlist = () => {

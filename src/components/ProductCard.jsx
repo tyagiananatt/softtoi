@@ -47,8 +47,7 @@ export default function ProductCard({ product, index = 0 }) {
       navigate('/login')
       return
     }
-    addToCart(product)
-    navigate('/checkout')
+    navigate('/checkout', { state: { directBuy: { ...product, quantity: 1 } } })
   }
 
   const handlePreOrder = (e) => {
