@@ -327,6 +327,18 @@ export default function HeroSlider({ slides = [] }) {
             background: linear-gradient(90deg, #fef1f3 35%, rgba(254, 241, 243, 0.8) 45%, transparent 55%);
         }
 
+        .slide-full-img {
+            position: absolute; inset: 0;
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            z-index: 1;
+        }
+
+        .full-photo-link {
+            position: absolute; inset: 0; z-index: 15;
+            display: block; width: 100%; height: 100%;
+            cursor: pointer; text-decoration: none;
+        }
+
         .layout-1col {
             position: relative; z-index: 10; display: flex; flex-direction: column;
             justify-content: center; align-items: flex-start; height: 100%;
@@ -526,6 +538,21 @@ export default function HeroSlider({ slides = [] }) {
       {/* ═══ DYNAMIC SLIDES ═══ */}
       {slides && slides.map((slide, index) => {
         const slideIndex = index + 2; // Offset by 2 static slides
+        
+        if (slide.isFullPhoto) {
+          return (
+            <div key={slide._id || index} className={`slide ${currentSlide === slideIndex ? 'active' : ''}`}>
+              {slide.buttonLink && (
+                <a href={slide.buttonLink} className="full-photo-link" aria-label="Slide link"></a>
+              )}
+              <div
+                className="slide-full-img"
+                style={{ backgroundImage: `url('${slide.image}')` }}
+              ></div>
+            </div>
+          );
+        }
+
         return (
           <div key={slide._id || index} className={`slide ${currentSlide === slideIndex ? 'active' : ''}`}>
             <div

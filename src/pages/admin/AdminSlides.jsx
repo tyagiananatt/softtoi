@@ -4,7 +4,7 @@ import { AdminLayout } from './Dashboard';
 import { useToast } from '../../context/ToastContext';
 import api, { adminRequestConfig } from '../../utils/api';
 
-const EMPTY = { mainHeading: '', subHeading: '', image: '', buttonText: '', buttonLink: '', isActive: true, order: 0 };
+const EMPTY = { mainHeading: '', subHeading: '', image: '', buttonText: '', buttonLink: '', isActive: true, order: 0, isFullPhoto: false };
 const IMAGE_DIMENSIONS = { recommended: '1920 × 1080px', mobile: '800 × 450px', desktop: '1200 × 675px', ratio: '16:9' };
 
 export default function AdminSlides() {
@@ -49,6 +49,7 @@ export default function AdminSlides() {
       buttonLink: slide.buttonLink || '',
       isActive: slide.isActive !== false,
       order: slide.order || 0,
+      isFullPhoto: slide.isFullPhoto || false,
     });
     setImagePreview(slide.image || null);
     setModalOpen(true);
@@ -256,7 +257,20 @@ export default function AdminSlides() {
             </div>
 
             <form onSubmit={handleSave} style={{ display: 'grid', gap: '18px' }}>
-              {/* Main Heading */}
+              {/* Full Photo Mode Toggle */}
+              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#7A5C4E', fontWeight: 600, cursor: 'pointer', background: '#FFF6EC', padding: '12px', borderRadius: '12px', border: '1px solid rgba(196,69,105,0.2)' }}>
+                <input
+                  type="checkbox"
+                  checked={form.isFullPhoto}
+                  onChange={(e) => setForm((f) => ({ ...f, isFullPhoto: e.target.checked }))}
+                  style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: '#C44569' }}
+                />
+                Full Photo Mode (No text, photo covers entire slide)
+              </label>
+
+              {!form.isFullPhoto && (
+                <>
+                  {/* Main Heading */}
               <div>
                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: '#7A5C4E' }}>Main Heading</label>
                 <input
@@ -288,17 +302,10 @@ export default function AdminSlides() {
                   placeholder="e.g., Shop Now"
                 />
               </div>
+              </>
+              )}
 
-              {/* Button Link */}
-              <div>
-                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: '#7A5C4E' }}>Button Link</label>
-                <input
-                  className="form-input"
-                  value={form.buttonLink}
-                  onChange={(e) => setForm((f) => ({ ...f, buttonLink: e.target.value }))}
-                  placeholder="e.g., /products?category=sale"
-                />
-              </div>
+
 
               {/* Image Upload Section */}
               <div>
@@ -415,9 +422,9 @@ export default function AdminSlides() {
                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: '#7A5C4E' }}>Link (optional)</label>
                 <input
                   className="form-input"
-                  value={form.link}
-                  onChange={(e) => setForm((f) => ({ ...f, link: e.target.value }))}
-                  placeholder="https://example.com"
+                  value={form.buttonLink}
+                  onChange={(e) => setForm((f) => ({ ...f, buttonLink: e.target.value }))}
+                  placeholder="https://example.com or /products"
                 />
                 <div style={{ fontSize: '0.75rem', color: '#9E7B6C', marginTop: '4px' }}>
                   Leave blank to show image without a link

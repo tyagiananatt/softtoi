@@ -16,7 +16,7 @@ router.get('/', async (req, res) => {
 
 router.post('/', authMiddleware, async (req, res) => {
   try {
-    const { mainHeading, subHeading, image, buttonText, buttonLink, isActive, order } = req.body;
+    const { mainHeading, subHeading, image, buttonText, buttonLink, isActive, order, isFullPhoto } = req.body;
     if (!image) {
       return res.status(400).json({ message: 'Image is required' });
     }
@@ -29,6 +29,7 @@ router.post('/', authMiddleware, async (req, res) => {
       buttonLink: buttonLink || '',
       isActive: typeof isActive === 'boolean' ? isActive : true,
       order: Number(order) || 0,
+      isFullPhoto: typeof isFullPhoto === 'boolean' ? isFullPhoto : false,
     });
 
     res.status(201).json(slide);
@@ -39,7 +40,7 @@ router.post('/', authMiddleware, async (req, res) => {
 
 router.put('/:id', authMiddleware, async (req, res) => {
   try {
-    const { mainHeading, subHeading, image, buttonText, buttonLink, isActive, order } = req.body;
+    const { mainHeading, subHeading, image, buttonText, buttonLink, isActive, order, isFullPhoto } = req.body;
     const update = {};
 
     if (typeof mainHeading === 'string') update.mainHeading = mainHeading;
@@ -49,6 +50,7 @@ router.put('/:id', authMiddleware, async (req, res) => {
     if (typeof buttonLink === 'string') update.buttonLink = buttonLink;
     if (typeof isActive === 'boolean') update.isActive = isActive;
     if (typeof order === 'number') update.order = order;
+    if (typeof isFullPhoto === 'boolean') update.isFullPhoto = isFullPhoto;
 
     const slide = await Slide.findByIdAndUpdate(req.params.id, update, { new: true });
     if (!slide) return res.status(404).json({ message: 'Slide not found' });
