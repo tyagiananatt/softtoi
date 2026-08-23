@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "seed": "node lib/seed.js",
     "seed:atlas": "node api/_lib/seed.js",
-    "prepare": "husky"
+    "prepare": "node -e \"try { if (process.env.NODE_ENV !== 'production') { require('child_process').execSync('npx --no-install husky', {stdio:'inherit'}) } } catch(e) {}\""
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

@@ -1408,6 +1408,338 @@
       "createdAt": "2026-08-23T10:19:48.624Z",
       "updatedAt": "2026-08-23T10:19:48.624Z",
       "__v": 0
+    },
+    {
+      "_id": "6a8acb2c775e0f9357daf36d",
+      "name": "Pink Cherry Blossom Flower Bookmark",
+      "description": "Add a touch of spring to your reading routine with this delicate Pink Cherry Blossom Flower Bookmark. Featuring a beautifully detailed white sakura blossom with a soft pink gradient center and a long braided cord, this floral accessory keeps your spot secure without bending pages. A perfect charming gift for book lovers, students, and stationery enthusiasts.\n\nProduct Details:\n- Design: Cherry Blossom flower with woven marker cord\n- Material: Soft acrylic yarn\n- Color: White with pastel pink center and cord\n- Application: Books, notebooks, planners, and journals\n- Care: Gentle spot cleaning when needed",
+      "details": [
+        "Charming sakura flower motif",
+        "Flexible and durable braided cord marker",
+        "Gentle on book pages and bindings",
+        "Ideal gift for readers and book club friends"
+      ],
+      "price": 0,
+      "originalPrice": 12.99,
+      "category": "cute-vault",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786460271/softtoi/products/rlaws6jo0qg6a95ddq2z.jpg",
+      "images": [
+        "https://res.cloudinary.com/dvobdamjr/image/upload/v1786460247/softtoi/products/ybejbiv5zkls0vsqkaaf.png"
+      ],
+      "badge": "Bestseller",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:27:56.124Z",
+      "updatedAt": "2026-08-23T10:27:56.124Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8acbd8775e0f9357daf370",
+      "name": "Spider-Man Crochet Bookmark",
+      "description": "Swing into your next chapter with this charming Spider-Man inspired crochet bookmark! Featuring a detailed superhero mask topper and a cute heart charm at the bottom, this bookmark keeps your place securely in style. Crafted from premium soft yarn, it lies flat between pages without damaging the spine or paper. It makes the perfect reading accessory for comic book enthusiasts, students, and bookworms of all ages.\n\nProduct Details:\n• Theme: Spider-Man Superhero Mask\n• Material: Soft, high-quality acrylic yarn\n• Design: Circular mask head, braided bookmark strap, and heart accent\n• Compatibility: Suitable for standard books, novels, journals, and planners",
+      "details": [
+        "Spider-Man mask crochet motif",
+        "Soft braided yarn strap with heart charm",
+        "Gentle on book pages and bindings",
+        "Ideal gift for comic lovers and avid readers"
+      ],
+      "price": 0,
+      "originalPrice": 16,
+      "category": "cute-vault",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786460765/softtoi/products/gbysdmuclgr4vgl6snva.png",
+      "images": [],
+      "badge": "Bestseller",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:30:48.972Z",
+      "updatedAt": "2026-08-23T10:30:48.972Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8acc49775e0f9357daf373",
+      "name": "Crochet Spiderman Hanging Toy",
+      "description": "Swing into style with this adorable Crochet Spiderman Hanging Toy! Meticulously crocheted with vibrant red, blue, and white yarn, this charming accessory depicts everyone's favorite web-slinger hanging upside down from a web loop. Perfect for hanging on your car's rearview mirror, decorating a backpack, or adding a touch of superhero fun to your living space. This cute amigurumi Spiderman makes a fantastic gift for Marvel fans of all ages.\n\nProduct Details:\n• Material: Soft premium acrylic yarn\n• Design: Upside-down hanging Spiderman with attached web string\n• Versatility: Great for car mirrors, room decor, or bag accessories\n• Hanging Length: Approx. 8-10 inches",
+      "details": [
+        "Vibrant red and blue crochet design",
+        "Hangs upside down from a crocheted web loop",
+        "Perfect for car mirrors, rooms, or bags",
+        "Ideal gift for Spiderman and Marvel fans"
+      ],
+      "price": 0,
+      "originalPrice": 19.99,
+      "category": "soft-toys",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786462759/softtoi/products/gtq2va1lvhrhkente9qw.jpg",
+      "images": [],
+      "badge": "Bestseller",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:32:41.353Z",
+      "updatedAt": "2026-08-23T10:32:41.353Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8acc74775e0f9357daf376",
+      "name": "Pink Crochet Tulip Bouquet",
+      "description": "Surprise someone special with this stunning Pink Crochet Tulip Bouquet. Perfect for birthdays, anniversaries, graduations, or just because, these charming tulips will never wilt and will remain a beautiful keepsake for years to come. Carefully arranged with real dried baby's breath and wrapped in delicate pink and white layers, this bouquet is ready for gifting.\n\nProduct Details:\n• Includes 3 beautifully crocheted pink tulips\n• Accented with real dried baby's breath flowers\n• Wrapped in premium pink and white paper with a satin ribbon\n• Everlasting and maintenance-free",
+      "details": [
+        "Includes 3 beautifully crocheted pink tulips",
+        "Accented with real dried baby's breath flowers",
+        "Wrapped in premium pink and white paper with a satin ribbon",
+        "Everlasting and maintenance-free"
+      ],
+      "price": 0,
+      "originalPrice": 34.99,
+      "category": "flowers",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786649839/softtoi/products/yrkqp9hvt8rouxrfmorw.png",
+      "images": [
+        "https://res.cloudinary.com/dvobdamjr/image/upload/v1786649850/softtoi/products/y0fwznmrsxghv9hps8mm.png"
+      ],
+      "badge": "Bestseller",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:33:24.574Z",
+      "updatedAt": "2026-08-23T10:33:24.574Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8acc99775e0f9357daf379",
+      "name": "White and Pink Crochet Beanie",
+      "description": "Stay cozy and stylish with this adorable White and Pink Crochet Beanie. Featuring a retro-inspired pink pattern woven into soft, high-quality white yarn, this beanie is the perfect accessory to level up your winter or autumn streetwear outfits. The thick, folded brim ensures a comfortable, snug fit while keeping you warm during chilly days. Whether you are aiming for a Y2K aesthetic or just love cute winter wear, this beanie is a must-have addition to your wardrobe.\n\nProduct Details:\n- Material: Soft acrylic yarn\n- Color: Off-white with bubblegum pink accents\n- Size: Stretchable, one size fits most\n- Style: Folded cuff beanie",
+      "details": [
+        "Cozy and warm crocheted design",
+        "Retro-inspired pink pattern",
+        "Thick folded cuff for a comfortable, snug fit",
+        "Perfect for Y2K and aesthetic streetwear styles"
+      ],
+      "price": 0,
+      "originalPrice": 24.99,
+      "category": "cute-vault",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786787536/softtoi/products/wadnvdafjmnwumwyddx5.png",
+      "images": [
+        "https://res.cloudinary.com/dvobdamjr/image/upload/v1786787612/softtoi/products/zddcvakhbygzizlcn5yu.png"
+      ],
+      "badge": "Trending",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:34:01.146Z",
+      "updatedAt": "2026-08-23T10:34:01.146Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8accba775e0f9357daf37c",
+      "name": "White Knit Beanie with Pink Hearts",
+      "description": "Keep warm and stylish with this adorable White Knit Beanie featuring lovely pink heart designs. Crafted with a soft ribbed knit, this beanie offers both comfort and a snug fit, making it the perfect accessory for chilly days, cozy photoshoots, or casual everyday wear. The cute contrasting pink hearts add a playful touch to your winter wardrobe.\n\nProduct Details:\n- Material: Soft acrylic yarn\n- Style: Ribbed cuff beanie\n- Color: Off-white/Cream with pink hearts\n- Care: Hand wash cold, lay flat to dry",
+      "details": [
+        "Soft and cozy ribbed knit fabric",
+        "Cute pink heart designs on both sides",
+        "Classic fold-over cuff style",
+        "Perfect for cold weather fashion"
+      ],
+      "price": 0,
+      "originalPrice": 24.99,
+      "category": "cute-vault",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786788096/softtoi/products/dxs8ckv7eo23qjjcued7.png",
+      "images": [],
+      "badge": "Bestseller",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:34:34.682Z",
+      "updatedAt": "2026-08-23T10:34:34.682Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8accd7775e0f9357daf37f",
+      "name": "Red Satin Rose Bouquet",
+      "description": "Express your everlasting love with this exquisite Crimson Red Satin Rose Bouquet. Each rose is meticulously shaped from premium satin ribbon, offering a luxurious sheen and a lifetime of beauty. Elegantly wrapped in sophisticated black paper with a golden trim, this bouquet makes a striking statement for anniversaries, Valentine's Day, proposals, or any special romantic occasion. Unlike natural flowers, these beautiful satin roses will never wilt, serving as a permanent keepsake of your affection.\n\nProduct Details:\n- Material: Premium satin ribbon\n- Wrapper: High-grade black and gold waterproof paper\n- Longevity: Everlasting, requires no watering or maintenance",
+      "details": [
+        "Made from premium, glossy satin ribbon",
+        "Elegant black and gold designer wrapping",
+        "Everlasting flowers that never wither or fade",
+        "Perfect gift for anniversaries, Valentine's Day, and birthdays"
+      ],
+      "price": 0,
+      "originalPrice": 49.99,
+      "category": "flowers",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786886601/softtoi/products/hlokvxftlxo4t0sfo2oh.png",
+      "images": [
+        "https://res.cloudinary.com/dvobdamjr/image/upload/v1786886612/softtoi/products/md6qosqoblhiv5x4i0c8.png"
+      ],
+      "badge": "Bestseller",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:35:03.802Z",
+      "updatedAt": "2026-08-23T10:35:03.802Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8acd09775e0f9357daf382",
+      "name": "Sparkling Pink Rose Bouquet",
+      "description": "Express your everlasting affection with this gorgeous Sparkling Pink Rose Bouquet. Featuring a dazzling arrangement of shimmering pink glitter roses, this bouquet is designed to capture hearts and never fade. Each rose petal is infused with a fine, sparkling glitter that catches the light beautifully, creating a magical glow. Beautifully wrapped in delicate translucent white paper and tied with a matching pink satin ribbon, this stunning bouquet makes the ultimate gift for anniversaries, Valentine's Day, Mother's Day, or any romantic celebration.\n\nProduct Details:\n- Rose Type: Shimmering glitter artificial roses\n- Wrapping: Delicate translucent mesh wrap with a pink satin bow\n- Color: Vibrant bubblegum pink\n- Durability: Everlasting, low-maintenance decorative floral arrangement",
+      "details": [
+        "Dazzling glittery finish on every rose petal",
+        "Arranged elegantly with premium faux pink roses",
+        "Wrapped in chic translucent white packaging",
+        "Tied with a luxury pink satin ribbon bow",
+        "An everlasting gift that never wilts or requires watering"
+      ],
+      "price": 0,
+      "originalPrice": 45,
+      "category": "flowers",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786886787/softtoi/products/i6s03t98kwe0ln3m4f3g.png",
+      "images": [
+        "https://res.cloudinary.com/dvobdamjr/image/upload/v1786886765/softtoi/products/hm684zeakfeiaormigfb.png"
+      ],
+      "badge": "Bestseller",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:35:53.411Z",
+      "updatedAt": "2026-08-23T10:35:53.411Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8acd35775e0f9357daf385",
+      "name": "Purple Satin Rose Bouquet",
+      "description": "Express your everlasting love with this exquisite Purple Satin Rose Bouquet. Meticulously crafted from premium satin ribbon, each rose features a rich, deep purple hue and a glossy sheen that captures light beautifully. Perfect for anniversaries, birthdays, graduations, or a stunning home decor statement, these everlasting roses will never wilt or fade. The bouquet comes elegantly wrapped in frosted white paper with silver trim, tied together with a matching purple satin bow.\n\nProduct Details:\n- Material: Premium Satin Ribbon\n- Flower Color: Deep Purple\n- Wrapper: Frosted white with silver-edge trim\n- Longevity: Everlasting, maintenance-free\n- Design: Hand-styled satin roses arranged in a formal bouquet",
+      "details": [
+        "Premium satin ribbon construction that never fades",
+        "Stunning deep purple colorway with matching ribbon bow",
+        "Elegantly wrapped in modern frosted packaging",
+        "Perfect low-maintenance alternative to fresh flowers"
+      ],
+      "price": 0,
+      "originalPrice": 59.99,
+      "category": "flowers",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786886965/softtoi/products/uypbuqyneflv7lu9w6by.png",
+      "images": [
+        "https://res.cloudinary.com/dvobdamjr/image/upload/v1786886975/softtoi/products/cdxlbmelefkzkndfrv13.jpg"
+      ],
+      "badge": "Bestseller",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:36:37.050Z",
+      "updatedAt": "2026-08-23T10:36:37.050Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8acd4f775e0f9357daf388",
+      "name": "Pink and White Ribbon Rose Bouquet",
+      "description": "Surprise your loved one with this breathtaking bouquet of elegant ribbon roses. Combining delicate shades of pastel pink and soft white, each rose is intricately crafted to look stunningly realistic. This everlasting bouquet is wrapped in premium matte pink paper finished with luxurious gold trim, making it a perfect, timeless gift for anniversaries, Valentine's Day, graduations, or birthdays.\n\nProduct Details:\n- Everlasting design that never wilts or fades\n- Features a beautiful mix of pink and white ribbon roses\n- Elegantly wrapped in premium paper with stylish gold borders\n- Perfect alternative to real flowers for long-lasting memories",
+      "details": [
+        "Everlasting ribbon roses",
+        "Premium pink wrapping with gold trim",
+        "Includes a mix of soft pink and white roses",
+        "Perfect gift for anniversaries, birthdays, or graduations"
+      ],
+      "price": 0,
+      "originalPrice": 45,
+      "category": "flowers",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786887557/softtoi/products/i6p2gttfoziaotthnrxi.jpg",
+      "images": [
+        "https://res.cloudinary.com/dvobdamjr/image/upload/v1786887586/softtoi/products/ojrwzahqwaywn6hz9f4s.png"
+      ],
+      "badge": "Bestseller",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:37:03.964Z",
+      "updatedAt": "2026-08-23T10:37:03.964Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8acd62775e0f9357daf38b",
+      "name": "Crochet Cherry Blossom Car Hanging Charm",
+      "description": "Elevate your vehicle's interior aesthetic with this delightful Crochet Cherry Blossom Car Hanging Charm. Featuring a beautiful cascading string of pink and white crocheted blossoms, this charming accessory easily loops over your rearview mirror to bring a touch of springtime and cozy warmth to your daily commute. Made with premium, soft yarn, it sways gently as you drive without obstructing your view, making it the perfect cute accessory for your car or a thoughtful gift for a loved one.\n\nProduct Details:\n- Material: Premium soft cotton yarn\n- Design: Cascading cherry blossom flowers in shades of pink and white\n- Hanging Type: Built-in loop for easy rearview mirror installation\n- Dimensions: Lightweight and perfectly sized for safe driving visibility",
+      "details": [
+        "Delightful cascading cherry blossom design",
+        "Perfect size for car rearview mirrors, bags, or wall decor",
+        "Made with soft, high-quality durable yarn",
+        "Adds a cozy, aesthetic touch to any vehicle interior"
+      ],
+      "price": 0,
+      "originalPrice": 19.99,
+      "category": "cute-vault",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786913947/softtoi/products/apmd1wxmdaluhp0siu1p.png",
+      "images": [],
+      "badge": "Bestseller",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:37:22.323Z",
+      "updatedAt": "2026-08-23T10:37:22.323Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8acdaf775e0f9357daf38e",
+      "name": "Spider-Man Crochet Beanie",
+      "description": "Channel your inner superhero with this vibrant Spider-Man crochet beanie. Designed with iconic mask eyes woven directly into the textured red knit, this cozy hat combines comic book style with everyday warmth and comfort. Perfect for fans, cosplay enthusiasts, or staying warm in chilly weather.\n\nProduct Details:\n- Material: Premium soft acrylic yarn\n- Design: Classic superhero mask eye motif\n- Fit: Elastic ribbed cuff for a snug, universal fit\n- Care: Hand wash cold, dry flat",
+      "details": [
+        "Iconic superhero eye design",
+        "Soft, breathable, and warm knit yarn",
+        "Fold-over ribbed brim for an adjustable fit",
+        "One size fits most adults and teens"
+      ],
+      "price": 0,
+      "originalPrice": 28,
+      "category": "cute-vault",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787036144/softtoi/products/bqwdvv28z9leriistofk.png",
+      "images": [
+        "https://res.cloudinary.com/dvobdamjr/image/upload/v1787036152/softtoi/products/atb3me5puzcdowllmahi.png"
+      ],
+      "badge": "Fan Favorite",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:38:39.536Z",
+      "updatedAt": "2026-08-23T10:38:39.536Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8acdd4775e0f9357daf391",
+      "name": "Monster Eyes Knitted Beanie",
+      "description": "Keep warm and stand out with this edgy Monster Eyes Knitted Beanie. Featuring a bold black ribbed knit design decorated with striking red and white eye motifs, this beanie adds a touch of streetwear cool to any winter outfit. Crafted from soft, stretchable yarn, it provides a snug and cozy fit to keep the chill away while ensuring you stay stylish.\n\nProduct Details:\n- Material: Premium soft-spun acrylic yarn\n- Design: Ribbed cuff style with contrast knit patterns\n- Fit: Unisex stretch fit, one size fits most\n- Care: Hand wash cold, dry flat",
+      "details": [
+        "Premium soft-spun acrylic yarn for cozy warmth",
+        "Striking red and white knitted graphic eye details",
+        "Classic ribbed cuff design for a secure, comfortable fit",
+        "Unisex style perfect for streetwear and cold-weather fashion"
+      ],
+      "price": 0,
+      "originalPrice": 29.99,
+      "category": "cute-vault",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787036280/softtoi/products/zgiqefxtpc8tafy7cm2j.png",
+      "images": [],
+      "badge": "New Arrival",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:39:16.563Z",
+      "updatedAt": "2026-08-23T10:39:16.563Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8acdf2775e0f9357daf394",
+      "name": "Blue Bat Crochet Beanie",
+      "description": "Stay warm and stylish with this unique crocheted beanie featuring a distinctive bat design. Crafted from soft, high-quality blue yarn with white bat accents, this beanie offers both comfort and a touch of spooky charm. Perfect for cold weather, outdoor adventures, or as a cozy everyday accessory.\n\nProduct Details:\n- Material: Soft acrylic yarn\n- Design: Blue beanie with white bat patterns\n- Fit: Stretchy, comfortable fit for most head sizes\n- Style: Folded brim style for extra warmth",
+      "details": [
+        "Soft acrylic yarn",
+        "Stretchy, comfortable fit",
+        "Distinctive white bat pattern",
+        "Classic folded brim style"
+      ],
+      "price": 0,
+      "originalPrice": 24.99,
+      "category": "cute-vault",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787036392/softtoi/products/rmemjkomaz5j1per9bz0.png",
+      "images": [],
+      "badge": "New Arrival",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:39:46.081Z",
+      "updatedAt": "2026-08-23T10:39:46.081Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8ace58775e0f9357daf397",
+      "name": "Angel Wings Pink Rose Bouquet",
+      "description": "Make an unforgettable impression with the ethereal Angel Wings Pink Rose Bouquet. Featuring a lush arrangement of perfectly crafted soft pink roses nestled within expansive, layered pastel angel wings, this unique floral piece exudes romance and charm. Wrapped in delicate translucent lilac-pink paper and finished with a satin ribbon, it serves as a breathtaking centerpiece for proposals, birthdays, anniversaries, or Valentine's Day.\n\nProduct Details:\n- Arrangement: Everlasting ribbon craft roses\n- Accents: Feather-style layered angel wings\n- Wrapping: Dual-tone translucent craft wrap with satin ribbon\n- Occasion: Romantic gifting, proposals, anniversaries, birthdays\n- Care: Keep away from moisture and direct sunlight for long-lasting beauty",
+      "details": [
+        "Lush arrangement of soft pink forever roses",
+        "Dramatic tiered angel wings frame",
+        "Translucent pastel wrapping with elegant ribbon",
+        "Long-lasting keepsake bouquet"
+      ],
+      "price": 0,
+      "originalPrice": 65,
+      "category": "flowers",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787166145/softtoi/products/za9dsuhsfylhof6lwyf1.png",
+      "images": [],
+      "badge": "Bestseller",
+      "status": "ready",
+      "createdAt": "2026-08-23T10:41:28.182Z",
+      "updatedAt": "2026-08-23T10:41:28.182Z",
+      "__v": 0
     }
   ],
   "User": [
