@@ -136,7 +136,7 @@ export default function Login() {
               <Sparkles size={14} /> Sweet little account corner
             </div>
             <h1 style={{ fontSize: 'clamp(2rem, 4.2vw, 3.5rem)', lineHeight: 1.02, color: '#7A5C4E', fontWeight: 900, maxWidth: '10ch', marginBottom: '16px' }}>
-              Save your favourites and orders in one cute place.
+              Save all your favourites and orders in one cute place.
             </h1>
             <p style={{ color: '#9E7B6C', fontSize: '1rem', lineHeight: 1.8, maxWidth: '56ch', marginBottom: '28px' }}>
               Sign in to track orders, save your delivery details, and come back to your wishlist anytime. Everything stays in Softtoi&apos;s soft blush theme.
