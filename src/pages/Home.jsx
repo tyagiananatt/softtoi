@@ -782,8 +782,8 @@ export default function Home() {
       api.get('/products?featured=true'),
       api.get('/categories'),
       api.get('/products?sort=newest&limit=8'),
-      api.get('/products?category=keychains&limit=30'),
-      api.get('/products?category=flowers&limit=30'),
+      api.get('/products?category=keychains&limit=12'),
+      api.get('/products?category=flowers&limit=12'),
       api.get('/slides?active=true'),
     ]).then(([p, c, n, k, f, s]) => {
       setFeatured(p.data)

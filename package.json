@@ -10,10 +10,12 @@
     "build": "vite build",
     "preview": "vite preview",
     "seed": "node lib/seed.js",
-    "seed:atlas": "node api/_lib/seed.js"
+    "seed:atlas": "node api/_lib/seed.js",
+    "prepare": "husky"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
+    "@google/generative-ai": "^0.24.1",
     "@tailwindcss/vite": "^4.0.14",
     "axios": "^1.7.9",
     "bcryptjs": "^2.4.3",
@@ -39,6 +41,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
+    "husky": "^9.1.7",
     "nodemon": "^3.1.9",
     "vite": "^6.0.5"
   }
