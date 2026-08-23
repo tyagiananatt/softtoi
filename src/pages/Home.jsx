@@ -848,15 +848,8 @@ export default function Home() {
                 </div>
               ))
             ) : apiError ? null : (
-              categories
-                .filter(cat => ['keychains', 'soft-toys', 'flowers', 'cute-vault-1775019784062'].includes(cat.slug))
-                .map((cat, i) => {
-                  const img = {
-                    keychains: '/category_card/keychain.png',
-                    'soft-toys': '/category_card/softtoy.png',
-                    flowers: '/category_card/flowers.png',
-                    'cute-vault-1775019784062': '/category_card/softtoy.png'
-                  }[cat.slug] || cat.image;
+              categories.map((cat, i) => {
+                  const img = cat.recentImage || cat.image || '/category_card/softtoy.png';
 
                   return (
                     <Link to={`/products?category=${cat.slug}`} key={cat._id} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(8px, 1.5vw, 16px)', cursor: 'pointer' }}>
