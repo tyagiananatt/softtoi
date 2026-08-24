@@ -132,22 +132,19 @@ a{text-decoration:none;color:inherit}
 
 .hero{
   position:relative;
-  height:260px;
   overflow:hidden;
   background:#fff8f3;
   border-radius: 24px;
   margin: 16px;
+  display: flex;
 }
 
 
 .hero-image{
-  position:absolute;
-  inset:0;
   width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:right center;
-  z-index:0;
+  height:auto;
+  display:block;
+  object-fit:contain;
 }
 
 
@@ -1401,20 +1398,21 @@ a{text-decoration:none;color:inherit}
     width:100% !important;
     height:auto !important;
     min-height:auto !important;
-    aspect-ratio: 16 / 9 !important;
+    aspect-ratio: auto !important;
     padding:0 !important;
     margin:0 !important;
     overflow:hidden !important;
     border-radius: 0 0 clamp(8px, 4vw, 24px) clamp(8px, 4vw, 24px) !important;
+    display: flex !important;
   }
 
   .hero-image{
-    position:absolute !important;
-    inset:0 !important;
+    position:relative !important;
+    inset:auto !important;
     width:100% !important;
-    height:100% !important;
-    object-fit:cover !important;
-    object-position:center !important;
+    height:auto !important;
+    object-fit:contain !important;
+    display:block !important;
   }
 
   .hero:after{
