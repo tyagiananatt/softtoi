@@ -1992,7 +1992,7 @@ export default function SoftoiCustomOrder() {
           </div>
 
           <button className="chat" onClick={() => window.open('https://www.instagram.com/softtoi', '_blank')}>
-            Chat With Us  ◌
+            Chat With Us
           </button>
         </section>
 
