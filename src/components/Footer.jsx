@@ -529,7 +529,7 @@ export default function Footer() {
               {/* Categories */}
               <div>
                 <h4 style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '16px', fontSize: '0.9375rem' }}>Categories</h4>
-                {[['Keychains', '/products?category=keychains'], ['Soft Toys', '/products?category=soft-toys'], ['Flowers', '/products?category=flowers'], ['About Us', '/about'], ['Contact', '/contact']].map(([l, h]) => (
+                {[['Keychains', '/products?category=keychains'], ['Soft Toys', '/products?category=soft-toys'], ['Flowers', '/products?category=flowers'], ['Custom Orders', '/custom-order'], ['About Us', '/about'], ['Contact', '/contact']].map(([l, h]) => (
                   <Link key={h} to={h} style={{ display: 'block', color: '#9E7B6C', textDecoration: 'none', fontSize: '0.875rem', marginBottom: '10px', transition: 'color 0.2s' }}
                     onMouseEnter={e => e.currentTarget.style.color = '#E8A0B8'}
                     onMouseLeave={e => e.currentTarget.style.color = '#9E7B6C'}

@@ -26,7 +26,8 @@ import AdminAds from './pages/admin/AdminAds'
 import AdminSlides from './pages/admin/AdminSlides'
 import AdminUsers from './pages/admin/AdminUsers'
 import AdminAiProducts from './pages/admin/AdminAiProducts'
-
+import AdminCustomRequests from './pages/admin/AdminCustomRequests'
+import CustomOrder from './pages/CustomOrder'
 function ScrollToTop() {
   const { pathname, search } = useLocation()
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }) }, [pathname, search])
@@ -73,6 +74,7 @@ export default function App() {
         <Route path="/wishlist" element={<PublicLayout><CustomerProtectedRoute><Wishlist /></CustomerProtectedRoute></PublicLayout>} />
         <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />
         <Route path="/contact" element={<PublicLayout><Contact /></PublicLayout>} />
+        <Route path="/custom-order" element={<PublicLayout><CustomOrder /></PublicLayout>} />
 
         {/* Admin routes */}
         <Route path="/admin/login" element={<Navigate to="/login" replace />} />
@@ -84,6 +86,7 @@ export default function App() {
         <Route path="/admin/ads" element={<ProtectedRoute><AdminAds /></ProtectedRoute>} />
         <Route path="/admin/slides" element={<ProtectedRoute><AdminSlides /></ProtectedRoute>} />
         <Route path="/admin/users" element={<ProtectedRoute><AdminUsers /></ProtectedRoute>} />
+        <Route path="/admin/custom-requests" element={<ProtectedRoute><AdminCustomRequests /></ProtectedRoute>} />
 
         {/* Catch-all */}
         <Route path="*" element={<Navigate to="/" replace />} />

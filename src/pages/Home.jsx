@@ -531,12 +531,12 @@ function ReviewCard({ review: r, index = 0, onImageClick }) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
             {[1, 2, 3, 4, 5].map(s => (
-              <Star 
-                key={s} 
-                size={14} 
-                fill={s <= r.rating ? '#F59E0B' : 'transparent'} 
-                stroke={s <= r.rating ? '#F59E0B' : '#E5E7EB'} 
-                strokeWidth={2} 
+              <Star
+                key={s}
+                size={14}
+                fill={s <= r.rating ? '#F59E0B' : 'transparent'}
+                stroke={s <= r.rating ? '#F59E0B' : '#E5E7EB'}
+                strokeWidth={2}
               />
             ))}
           </div>
@@ -544,8 +544,8 @@ function ReviewCard({ review: r, index = 0, onImageClick }) {
         </div>
 
         {r.productName && (
-          <div style={{ 
-            fontSize: '0.7rem', color: '#E8607B', fontWeight: 700, marginBottom: '10px', 
+          <div style={{
+            fontSize: '0.7rem', color: '#E8607B', fontWeight: 700, marginBottom: '10px',
             textTransform: 'uppercase', letterSpacing: '0.05em',
             display: 'inline-flex', alignItems: 'center', gap: '4px'
           }}>
@@ -554,16 +554,16 @@ function ReviewCard({ review: r, index = 0, onImageClick }) {
         )}
 
         <div style={{ flex: 1, marginBottom: '16px' }}>
-          <p style={{ 
-            color: '#4A2E20', lineHeight: 1.6, fontSize: '0.85rem', margin: 0, 
-            display: '-webkit-box', WebkitBoxOrient: 'vertical', 
-            overflow: 'hidden', WebkitLineClamp: expanded ? 'unset' : 3 
+          <p style={{
+            color: '#4A2E20', lineHeight: 1.6, fontSize: '0.85rem', margin: 0,
+            display: '-webkit-box', WebkitBoxOrient: 'vertical',
+            overflow: 'hidden', WebkitLineClamp: expanded ? 'unset' : 3
           }}>
             {r.comment}
           </p>
           {r.comment?.length > 100 && (
-            <button 
-              onClick={() => setExpanded(v => !v)} 
+            <button
+              onClick={() => setExpanded(v => !v)}
               style={{ background: 'none', border: 'none', padding: '4px 0 0', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 600, color: '#C44569', textDecoration: 'underline' }}
             >
               {expanded ? 'Read Less' : 'Read More'}
@@ -572,23 +572,23 @@ function ReviewCard({ review: r, index = 0, onImageClick }) {
         </div>
 
         {r.images?.length > 0 && (
-          <div style={{ 
-            display: 'flex', gap: '10px', marginBottom: '16px', 
+          <div style={{
+            display: 'flex', gap: '10px', marginBottom: '16px',
             overflowX: 'auto', paddingBottom: '4px',
             WebkitOverflowScrolling: 'touch',
             scrollbarWidth: 'none', // Firefox
             msOverflowStyle: 'none', // IE/Edge
           }}>
             {r.images.map((img, i) => (
-              <div 
-                key={i} 
+              <div
+                key={i}
                 onClick={() => onImageClick?.(img)}
-                style={{ 
+                style={{
                   flexShrink: 0,
-                  width: r.images.length === 1 ? '100%' : '140px', 
-                  height: r.images.length === 1 ? '160px' : '100px', 
-                  borderRadius: '12px', 
-                  overflow: 'hidden', 
+                  width: r.images.length === 1 ? '100%' : '140px',
+                  height: r.images.length === 1 ? '160px' : '100px',
+                  borderRadius: '12px',
+                  overflow: 'hidden',
                   border: '1px solid rgba(0,0,0,0.04)',
                   boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
                   cursor: 'zoom-in'
@@ -601,16 +601,16 @@ function ReviewCard({ review: r, index = 0, onImageClick }) {
         )}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', borderTop: '1px solid rgba(0,0,0,0.05)', paddingTop: '16px' }}>
-          <div style={{ 
-            width: 36, height: 36, borderRadius: '50%', 
-            background: 'linear-gradient(135deg, #fdf0f4, #f8c8dc)', 
-            display: 'flex', alignItems: 'center', justifyContent: 'center', 
+          <div style={{
+            width: 36, height: 36, borderRadius: '50%',
+            background: 'linear-gradient(135deg, #fdf0f4, #f8c8dc)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
             color: '#C44569', fontWeight: 800, fontSize: '0.9rem',
             border: '1px solid rgba(196,69,105,0.1)'
           }}>
             {(r.userName || 'C').charAt(0).toUpperCase()}
           </div>
-          
+
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#1A0A05', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {r.userName || 'Customer'}
@@ -834,12 +834,26 @@ export default function Home() {
       {/* ═══ CIRCULAR CATEGORIES ═══ */}
       <section style={{ background: '#fff', padding: 'clamp(12px, 3vw, 24px) 0 clamp(10px, 2vw, 20px) 0' }}>
         <div className="page-container">
-          <div style={{
+          <div className="categories-slider" style={{
             display: 'flex',
-            justifyContent: 'center',
-            gap: 'clamp(12px, 8vw, 240px)',
-            flexWrap: 'nowrap'
+            justifyContent: categories?.length > 4 ? 'flex-start' : 'center',
+            gap: 'clamp(16px, 8vw, 120px)',
+            flexWrap: 'nowrap',
+            overflowX: 'auto',
+            padding: '10px 16px',
+            scrollSnapType: 'x mandatory',
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none'
           }}>
+            <style>{`
+              .categories-slider::-webkit-scrollbar {
+                display: none;
+              }
+              .categories-slider > a, .categories-slider > div {
+                scroll-snap-align: start;
+                flex-shrink: 0;
+              }
+            `}</style>
             {loading ? (
               [...Array(4)].map((_, i) => (
                 <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
@@ -849,34 +863,34 @@ export default function Home() {
               ))
             ) : apiError ? null : (
               categories.map((cat, i) => {
-                  const img = cat.recentImage || cat.image || '/category_card/softtoy.png';
+                const img = cat.recentImage || cat.image || '/category_card/softtoy.png';
 
-                  return (
-                    <Link to={`/products?category=${cat.slug}`} key={cat._id} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(8px, 1.5vw, 16px)', cursor: 'pointer' }}>
-                      <motion.div
-                        whileHover={{ scale: 1.05 }}
-                        transition={{ type: "spring", stiffness: 300 }}
-                        style={{
-                          width: 'clamp(64px, 18vw, 230px)',
-                          height: 'clamp(64px, 18vw, 230px)',
-                          borderRadius: '50%',
-                          background: 'linear-gradient(45deg, #eb677d, #f8c8dc, #eb677d)',
-                          display: 'flex',
-                          justifyContent: 'center',
-                          alignItems: 'center',
-                          padding: 'clamp(2px, 0.4vw, 4px)',
-                          boxShadow: '0 4px 15px rgba(235, 103, 125, 0.15)',
-                          boxSizing: 'border-box'
-                        }}
-                      >
-                        <img src={img} alt={cat.name} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%', border: 'clamp(2px, 0.6vw, 6px) solid #fff', boxSizing: 'border-box' }} />
-                      </motion.div>
-                      <span style={{ fontSize: 'clamp(0.65rem, 2.2vw, 1.3rem)', fontWeight: 700, color: '#4a3033', textAlign: 'center' }}>
-                        {cat.name}
-                      </span>
-                    </Link>
-                  )
-                })
+                return (
+                  <Link to={`/products?category=${cat.slug}`} key={cat._id} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(8px, 1.5vw, 16px)', cursor: 'pointer' }}>
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                      style={{
+                        width: 'clamp(64px, 18vw, 230px)',
+                        height: 'clamp(64px, 18vw, 230px)',
+                        borderRadius: '50%',
+                        background: 'linear-gradient(45deg, #eb677d, #f8c8dc, #eb677d)',
+                        display: 'flex',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        padding: 'clamp(2px, 0.4vw, 4px)',
+                        boxShadow: '0 4px 15px rgba(235, 103, 125, 0.15)',
+                        boxSizing: 'border-box'
+                      }}
+                    >
+                      <img src={img} alt={cat.name} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%', border: 'clamp(2px, 0.6vw, 6px) solid #fff', boxSizing: 'border-box' }} />
+                    </motion.div>
+                    <span style={{ fontSize: 'clamp(0.65rem, 2.2vw, 1.3rem)', fontWeight: 700, color: '#4a3033', textAlign: 'center' }}>
+                      {cat.name}
+                    </span>
+                  </Link>
+                )
+              })
             )}
           </div>
         </div>
@@ -1052,6 +1066,128 @@ export default function Home() {
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* ═══ CUSTOM ORDER BANNER ═══ */}
+      <section className="custom-order-section">
+        <div className="page-container">
+          <AnimatedSection>
+            <div style={{ display: 'flex', flexDirection: 'column', marginBottom: 'clamp(24px, 4vw, 48px)', padding: '0 clamp(16px, 4vw, 24px)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'nowrap', gap: '8px' }}>
+                <h2 style={{ fontSize: 'clamp(1.2rem, 4.5vw, 2rem)', fontWeight: 700, color: '#4a3033', margin: 0, fontFamily: 'Georgia, serif', whiteSpace: 'nowrap' }}>
+                  Custom Orders
+                </h2>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '6px' }}>
+                <div style={{ width: '40px', height: '3px', backgroundColor: '#eb677d', borderRadius: '4px' }} />
+                <Heart fill="#eb677d" color="#eb677d" size={12} />
+              </div>
+            </div>
+          </AnimatedSection>
+        </div>
+        <div className="custom-order-grid">
+
+          {/* LEFT — Tell us about your idea */}
+          <div className="custom-order-content">
+            <h2 className="custom-order-title">
+              Tell us about your idea
+            </h2>
+
+            <p className="custom-order-copy">
+              Share your thoughts and we'll bring
+              <br />
+              them to life with our hands
+              <span className="pink-heart">♡</span>
+            </p>
+
+            <div className="custom-order-fields">
+
+              {/* What would you like? */}
+              <div className="custom-order-field">
+                <div className="custom-order-icon">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3.5" y="8" width="17" height="12.5" rx="2" />
+                    <path d="M12 8v12.5M3.5 12h17" />
+                    <path d="M12 8H8.8a2.8 2.8 0 1 1 0-5.6C10.8 2.4 12 8 12 8Z" />
+                    <path d="M12 8h3.2a2.8 2.8 0 1 0 0-5.6C13.2 2.4 12 8 12 8Z" />
+                  </svg>
+                </div>
+
+                <div>
+                  <div className="custom-order-label">
+                    What would you like?
+                  </div>
+                  {/* <div className="custom-order-hint">
+                    e.g. Crochet Toy, Keychain, Bouquet
+                  </div> */}
+                </div>
+              </div>
+
+              {/* Colors / Style */}
+              <div className="custom-order-field">
+                <div className="custom-order-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 3a9 9 0 0 0 0 18h1.2a2.2 2.2 0 0 0 0-4.4h-.7a2.1 2.1 0 0 1 0-4.2H15A6 6 0 0 0 15 3h-3Z" />
+                    <circle cx="7.5" cy="10" r="1" />
+                    <circle cx="10" cy="7" r="1" />
+                    <circle cx="14" cy="7" r="1" />
+                  </svg>
+                </div>
+
+                <div>
+                  <div className="custom-order-label">
+                    Your desired tones and vibe
+                  </div>
+                  
+                </div>
+              </div>
+
+              {/* Deadline */}
+              <div className="custom-order-field">
+                <div className="custom-order-icon">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3.5" y="5.5" width="17" height="15" rx="2" />
+                    <path d="M7 3.5v4M17 3.5v4M3.5 9.5h17" />
+                  </svg>
+                </div>
+
+                <div>
+                  <div className="custom-order-label">
+                    When do you need it?
+                  </div>
+                  {/* <div className="custom-order-hint">
+                    e.g. Birthday, Anniversary, Any special day
+                  </div> */}
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+          {/* RIGHT — Why Custom Orders image */}
+          <div className="custom-order-art">
+            <img
+              src="https://res.cloudinary.com/dvobdamjr/image/upload/v1787514825/ChatGPT_Image_Aug_24__2026__12_23_48_AM-removebg-preview_tnj9s9.png"
+              alt="Why choose Softoi custom orders"
+            />
+          </div>
+
+        </div>
+
+
+        {/* CENTERED BUTTON BELOW BOTH COLUMNS */}
+        <div className="custom-order-button-wrap">
+          <Link to="/custom-order" style={{ textDecoration: 'none' }} onClick={() => window.scrollTo(0, 0)}>
+            <button
+              type="button"
+              className="custom-order-button"
+            >
+              ♡ &nbsp; Place Custom Order
+            </button>
+          </Link>
+        </div>
+
       </section>
 
       {/* ═══ CUSTOMER REVIEWS ═══ */}

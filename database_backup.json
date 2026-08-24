@@ -50,6 +50,14 @@
       "createdAt": "2026-08-23T08:08:37.460Z",
       "updatedAt": "2026-08-23T08:08:37.460Z",
       "__v": 0
+    },
+    {
+      "_id": "6a8bd8be8cbc0b3634c54bcb",
+      "name": "Essential & Accesories",
+      "slug": "essential--accesories-1787549886328",
+      "createdAt": "2026-08-24T05:38:06.329Z",
+      "updatedAt": "2026-08-24T05:38:06.329Z",
+      "__v": 0
     }
   ],
   "Order": [
@@ -879,7 +887,7 @@
       ],
       "price": 249,
       "originalPrice": 499,
-      "category": "cute-vault",
+      "category": "essential--accesories-1787549886328",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787036392/softtoi/products/rmemjkomaz5j1per9bz0.png",
       "images": [],
       "badge": "New Arrival",
@@ -887,10 +895,10 @@
       "reviewCount": 0,
       "inStock": true,
       "featured": false,
-      "variantGroup": null,
-      "variantLabel": null,
+      "variantGroup": "",
+      "variantLabel": "",
       "createdAt": "2026-08-23T15:07:26.587Z",
-      "updatedAt": "2026-08-23T15:07:26.587Z",
+      "updatedAt": "2026-08-24T05:38:13.955Z",
       "__v": 0
     },
     {
@@ -1048,7 +1056,7 @@
       ],
       "price": 499,
       "originalPrice": 899,
-      "category": "cute-vault",
+      "category": "essential--accesories-1787549886328",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786788096/softtoi/products/dxs8ckv7eo23qjjcued7.png",
       "images": [],
       "badge": "Bestseller",
@@ -1056,10 +1064,10 @@
       "reviewCount": 0,
       "inStock": true,
       "featured": false,
-      "variantGroup": null,
-      "variantLabel": null,
+      "variantGroup": "",
+      "variantLabel": "",
       "createdAt": "2026-08-23T15:10:59.478Z",
-      "updatedAt": "2026-08-23T15:10:59.478Z",
+      "updatedAt": "2026-08-24T05:38:29.670Z",
       "__v": 0
     },
     {
@@ -1075,7 +1083,7 @@
       ],
       "price": 249,
       "originalPrice": 559,
-      "category": "cute-vault",
+      "category": "essential--accesories-1787549886328",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786787536/softtoi/products/wadnvdafjmnwumwyddx5.png",
       "images": [
         "https://res.cloudinary.com/dvobdamjr/image/upload/v1786787612/softtoi/products/zddcvakhbygzizlcn5yu.png"
@@ -1085,10 +1093,10 @@
       "reviewCount": 0,
       "inStock": true,
       "featured": false,
-      "variantGroup": null,
-      "variantLabel": null,
+      "variantGroup": "",
+      "variantLabel": "",
       "createdAt": "2026-08-23T15:11:25.604Z",
-      "updatedAt": "2026-08-23T15:11:25.604Z",
+      "updatedAt": "2026-08-24T05:38:40.321Z",
       "__v": 0
     },
     {
@@ -1341,7 +1349,7 @@
     },
     {
       "_id": "6a8b0f2b91a6e4c9b4d54944",
-      "name": "Macrame Toy Hammock with LED Lights",
+      "name": "Macrame Toy Hammock without Led",
       "slug": "macrame-toy-hammock-with-led-lights-1787498283911",
       "description": "Organize your plush collection in style with this beautiful Macrame Toy Hammock. Designed to fit neatly into any room corner, this boho-inspired net is the perfect storage solution for stuffed animals, soft toys, and dolls. Decorated with elegant hanging tassels and warm LED fairy lights, it transforms toy organization into a whimsical decorative display. Ideal for nurseries, kids' bedrooms, or playrooms to create a cozy and tidy atmosphere.\n\nProduct Details:\n- Material: High-quality cotton rope\n- Includes: Macrame toy net and battery-operated LED fairy lights\n- Styling: Bohemian design with decorative fringe tassels\n- Mounting: Corner wall mount (hardware not included)",
       "details": [
@@ -1352,7 +1360,7 @@
       ],
       "price": 199,
       "originalPrice": 299,
-      "category": "cute-vault",
+      "category": "soft-toys",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1785750730/softtoi/products/kc8vmzltuap8ogqtms7z.png",
       "images": [
         "https://res.cloudinary.com/dvobdamjr/image/upload/v1785750734/softtoi/products/r00iqqgndc92u61tkvjg.png"
@@ -1362,10 +1370,10 @@
       "reviewCount": 0,
       "inStock": true,
       "featured": false,
-      "variantGroup": null,
-      "variantLabel": null,
+      "variantGroup": "",
+      "variantLabel": "",
       "createdAt": "2026-08-23T15:18:03.911Z",
-      "updatedAt": "2026-08-23T15:18:03.911Z",
+      "updatedAt": "2026-08-24T05:39:59.167Z",
       "__v": 0
     },
     {
@@ -1382,7 +1390,7 @@
       ],
       "price": 299,
       "originalPrice": 599,
-      "category": "cute-vault",
+      "category": "soft-toys",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1785750730/softtoi/products/kc8vmzltuap8ogqtms7z.png",
       "images": [
         "https://res.cloudinary.com/dvobdamjr/image/upload/v1785750734/softtoi/products/r00iqqgndc92u61tkvjg.png"
@@ -1392,10 +1400,10 @@
       "reviewCount": 0,
       "inStock": true,
       "featured": false,
-      "variantGroup": null,
-      "variantLabel": null,
+      "variantGroup": "",
+      "variantLabel": "",
       "createdAt": "2026-08-23T15:18:36.571Z",
-      "updatedAt": "2026-08-23T15:18:36.571Z",
+      "updatedAt": "2026-08-24T05:40:13.681Z",
       "__v": 0
     },
     {
@@ -1555,12 +1563,12 @@
       "badge": "Anime Favorite",
       "rating": 4.5,
       "reviewCount": 0,
-      "inStock": true,
+      "inStock": false,
       "featured": false,
-      "variantGroup": null,
-      "variantLabel": null,
+      "variantGroup": "",
+      "variantLabel": "",
       "createdAt": "2026-08-23T15:20:48.831Z",
-      "updatedAt": "2026-08-23T15:20:48.831Z",
+      "updatedAt": "2026-08-24T05:40:34.451Z",
       "__v": 0
     },
     {
@@ -1823,18 +1831,18 @@
       ],
       "price": 249,
       "originalPrice": 559,
-      "category": "cute-vault",
+      "category": "essential--accesories-1787549886328",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787036280/softtoi/products/zgiqefxtpc8tafy7cm2j.png",
       "images": [],
       "badge": "New Arrival",
       "rating": 4.5,
       "reviewCount": 0,
-      "inStock": true,
+      "inStock": false,
       "featured": false,
-      "variantGroup": null,
-      "variantLabel": null,
+      "variantGroup": "monster-eyes-knitted-beanie-1787498671723-variants",
+      "variantLabel": "Monster Eyes Knitted Beanie",
       "createdAt": "2026-08-23T15:24:31.724Z",
-      "updatedAt": "2026-08-23T15:24:31.724Z",
+      "updatedAt": "2026-08-24T05:41:53.541Z",
       "__v": 0
     },
     {
@@ -1850,7 +1858,7 @@
       ],
       "price": 259,
       "originalPrice": 499,
-      "category": "cute-vault",
+      "category": "essential--accesories-1787549886328",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787036144/softtoi/products/bqwdvv28z9leriistofk.png",
       "images": [
         "https://res.cloudinary.com/dvobdamjr/image/upload/v1787036152/softtoi/products/atb3me5puzcdowllmahi.png"
@@ -1858,12 +1866,12 @@
       "badge": "Fan Favorite",
       "rating": 4.5,
       "reviewCount": 0,
-      "inStock": true,
+      "inStock": false,
       "featured": false,
-      "variantGroup": null,
-      "variantLabel": null,
+      "variantGroup": "",
+      "variantLabel": "",
       "createdAt": "2026-08-23T15:24:51.792Z",
-      "updatedAt": "2026-08-23T15:24:51.792Z",
+      "updatedAt": "2026-08-24T05:41:41.060Z",
       "__v": 0
     },
     {
@@ -2027,6 +2035,72 @@
       "variantLabel": "",
       "createdAt": "2026-08-23T16:14:09.243Z",
       "updatedAt": "2026-08-23T16:14:09.243Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8bd34c8cbc0b3634c54849",
+      "name": "Handmade Mushroom Lipstick/ Lipbalm Holder",
+      "slug": "handmade-mushroom-lipstick-lipbalm-holder-1787548492652",
+      "description": "Product Description\n\nHandmade Crochet Mushroom Lip Balm Holder Keychain designed to keep your lip balm conveniently accessible while adding a cute and playful touch to your everyday accessories. This crochet lip balm holder features a charming red-and-white mushroom design with a hanging loop, making it easy to attach to your handbag, backpack, purse, keys, or other accessories.\n\nMade with detailed crochet craftsmanship, this handmade crochet keychain and lip balm holder is lightweight, compact, and practical for everyday use. Its unique mushroom-inspired design also makes it a cute bag charm, handmade accessory, and gift for crochet lovers.\n\nProduct Details\n\n- Product Type: Crochet Lip Balm Holder Keychain\n- Design: Mushroom\n- Color: Red & White\n- Material: Crochet Yarn\n- Quantity: 1 Piece\n- Features: Lip Balm Holder, Hanging Loop, Lightweight & Portable\n- Suitable For: Lip Balm / Small Lip Care Items\n- Usage: Bag Charm, Keychain, Backpack Accessory\n- Occasion: Everyday Use, Gifting, Birthdays, Special Occasions\n- Craft Type: Handmade Crochet\n- Brand: Softoi\n\nKey Features\n\n- Handmade Crochet Design: Carefully crafted with detailed crochet work.\n- Cute Mushroom Design: Red-and-white mushroom styling adds a playful aesthetic to your accessories.\n- Easy to Carry: Compact and lightweight design makes it convenient for everyday use.\n- Multi-Purpose Accessory: Can be attached to handbags, backpacks, purses, keys, and other accessories.\n- Perfect for Gifting: A unique handmade gift for crochet lovers and people who enjoy cute accessories.\n\nCare Instructions\n\n- Keep away from excessive moisture.\n- Do not bleach or use harsh chemicals.\n- Gently spot clean when required.\n- Allow to air dry naturally.\n\nPackage Contents\n\n- 1 × Crochet Mushroom Lip Balm Holder Keychain",
+      "details": [],
+      "price": 99,
+      "originalPrice": 189,
+      "category": "cute-vault",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787548482/softtoi/products/vo24ohsa5fobvaox5gwv.png",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-08-24T05:14:52.666Z",
+      "updatedAt": "2026-08-24T05:14:52.666Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8bd5008cbc0b3634c5495f",
+      "name": "Mor-Pankh Bookmark | Handmade Bookmark",
+      "slug": "mor-pankh-bookmark--handmade-bookmark--1787548928984",
+      "description": "Product Description\n\nAdd a touch of handmade charm to your reading routine with this handcrafted crochet peacock-inspired bookmark. Designed with vibrant green, blue, and orange detailing, the artistic feather-inspired motif makes every reading session feel a little more special. Its long crochet loop sits neatly between the pages, while the textured yarn design adds a beautiful handcrafted character.\n\nPerfect for book lovers, students, readers, and handmade-gift enthusiasts, this unique bookmark is both decorative and functional. A thoughtful choice for birthdays, festive gifting, or simply adding a personal touch to your favourite book.\n\nKey Features\n\n- Handmade crochet bookmark with a unique feather-inspired design\n- Vibrant green, blue, and orange detailing\n- Lightweight and easy to place between book pages\n- Long crochet loop helps mark your reading position\n- Reusable and suitable for everyday reading\n- Thoughtful gift for book lovers and handmade-art enthusiasts\n\nProduct Details\n\n- Product Type: Handmade Crochet Bookmark\n- Design: Peacock/Feather-Inspired\n- Material: Crochet yarn\n- Color: Green, Blue & Orange\n\nCare Instructions\n\n- Handle gently to maintain the crochet detailing\n- Keep away from sharp objects that may catch the yarn\n- Spot clean gently when required\n- Store in a dry place when not in use\n\nPackage Contents\n\n- 1 × Handmade Crochet Bookmark",
+      "details": [],
+      "price": 99,
+      "originalPrice": 159,
+      "category": "cute-vault",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787548921/softtoi/products/wefnvdlon5rt1gukggs5.jpg",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-08-24T05:22:08.986Z",
+      "updatedAt": "2026-08-24T05:22:08.986Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8bd7858cbc0b3634c54963",
+      "name": "Handmade Sunflower Bouquet",
+      "slug": "handmade-sunflower-bouquet--1787549573286",
+      "description": "Product Description\n\nBrighten someone’s day with this handcrafted crochet sunflower bouquet, beautifully designed to capture the warmth and charm of a sunflower in a lasting handmade arrangement. Featuring vibrant yellow petals, a rich brown center, and lush green crochet leaves, this bouquet is thoughtfully wrapped in elegant white-and-gold packaging and finished with a satin bow.\n\nUnlike fresh flowers, this crochet sunflower bouquet stays beautiful for a long time without watering or daily maintenance. It makes a charming decorative piece and a thoughtful gift for birthdays, anniversaries, Valentine's Day, Mother's Day, friendship gifts, or simply to bring a little sunshine to someone special.\n\nKey Features\n\n- Handmade crochet sunflower bouquet\n- Vibrant yellow sunflower with detailed crochet petals\n- Rich brown center with multiple green crochet leaves\n- Elegant white-and-gold bouquet wrapping\n- Finished with a beautiful satin ribbon bow\n- Long-lasting alternative to fresh flowers\n- Requires no water or regular maintenance\n- Ideal for gifting and home or desk decoration\n\nProduct Details\n\n- Product Type: Handmade Crochet Flower Bouquet\n- Flower: Sunflower\n- Material: Crochet yarn\n- Colors: Yellow, Brown & Green\n- Packaging: White & Gold decorative wrapping with ribbon bow\n\nCare Instructions\n\n- Keep away from moisture and direct water\n- Dust gently with a soft cloth or soft brush\n- Avoid pulling or stretching the crochet details\n- Store in a clean, dry place when not in use\n\nPackage Contents\n\n- 1 × Handmade Crochet Sunflower Bouquet",
+      "details": [],
+      "price": 259,
+      "originalPrice": 399,
+      "category": "flowers",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787549568/softtoi/products/zq8ebno4za9pc9jpamxl.png",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-08-24T05:32:53.287Z",
+      "updatedAt": "2026-08-24T05:32:53.287Z",
       "__v": 0
     }
   ],

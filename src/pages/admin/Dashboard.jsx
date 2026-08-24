@@ -13,6 +13,7 @@ const NAV_ITEMS = [
   { label: 'Orders', to: '/admin/orders', icon: List },
   { label: 'Users', to: '/admin/users', icon: Users },
   { label: 'Reviews', to: '/admin/reviews', icon: Star },
+  { label: 'Custom Requests', to: '/admin/custom-requests', icon: Sparkles },
   { label: 'Ads', to: '/admin/ads', icon: Image },
   { label: 'Slides', to: '/admin/slides', icon: Layers },
 ]
