@@ -12,6 +12,16 @@
   ],
   "Category": [
     {
+      "_id": "6a872c5af3ae4526dcefb4b7",
+      "name": "Flowers",
+      "slug": "flowers",
+      "description": "Beautifully crafted floral arrangements that bring nature's beauty into your home.",
+      "image": "https://images.unsplash.com/photo-1490750967868-88df5691cc43?auto=format&fit=crop&w=600&h=750&q=82",
+      "__v": 0,
+      "createdAt": "2026-08-20T16:33:30.756Z",
+      "updatedAt": "2026-08-20T16:33:30.756Z"
+    },
+    {
       "_id": "6a872c5af3ae4526dcefb4b5",
       "name": "Keychains",
       "slug": "keychains",
@@ -27,16 +37,6 @@
       "slug": "soft-toys",
       "description": "Irresistibly soft and cuddly handmade plush companions for all ages.",
       "image": "https://images.unsplash.com/photo-1563396983906-b3795482a59a?auto=format&fit=crop&w=600&h=750&q=82",
-      "__v": 0,
-      "createdAt": "2026-08-20T16:33:30.756Z",
-      "updatedAt": "2026-08-20T16:33:30.756Z"
-    },
-    {
-      "_id": "6a872c5af3ae4526dcefb4b7",
-      "name": "Flowers",
-      "slug": "flowers",
-      "description": "Beautifully crafted floral arrangements that bring nature's beauty into your home.",
-      "image": "https://images.unsplash.com/photo-1490750967868-88df5691cc43?auto=format&fit=crop&w=600&h=750&q=82",
       "__v": 0,
       "createdAt": "2026-08-20T16:33:30.756Z",
       "updatedAt": "2026-08-20T16:33:30.756Z"
@@ -314,9 +314,9 @@
       "shippingCost": 19,
       "total": 98,
       "paymentMethod": "COD",
-      "status": "delivered",
+      "status": "cancelled",
       "createdAt": "2026-04-24T20:01:02.799Z",
-      "updatedAt": "2026-04-24T20:02:15.586Z",
+      "updatedAt": "2026-08-26T19:59:26.128Z",
       "__v": 0
     },
     {
@@ -575,9 +575,9 @@
       "shippingCost": 39,
       "total": 375,
       "paymentMethod": "COD",
-      "status": "confirmed",
+      "status": "delivered",
       "createdAt": "2026-06-21T12:33:56.983Z",
-      "updatedAt": "2026-08-19T09:42:47.292Z",
+      "updatedAt": "2026-08-26T19:59:10.794Z",
       "__v": 0
     },
     {
@@ -758,6 +758,49 @@
       "createdAt": "2026-08-12T20:06:00.599Z",
       "updatedAt": "2026-08-16T20:53:52.277Z",
       "__v": 0
+    },
+    {
+      "_id": "6a8f443358578f9e784256c8",
+      "orderId": "ST-1787774003652-4824",
+      "user": "6a8f432c58578f9e78425675",
+      "items": [
+        {
+          "product": "6a8e7d5058578f9e78424c50",
+          "name": "Blue White Lily Bouquet | Handmade Bouquet",
+          "image": "http://softtoi.onrender.com/api/products/6a8e7d5058578f9e78424c50/image",
+          "price": 699,
+          "quantity": 1,
+          "_id": "6a8f443358578f9e784256c9"
+        },
+        {
+          "product": "6a8e7afd58578f9e78424c48",
+          "name": "White Lily Bouquet| Handmade Flowers Bouquet",
+          "image": "http://softtoi.onrender.com/api/products/6a8e7afd58578f9e78424c48/image",
+          "price": 259,
+          "quantity": 1,
+          "_id": "6a8f443358578f9e784256ca"
+        }
+      ],
+      "shipping": {
+        "firstName": "Gracy",
+        "lastName": "Singh",
+        "email": "genusingh0617@gmail.com",
+        "phone": "8171190074",
+        "address": "5/9A, Roop Nagar",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "zipCode": "110007",
+        "notes": "",
+        "_id": "6a8f443358578f9e784256cb"
+      },
+      "subtotal": 958,
+      "shippingCost": 39,
+      "total": 997,
+      "paymentMethod": "COD",
+      "status": "confirmed",
+      "createdAt": "2026-08-26T19:53:23.655Z",
+      "updatedAt": "2026-08-26T19:58:37.717Z",
+      "__v": 0
     }
   ],
   "Product": [
@@ -773,8 +816,8 @@
         "Secure silver metal keyring attachment",
         "Ideal bag charm, keychain, or gift"
       ],
-      "price": 89,
-      "originalPrice": 175,
+      "price": 119,
+      "originalPrice": 199,
       "category": "keychains",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786648812/softtoi/products/oqcia89eop2rtlodaxwm.png",
       "images": [],
@@ -786,7 +829,7 @@
       "variantGroup": "",
       "variantLabel": "",
       "createdAt": "2026-08-23T06:26:11.859Z",
-      "updatedAt": "2026-08-23T09:29:46.920Z",
+      "updatedAt": "2026-08-26T05:46:23.650Z",
       "__v": 0
     },
     {
@@ -2102,6 +2145,164 @@
       "createdAt": "2026-08-24T05:32:53.287Z",
       "updatedAt": "2026-08-24T05:32:53.287Z",
       "__v": 0
+    },
+    {
+      "_id": "6a8e7afd58578f9e78424c48",
+      "name": "White Lily Bouquet| Handmade Flowers Bouquet",
+      "slug": "white-lily-bouquet-handmade-flowers-bouquet--1787722493075",
+      "description": "Product Description\n\nBring timeless elegance to any occasion with this handcrafted crochet white flower bouquet, featuring a beautifully textured large white bloom complemented by delicate white floral accents and deep green crochet leaves. Carefully arranged and wrapped in elegant white bouquet paper, the arrangement is finished with a graceful satin ribbon bow for a premium handmade look.\n\nCrafted to be a long-lasting alternative to fresh flowers, this crochet bouquet requires no watering or special maintenance while retaining its charm for years. Its soft neutral palette makes it a versatile choice for birthdays, anniversaries, weddings, Valentine's Day, Mother's Day, or thoughtful everyday gifting.\n\nKey Features\n\n- Handmade crochet flower bouquet\n- Large textured white statement flower\n- Delicate white crochet accent flowers\n- Detailed dark green crochet leaves and stems\n- Elegant white wrapping with a satin ribbon bow\n- Long-lasting alternative to fresh flowers\n- Requires no watering or regular maintenance\n- Suitable for gifting and home décor\n\nProduct Details\n\n- Product Type: Handmade Crochet Flower Bouquet\n- Flower Color: White/Cream\n- Leaf Color: Dark Green\n- Material: Crochet yarn\n- Packaging: White decorative wrapping with satin ribbon\n\nCare Instructions\n\n- Keep away from water and excessive moisture\n- Dust gently using a soft cloth or brush\n- Avoid pulling or stretching the crochet details\n- Store in a clean, dry place\n\nPackage Contents\n\n- 1 × Handmade Crochet Flower Bouquet",
+      "details": [],
+      "price": 259,
+      "originalPrice": 399,
+      "category": "flowers",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787722488/softtoi/products/xcqgedmxr4kuha5wrovo.png",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-08-26T05:34:53.080Z",
+      "updatedAt": "2026-08-26T05:34:53.080Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8e7c8558578f9e78424c4c",
+      "name": "Beautiful Handmade Lily-Rose Bouquet",
+      "slug": "beautiful-handmade-lily-rose-bouquet--1787722885144",
+      "description": "Product Description\n\nMake every celebration more special with this beautiful handmade crochet flower bouquet, featuring a vibrant combination of pink, white, and soft pastel blooms. Each flower is carefully crafted with textured crochet detailing, complemented by delicate green floral accents and beautifully arranged in elegant pink wrapping.\n\nThe rich pink and creamy white flowers create a charming, romantic look, while the soft golden ribbon adds a graceful finishing touch. Unlike fresh flowers, this handcrafted bouquet stays beautiful for a long time without watering or daily maintenance, making it a meaningful keepsake as well as a thoughtful gift.\n\nPerfect for birthdays, anniversaries, Valentine's Day, Mother's Day, proposals, weddings, or simply expressing love and appreciation.\n\nKey Features\n\n- Handmade crochet flower bouquet\n- Beautiful combination of pink, white, and pastel flowers\n- Intricately textured crochet petals for a handcrafted look\n- Detailed green crochet floral accents\n- Elegant pink wrapping with a decorative golden ribbon\n- Long-lasting alternative to fresh flower bouquets\n- Requires no watering or regular maintenance\n- Suitable for gifting, celebrations, and décor\n\nProduct Details\n\n- Product Type: Handmade Crochet Flower Bouquet\n- Colors: Pink, White & Pastel\n- Material: Crochet yarn\n- Packaging: Pink decorative wrapping with ribbon\n\nCare Instructions\n\n- Keep away from water and excessive moisture\n- Dust gently with a soft cloth or soft brush\n- Avoid pulling or stretching the crochet details\n- Store in a clean, dry place when not in use\n\nPackage Contents\n\n- 1 × Handmade Crochet Flower Bouquet",
+      "details": [],
+      "price": 749,
+      "originalPrice": 1199,
+      "category": "flowers",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787722878/softtoi/products/ovuvwalxkzwe6hus6pwm.png",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-08-26T05:41:25.145Z",
+      "updatedAt": "2026-08-26T05:41:25.145Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8e7d5058578f9e78424c50",
+      "name": "Blue White Lily Bouquet | Handmade Bouquet",
+      "slug": "blue-white-lily-bouquet--handmade-bouquet--1787723088413",
+      "description": "Product Description\n\nAdd an elegant and artistic touch to any occasion with this handcrafted crochet blue and white flower bouquet. Featuring a striking deep-blue lily paired with a soft white lily, delicate lavender crochet flowers, and textured green foliage, this bouquet is carefully arranged to create a sophisticated and timeless floral display.\n\nThe combination of rich navy blue, ivory white, and soft lavender gives the bouquet a graceful, premium appearance. Finished with coordinated beige wrapping and a beautiful navy-blue ribbon bow, it makes a memorable gift while also serving as a charming decorative keepsake.\n\nUnlike fresh flowers, this crochet bouquet requires no watering or daily maintenance and can be enjoyed for a long time.\n\nKey Features\n\n- Handmade crochet flower bouquet\n- Beautiful deep-blue and white lily-inspired flowers\n- Delicate lavender crochet accent flowers\n- Detailed crochet leaves and floral stems\n- Elegant beige decorative wrapping\n- Finished with a premium navy-blue ribbon bow\n- Long-lasting alternative to fresh flowers\n- Requires no watering or regular maintenance\n- Ideal for gifting and home décor\n\nProduct Details\n\n- Product Type: Handmade Crochet Flower Bouquet\n- Primary Colors: Navy Blue & White\n- Accent Colors: Lavender & Green\n- Material: Crochet yarn\n- Packaging: Beige decorative wrapping with navy-blue ribbon\n\nCare Instructions\n\n- Keep away from water and excessive moisture\n- Dust gently with a soft cloth or brush\n- Avoid pulling or stretching the crochet details\n- Store in a clean, dry place when not in use\n\nPackage Contents\n\n- 1 × Handmade Crochet Flower Bouquet",
+      "details": [],
+      "price": 699,
+      "originalPrice": 1499,
+      "category": "flowers",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787723083/softtoi/products/ilv2xnj5dwxejporjgt2.png",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-08-26T05:44:48.414Z",
+      "updatedAt": "2026-08-26T05:44:48.414Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8f013d58578f9e78425159",
+      "name": "Purple Butterfly Crochet Keychain | Cute Bag Keychain",
+      "slug": "purple-butterfly-crochet-keychain--cute-bag-keychain-1787756861299",
+      "description": "Product Description\n\nAdd a touch of handmade charm to your everyday essentials with this beautiful handmade crochet butterfly keychain. Featuring a delicate lavender-purple butterfly with contrasting white wing detailing, this cute accessory brings a playful and artistic touch to your keys, bags, backpacks, pouches, or travel accessories.\n\nCarefully crafted with textured crochet yarn and finished with a gold-tone keyring and chain, this lightweight keychain is both functional and decorative. Its soft butterfly design makes it a thoughtful little gift for friends, students, children, craft lovers, and anyone who loves cute handmade accessories.\n\nKey Features\n\n- Handmade crochet butterfly keychain\n- Cute lavender-purple butterfly design\n- Contrasting white crochet wing detailing\n- Textured yarn craftsmanship\n- Gold-tone keyring and connecting chain\n- Lightweight and easy to carry\n- Suitable for keys, handbags, backpacks, pouches, and accessories\n- Thoughtful gift for butterfly and handmade-craft lovers\n\nProduct Details\n\n- Product Type: Handmade Crochet Keychain\n- Design: Butterfly\n- Color: Lavender Purple & White\n- Material: Crochet yarn with metal keyring and chain\n- Closure: Keyring\n\nCare Instructions\n\n- Keep away from water and excessive moisture\n- Avoid pulling or stretching the crochet details\n- Clean gently with a soft, dry cloth\n- Store in a dry place when not in use\n\nPackage Contents\n\n- 1 × Handmade Crochet Butterfly Keychain",
+      "details": [],
+      "price": 99,
+      "originalPrice": 179,
+      "category": "keychains",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787756845/softtoi/products/ghnyauxvfkbc3isygbob.jpg",
+      "images": [
+        "https://res.cloudinary.com/dvobdamjr/image/upload/v1787756852/softtoi/products/rrgrpo9ito2yd9baels6.jpg"
+      ],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-08-26T15:07:41.302Z",
+      "updatedAt": "2026-08-26T15:07:41.302Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8f01d758578f9e7842515d",
+      "name": "Pink Butterfly Keychain | Cute Handmade Bag Keychain",
+      "slug": "pink-butterfly-keychain--cute-handmade-bag-keychain--1787757015452",
+      "description": "Product Description\n\nAdd a soft, playful touch to your everyday essentials with this handmade crochet butterfly keychain. Featuring a charming pink-and-white butterfly design with beautifully textured crochet detailing, this cute accessory is crafted to add personality to your keys, handbags, backpacks, pouches, and more.\n\nThe delicate pink center paired with a white crochet border creates a sweet and elegant look, while the metal keyring and chain make it practical for everyday use. Lightweight and easy to carry, it also makes a thoughtful little gift for friends, students, butterfly lovers, and handmade-craft enthusiasts.\n\nKey Features\n\n- Handmade crochet butterfly keychain\n- Charming pink and white color combination\n- Detailed crochet wings with textured stitching\n- Lightweight and easy to carry\n- Durable metal keyring and connecting chain\n- Suitable for keys, handbags, backpacks, pouches, and accessories\n- Cute gift option for friends and loved ones\n- Adds a unique handmade touch to everyday essentials\n\nProduct Details\n\n- Product Type: Handmade Crochet Keychain\n- Design: Butterfly\n- Color: Pink & White\n- Material: Crochet yarn with metal keyring and chain\n- Closure: Keyring\n\nCare Instructions\n\n- Keep away from water and excessive moisture\n- Avoid pulling or stretching the crochet details\n- Clean gently with a soft, dry cloth\n- Store in a clean, dry place when not in use\n\nPackage Contents\n\n- 1 × Handmade Crochet Butterfly Keychain",
+      "details": [],
+      "price": 99,
+      "originalPrice": 179,
+      "category": "keychains",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787756989/softtoi/products/po9cqc0qufzaw6zndl23.jpg",
+      "images": [
+        "https://res.cloudinary.com/dvobdamjr/image/upload/v1787757010/softtoi/products/j5ehzsgeoqu1wpsxdzgi.jpg"
+      ],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-08-26T15:10:15.455Z",
+      "updatedAt": "2026-08-26T15:10:15.455Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8f47e758578f9e7842595f",
+      "name": "Spiderman Handmade Keychains | Spiderman Octopus Keychain",
+      "slug": "spiderman-handmade-keychains--spiderman-octopus-keychain--1787774951948",
+      "description": "Product Description\n\nAdd a fun and playful touch to your everyday essentials with this handmade crochet superhero-inspired keychain. Featuring a vibrant red character design with bold black-and-white expressive eyes, this adorable crochet accessory is perfect for fans of superhero-inspired collectibles and handmade crafts. \n\nKey Features\n\n- Handmade crochet character keychain\n- Fun red superhero-inspired design\n- Detailed black-and-white eye design\n- Soft and textured crochet craftsmanship\n- Lightweight and easy to carry\n- Metal keyring with connecting chain\n- Suitable for keys, backpacks, handbags, and pouches\n- Great gift for handmade craft and superhero fans\n\nProduct Details\n\n- Product Type: Handmade Crochet Keychain\n- Design: Superhero-Inspired Character\n- Primary Color: Red\n- Material: Crochet yarn with metal keyring and chain\n- Closure: Keyring\n\nCare Instructions\n\n- Keep away from water and excessive moisture\n- Avoid pulling or stretching the crochet details\n- Clean gently with a soft, dry cloth\n- Store in a clean, dry place when not in use\n\nPackage Contents\n\n- 1 × Handmade Crochet Character Keychain",
+      "details": [],
+      "price": 89,
+      "originalPrice": 159,
+      "category": "keychains",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787774944/softtoi/products/b0kxtssjwjvd8t9tpc58.jpg",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-08-26T20:09:11.950Z",
+      "updatedAt": "2026-08-26T20:09:11.950Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8f499d58578f9e78425963",
+      "name": "Gwen Keychain | Gwen Octopus Keychain",
+      "slug": "gwen-keychain--gwen-octopus-keychain--1787775389099",
+      "description": "Product Description\n\nAdd a cute handmade touch to your everyday essentials with this handcrafted crochet character keychain. Featuring a charming white character design with adorable pink-outlined eyes and soft textured crochet detailing, this mini accessory is perfect for adding personality to your keys, bags, backpacks, and pouches.\n\nIts compact size and lightweight design make it easy to carry, while the attached metal keyring and chain allow convenient everyday use. A lovely choice for handmade craft lovers and anyone who enjoys cute character-inspired accessories.\n\nKey Features\n\n- Handmade crochet character keychain\n- Cute white character design\n- Adorable pink-outlined eye detailing\n- Soft and textured crochet craftsmanship\n- Lightweight and easy to carry\n- Attached metal keyring and connecting chain\n- Suitable for keys, handbags, backpacks, and pouches\n- Thoughtful gift for handmade accessory lovers\n\nProduct Details\n\n- Product Type: Handmade Crochet Keychain\n- Design: Cute Character-Inspired\n- Primary Color: White\n- Accent Color: Pink\n- Material: Crochet yarn with metal keyring and chain\n- Closure: Keyring\n\nCare Instructions\n\n- Keep away from water and excessive moisture\n- Avoid pulling or stretching the crochet details\n- Clean gently with a soft, dry cloth\n- Store in a clean, dry place when not in use\n\nPackage Contents\n\n- 1 × Handmade Crochet Character Keychain",
+      "details": [],
+      "price": 89,
+      "originalPrice": 159,
+      "category": "flowers",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787775384/softtoi/products/ti5hm7brjdx3jjqvyozp.png",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-08-26T20:16:29.101Z",
+      "updatedAt": "2026-08-26T20:16:29.101Z",
+      "__v": 0
     }
   ],
   "Review": [
@@ -2871,6 +3072,43 @@
       },
       "createdAt": "2026-08-12T20:38:03.994Z",
       "updatedAt": "2026-08-12T20:38:03.994Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8d31ad58578f9e78424952",
+      "fullName": "LPU",
+      "email": "lpu45908@gmail.com",
+      "password": "",
+      "phone": "",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocK4lcpGOrCvUJB52ym4RFNGp_4dtmqIx-qhbwhN2Sm08MsyOw=s96-c",
+      "provider": "google",
+      "googleId": "103611632308312076818",
+      "defaultAddress": {
+        "address": "",
+        "city": "",
+        "state": "",
+        "zipCode": ""
+      },
+      "createdAt": "2026-08-25T06:09:49.349Z",
+      "updatedAt": "2026-08-25T06:09:49.349Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a8f432c58578f9e78425675",
+      "fullName": "Gracy Singh",
+      "email": "genusingh0617@gmail.com",
+      "password": "$2a$10$d.Qf0af9o6.e7V45mS3Pd.xDP5BDnYngbXSmnUlBQpFKqoHGgNiDW",
+      "phone": "",
+      "avatar": "",
+      "provider": "local",
+      "defaultAddress": {
+        "address": "",
+        "city": "",
+        "state": "",
+        "zipCode": ""
+      },
+      "createdAt": "2026-08-26T19:49:00.557Z",
+      "updatedAt": "2026-08-26T19:49:00.557Z",
       "__v": 0
     }
   ]

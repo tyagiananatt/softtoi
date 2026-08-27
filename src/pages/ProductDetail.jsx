@@ -35,6 +35,7 @@ export default function ProductDetail() {
   const [reviewForm, setReviewForm] = useState({ rating: 5, comment: '', orderId: '' })
   const [submittingReview, setSubmittingReview] = useState(false)
   const [lightboxImg, setLightboxImg] = useState(null)
+  const [isDescExpanded, setIsDescExpanded] = useState(false)
   const { isCustomerAuth, customerUser } = useAuth()
   const { addToCart } = useCart()
   const { toggleWishlist, isWishlisted } = useWishlist()
@@ -94,6 +95,8 @@ export default function ProductDetail() {
   const images = rawImages.map(sanitizeCloudinaryUrl)
   const discount = product.originalPrice ? Math.round((1 - product.price / product.originalPrice) * 100) : null
   const wishlisted = isWishlisted(product._id)
+  
+  const isLongDesc = product.description && (product.description.length > 250 || product.description.split('\n').length > 5)
 
   const goPrev = () => { setSlideDir(-1); setActiveImg(i => (i - 1 + images.length) % images.length) }
   const goNext = () => { setSlideDir(1); setActiveImg(i => (i + 1) % images.length) }
@@ -274,7 +277,12 @@ export default function ProductDetail() {
                   )}
                 </div>
 
-                <div style={{ color: '#7A5C4E', lineHeight: 1.8, marginBottom: '32px', fontSize: '0.95rem' }}>
+                <div style={{
+                  color: '#7A5C4E', lineHeight: 1.8, marginBottom: isLongDesc && !isDescExpanded ? '0' : '24px', fontSize: '0.95rem',
+                  maxHeight: isLongDesc && !isDescExpanded ? '180px' : 'none',
+                  overflow: 'hidden',
+                  position: 'relative'
+                }}>
                   {product.description.split('\n').map((line, i) => {
                     const trimmed = line.trim();
                     if (!trimmed) return <div key={i} style={{ height: '16px' }} />;
@@ -334,7 +342,33 @@ export default function ProductDetail() {
                     // Fallback normal text
                     return <p key={i} style={{ margin: '0 0 12px 0', color: '#9E7B6C', lineHeight: 1.7 }}>{trimmed}</p>;
                   })}
+                  {isLongDesc && !isDescExpanded && (
+                    <div style={{
+                      position: 'absolute', bottom: 0, left: 0, right: 0, height: '80px',
+                      background: 'linear-gradient(transparent, #FFF6EC)'
+                    }} />
+                  )}
                 </div>
+                {isLongDesc && (
+                  <button onClick={() => setIsDescExpanded(!isDescExpanded)} style={{
+                    background: 'none', border: 'none', color: '#C44569', fontWeight: 800, cursor: 'pointer', padding: 0, marginBottom: '24px', fontSize: '0.9rem'
+                  }}>
+                    {isDescExpanded ? 'View Less' : 'View More Details'}
+                  </button>
+                )}
+
+                {/* Details */}
+                {product.details?.length > 0 && (
+                  <div style={{ marginBottom: '24px' }}>
+                    <div className="form-label" style={{ marginBottom: '12px' }}>Product Details</div>
+                    {product.details.map((d, i) => (
+                      <div key={i} style={{ display: 'flex', gap: '8px', marginBottom: '8px', fontSize: '0.875rem', color: '#9E7B6C' }}>
+                        <CheckCircle size={14} color="#E8A0B8" style={{ flexShrink: 0, marginTop: '2px' }} />
+                        {d}
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {/* Variants */}
                 {product.variants?.length > 1 && (
@@ -450,19 +484,6 @@ export default function ProductDetail() {
                     </div>
                   ))}
                 </div>
-
-                {/* Details */}
-                {product.details?.length > 0 && (
-                  <div style={{ marginBottom: '20px' }}>
-                    <div style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '12px' }}>Product Details</div>
-                    {product.details.map((d, i) => (
-                      <div key={i} style={{ display: 'flex', gap: '8px', marginBottom: '8px', fontSize: '0.875rem', color: '#9E7B6C' }}>
-                        <CheckCircle size={14} color="#E8A0B8" style={{ flexShrink: 0, marginTop: '2px' }} />
-                        {d}
-                      </div>
-                    ))}
-                  </div>
-                )}
 
                 {/* COD badge */}
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#DCFCE7', border: '1px solid #86efac', borderRadius: '10px', padding: '10px 16px' }}>
