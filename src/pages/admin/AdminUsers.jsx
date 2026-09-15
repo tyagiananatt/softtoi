@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
-import { Search, User, Mail, Calendar, LogIn, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
+import { Search, User, Mail, Calendar, LogIn, ChevronLeft, ChevronRight, Loader2, Download } from 'lucide-react'
 import { AdminLayout } from './Dashboard'
 import api from '../../utils/api'
+import * as XLSX from 'xlsx'
 
 export default function AdminUsers() {
   const [users, setUsers] = useState([])
@@ -43,6 +44,50 @@ export default function AdminUsers() {
   const totalPages = Math.ceil(filteredUsers.length / itemsPerPage)
   const paginatedUsers = filteredUsers.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
 
+  const exportToCSV = () => {
+    if (!users || users.length === 0) return;
+    
+    const headers = ['Name', 'Email', 'Provider', 'Joined Date'];
+    const csvRows = [headers.join(',')];
+    
+    users.forEach(user => {
+      const row = [
+        `"${user.fullName || 'Anonymous User'}"`,
+        `"${user.email || ''}"`,
+        `"${user.provider || 'local'}"`,
+        `"${fmt(user.createdAt)}"`
+      ];
+      csvRows.push(row.join(','));
+    });
+    
+    const csvContent = csvRows.join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const downloadLink = document.createElement('a');
+    downloadLink.href = url;
+    downloadLink.setAttribute('download', 'users_export.csv');
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+  };
+
+  const exportToExcel = () => {
+    if (!users || users.length === 0) return;
+    
+    const data = users.map(user => ({
+      Name: user.fullName || 'Anonymous User',
+      Email: user.email || '',
+      Provider: user.provider || 'local',
+      'Joined Date': fmt(user.createdAt)
+    }));
+    
+    const worksheet = XLSX.utils.json_to_sheet(data);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+    
+    XLSX.writeFile(workbook, "users_export.xlsx");
+  };
+
   return (
     <AdminLayout title="Registered Users">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
@@ -70,13 +115,43 @@ export default function AdminUsers() {
           />
         </div>
         
-        <div style={{ 
-          background: '#fff', padding: '8px 16px', borderRadius: '999px', 
-          border: '1px solid rgba(248,200,220,0.4)', color: '#7A5C4E', 
-          fontSize: '0.875rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px'
-        }}>
-          <User size={16} color="#E8A0B8" />
-          Total Users: {users.length}
+        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <button
+            onClick={exportToCSV}
+            style={{
+              padding: '8px 16px', borderRadius: '999px',
+              border: '1px solid rgba(248,200,220,0.4)', background: '#fff',
+              color: '#7A5C4E', fontSize: '0.875rem', fontWeight: 600,
+              display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
+            className="export-btn"
+          >
+            <Download size={16} /> CSV
+          </button>
+          
+          <button
+            onClick={exportToExcel}
+            style={{
+              padding: '8px 16px', borderRadius: '999px',
+              border: '1px solid rgba(248,200,220,0.4)', background: '#fff',
+              color: '#7A5C4E', fontSize: '0.875rem', fontWeight: 600,
+              display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
+            className="export-btn"
+          >
+            <Download size={16} /> Excel
+          </button>
+
+          <div style={{ 
+            background: '#fff', padding: '8px 16px', borderRadius: '999px', 
+            border: '1px solid rgba(248,200,220,0.4)', color: '#7A5C4E', 
+            fontSize: '0.875rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px'
+          }}>
+            <User size={16} color="#E8A0B8" />
+            Total Users: {users.length}
+          </div>
         </div>
       </div>
 
@@ -185,6 +260,9 @@ export default function AdminUsers() {
       <style>{`
         .user-row:hover {
           background: rgba(248,200,220,0.05) !important;
+        }
+        .export-btn:hover {
+          background: rgba(248,200,220,0.15) !important;
         }
       `}</style>
     </AdminLayout>
