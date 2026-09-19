@@ -499,13 +499,13 @@ export default function Footer() {
                 Handcrafted with love and care. Every piece tells a story of artistry, passion, and dedication to quality.
               </p>
               <div style={{ display: 'flex', gap: '10px' }}>
-                <a href="https://www.instagram.com/softoi.shop/" target="_blank" rel="noreferrer" style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(248,200,220,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9E7B6C', transition: 'background 0.2s', textDecoration: 'none' }}
+                <a href="https://www.instagram.com/softoi.shop/" target="_blank" rel="noreferrer" style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'rgba(248,200,220,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9E7B6C', transition: 'background 0.2s', textDecoration: 'none' }}
                   onMouseEnter={e => { e.currentTarget.style.background = '#F8C8DC' }}
                   onMouseLeave={e => { e.currentTarget.style.background = 'rgba(248,200,220,0.3)' }}
                 >
                   <Instagram size={16} />
                 </a>
-                <a href="https://wa.me/917973458081" target="_blank" rel="noreferrer" style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(248,200,220,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9E7B6C', transition: 'background 0.2s', textDecoration: 'none' }}
+                <a href="https://wa.me/917973458081" target="_blank" rel="noreferrer" style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'rgba(248,200,220,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9E7B6C', transition: 'background 0.2s', textDecoration: 'none' }}
                   onMouseEnter={e => { e.currentTarget.style.background = '#F8C8DC' }}
                   onMouseLeave={e => { e.currentTarget.style.background = 'rgba(248,200,220,0.3)' }}
                 >
