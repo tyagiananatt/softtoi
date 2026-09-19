@@ -185,6 +185,7 @@ const STYLES = `
 
   @media (max-width: 600px) {
     .bq-card { border-radius: 14px; }
+    .bq-card__image { aspect-ratio: 3 / 4; }
     .bq-card__overlay { margin-top: -18px; }
     .bq-card__header { padding: 8px 4px 2px; gap: 2px; border-radius: 14px 0 0 0; }
     .bq-card__arc { width: 24px; height: 24px; }

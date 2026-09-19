@@ -184,6 +184,7 @@ const STYLES = `
 
   @media (max-width: 600px) {
     .kc-card { border-radius: 14px; }
+    .kc-card__image { aspect-ratio: 3 / 4; }
     .kc-card__overlay { margin-top: -18px; }
     .kc-card__header { padding: 8px 4px 2px; gap: 2px; border-radius: 14px 0 0 0; }
     .kc-card__arc { width: 24px; height: 24px; }

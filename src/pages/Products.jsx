@@ -165,7 +165,21 @@ export default function Products() {
           <div>
             <LoadingQuote style={{ marginBottom: '20px' }} />
             <div className="products-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '24px' }}>
-              {[...Array(12)].map((_, i) => <div key={i} className="skeleton" style={{ height: '320px', borderRadius: '20px' }} />)}
+              {[...Array(12)].map((_, i) => (
+                <div key={i} style={{ background: '#fff', borderRadius: '22px', border: '1px solid rgba(196,69,105,0.08)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                  <div className="skeleton" style={{ width: '100%', paddingTop: '100%', borderRadius: 0 }} />
+                  <div style={{ padding: '16px 18px 18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                    <div className="skeleton" style={{ width: '35%', height: '14px', borderRadius: '50px', marginBottom: '12px' }} />
+                    <div className="skeleton" style={{ width: '85%', height: '18px', borderRadius: '4px', marginBottom: '6px' }} />
+                    <div className="skeleton" style={{ width: '55%', height: '18px', borderRadius: '4px', marginBottom: '24px' }} />
+                    <div className="skeleton" style={{ width: '30%', height: '22px', borderRadius: '4px', marginBottom: '12px', marginTop: 'auto' }} />
+                    <div style={{ display: 'flex', gap: '7px' }}>
+                      <div className="skeleton" style={{ flex: 1, height: '36px', borderRadius: '50px' }} />
+                      <div className="skeleton" style={{ flex: 1, height: '36px', borderRadius: '50px' }} />
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         ) : error ? (
