@@ -311,7 +311,7 @@ function LogoShowcase() {
 const SLIDE_WIDTH = 230
 const SLIDE_GAP = 16
 
-function NewArrivalsSlider({ products }) {
+function NewArrivalsSlider({ products, arrowsPosition = 'bottom' }) {
   const [current, setCurrent] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [dragStart, setDragStart] = useState(0)
@@ -342,7 +342,46 @@ function NewArrivalsSlider({ products }) {
   if (!total) return null
 
   return (
-    <div style={{ overflow: 'hidden' }}>
+    <div style={arrowsPosition === 'sides' ? { position: 'relative', width: '100%', maxWidth: '1200px', margin: '0 auto', overflow: 'visible' } : { overflow: 'hidden' }}>
+
+      {arrowsPosition === 'sides' && (
+        <>
+          {/* LEFT ARROW */}
+          <motion.button
+            whileHover={{ scale: 1.1, boxShadow: '0 6px 16px rgba(196,69,105,0.2)' }}
+            whileTap={{ scale: 0.9 }}
+            onClick={() => goTo(current - 1)}
+            style={{
+              position: 'absolute', left: '20px', top: '190px', transform: 'translateY(-50%)',
+              zIndex: 30, width: 44, height: 44, borderRadius: '50%',
+              background: '#fff', color: '#eb677d', border: 'none',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              boxShadow: '0 4px 12px rgba(196,69,105,0.1)', cursor: 'pointer',
+              fontSize: '1.2rem', fontWeight: 'bold'
+            }}
+          >
+            &lt;
+          </motion.button>
+
+          {/* RIGHT ARROW */}
+          <motion.button
+            whileHover={{ scale: 1.1, boxShadow: '0 6px 16px rgba(196,69,105,0.2)' }}
+            whileTap={{ scale: 0.9 }}
+            onClick={() => goTo(current + 1)}
+            style={{
+              position: 'absolute', right: '20px', top: '190px', transform: 'translateY(-50%)',
+              zIndex: 30, width: 44, height: 44, borderRadius: '50%',
+              background: '#fff', color: '#eb677d', border: 'none',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              boxShadow: '0 4px 12px rgba(196,69,105,0.1)', cursor: 'pointer',
+              fontSize: '1.2rem', fontWeight: 'bold'
+            }}
+          >
+            &gt;
+          </motion.button>
+        </>
+      )}
+
       <div
         style={{
           position: 'relative', display: 'flex', justifyContent: 'center',
@@ -466,7 +505,7 @@ function NewArrivalsSlider({ products }) {
             onClick={() => goTo(idx)}
             animate={{
               width: idx === current ? 28 : 8,
-              background: idx === current ? '#C44569' : 'rgba(196,69,105,0.25)',
+              background: idx === current ? '#eb677d' : 'rgba(235,103,125,0.25)',
             }}
             transition={{ type: 'spring', stiffness: 400, damping: 28 }}
             style={{ height: 8, borderRadius: 50, border: 'none', cursor: 'pointer', padding: 0 }}
@@ -474,24 +513,135 @@ function NewArrivalsSlider({ products }) {
         ))}
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginTop: '20px' }}>
-        {[['←', -1], ['→', 1]].map(([arrow, dir]) => (
+    </div>
+  )
+}
+
+// ─── Static 5-Card Slider (Center Focused, Matches Image) ────────────────────
+function StaticFiveCardSlider({ products }) {
+  const [current, setCurrent] = useState(0)
+  const total = products.length
+
+  const goTo = (idx) => setCurrent((idx + total) % total)
+  const next = () => goTo(current + 1)
+  const prev = () => goTo(current - 1)
+
+  if (!total) return null
+
+  const getLeft = (pos) => {
+    if (pos === 0) return '50%'
+    if (pos === -1) return '30%'
+    if (pos === -2) return '10%'
+    if (pos === 1) return '70%'
+    if (pos === 2) return '90%'
+    if (pos < -2) return '-10%'
+    return '110%'
+  }
+
+  const renderCardContent = (product) => (
+    <>
+      <div className="new-arr-img" style={{ position: 'relative', aspectRatio: '1/1', overflow: 'hidden', background: '#fff5f8' }}>
+        <img src={product.imageUrl || product.images?.[0] || product.image} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        <div style={{ position: 'absolute', top: '5%', left: 0, background: 'linear-gradient(135deg, #C44569, #E8607B)', color: '#fff', fontSize: 'clamp(0.35rem, 1vw, 0.6rem)', fontWeight: 800, padding: 'clamp(2px, 0.5vw, 4px) clamp(4px, 1vw, 10px)', clipPath: 'polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)' }}>✦ {product.badge || 'New'}</div>
+        <div style={{ position: 'absolute', top: '5%', right: '5%', width: 'clamp(14px, 3vw, 28px)', height: 'clamp(14px, 3vw, 28px)', borderRadius: '50%', background: 'rgba(255,255,255,0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Heart size={12} color="#C44569" style={{ width: 'clamp(8px, 1.5vw, 12px)' }} /></div>
+      </div>
+      <div className="new-arr-footer" style={{ padding: 'clamp(4px, 1vw, 10px) clamp(4px, 1.2vw, 12px) clamp(4px, 1.4vw, 14px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flexShrink: 0 }}>
+        <div style={{ fontWeight: 700, color: '#1A0A05', fontSize: 'clamp(0.45rem, 1.2vw, 0.9rem)', marginBottom: 'clamp(2px, 0.8vw, 8px)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{product.name}</div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <span style={{ fontSize: 'clamp(0.5rem, 1.5vw, 1.05rem)', fontWeight: 900, background: 'linear-gradient(135deg, #C44569, #D4956B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>₹{product.price}</span>
+          <Link to={`/products/${product._id}`} style={{ textDecoration: 'none' }}>
+            <button style={{ background: 'linear-gradient(135deg, #C44569, #E8607B)', color: '#fff', border: 'none', borderRadius: '50px', padding: 'clamp(2px, 0.5vw, 4px) clamp(4px, 1vw, 12px)', fontSize: 'clamp(0.4rem, 1vw, 0.7rem)', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px' }}><ShoppingBag style={{ width: 'clamp(6px, 1vw, 10px)' }} /> View</button>
+          </Link>
+        </div>
+      </div>
+    </>
+  )
+
+  return (
+    <div style={{ position: 'relative', width: '100%' }}>
+      <style>
+        {`
+          @media (max-width: 600px) {
+            .new-arr-footer { padding: 4px 6px 6px !important; }
+            .new-arr-footer > div:first-child { margin-bottom: 2px !important; font-size: 0.45rem !important; }
+            .new-arr-footer span { font-size: 0.5rem !important; }
+            .new-arr-footer button { padding: 3px 8px !important; font-size: 0.45rem !important; }
+            .explore-btn { padding: 8px 16px !important; font-size: 0.6rem !important; }
+          }
+        `}
+      </style>
+      {/* Dummy element for responsive height */}
+      <div style={{ visibility: 'hidden', display: 'flex', width: '100%', pointerEvents: 'none' }}>
+        <div style={{ width: '18%' }}>
+          {renderCardContent(products[0])}
+        </div>
+      </div>
+      <motion.button
+        initial={{ y: '-50%' }}
+        whileHover={{ scale: 1.1, y: '-50%' }}
+        whileTap={{ scale: 0.9, y: '-50%' }}
+        onClick={prev}
+        style={{ position: 'absolute', left: '-40px', top: '50%', zIndex: 20, width: 44, height: 44, borderRadius: '50%', border: 'none', background: '#fff', color: '#eb677d', boxShadow: '0 4px 12px rgba(196,69,105,0.2)', cursor: 'pointer', fontSize: '1.4rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+      >❮</motion.button>
+
+      <div style={{ position: 'absolute', inset: 0 }}>
+        {products.map((product, idx) => {
+          const offset = ((idx - current + total) % total)
+          const pos = offset <= total / 2 ? offset : offset - total
+          const isVisible = Math.abs(pos) <= 2
+
+          const isCenter = pos === 0
+
+          return (
+            <motion.div
+              key={product._id}
+              initial={false}
+              animate={{
+                left: getLeft(pos),
+                x: '-50%',
+                scale: isCenter ? 1.12 : 1,
+                zIndex: isCenter ? 10 : isVisible ? 5 : 1,
+                opacity: isVisible ? (isCenter ? 1 : 0.8) : 0
+              }}
+              transition={{ type: 'spring', stiffness: 180, damping: 24 }}
+              style={{
+                position: 'absolute',
+                top: 0,
+                width: '18%',
+                height: '100%',
+                borderRadius: '16px', overflow: 'hidden', background: '#fff',
+                boxShadow: isCenter ? '0 12px 32px rgba(196,69,105,0.15)' : '0 4px 16px rgba(196,69,105,0.06)',
+                border: '1px solid rgba(196,69,105,0.08)',
+                display: 'flex', flexDirection: 'column'
+              }}
+            >
+              {renderCardContent(product)}
+            </motion.div>
+          )
+        })}
+      </div>
+
+      <motion.button
+        initial={{ y: '-50%' }}
+        whileHover={{ scale: 1.1, y: '-50%' }}
+        whileTap={{ scale: 0.9, y: '-50%' }}
+        onClick={next}
+        style={{ position: 'absolute', right: '-40px', top: '50%', zIndex: 20, width: 44, height: 44, borderRadius: '50%', border: 'none', background: '#fff', color: '#eb677d', boxShadow: '0 4px 12px rgba(196,69,105,0.2)', cursor: 'pointer', fontSize: '1.4rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+      >❯</motion.button>
+
+      {/* Dots */}
+      <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '20px' }}>
+        {products.map((_, idx) => (
           <motion.button
-            key={arrow}
-            whileHover={{ scale: 1.1, background: 'linear-gradient(135deg, #C44569, #E8607B)', color: '#fff' }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => goTo(current + dir)}
-            style={{
-              width: 44, height: 44, borderRadius: '50%',
-              border: '2px solid rgba(196,69,105,0.3)',
-              background: '#fff', color: '#C44569',
-              fontSize: '1.1rem', fontWeight: 700, cursor: 'pointer',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              boxShadow: '0 4px 14px rgba(196,69,105,0.1)',
+            key={idx}
+            onClick={() => goTo(idx)}
+            animate={{
+              width: idx === current ? 24 : 8,
+              background: idx === current ? '#eb677d' : 'rgba(235,103,125,0.25)',
             }}
-          >
-            {arrow}
-          </motion.button>
+            transition={{ type: 'spring', stiffness: 400, damping: 28 }}
+            style={{ height: 8, borderRadius: 50, border: 'none', cursor: 'pointer', padding: 0 }}
+          />
         ))}
       </div>
     </div>
@@ -762,6 +912,78 @@ function InstagramCard({ url, index }) {
 }*/
 
 
+// ─── Mobile New Arrivals (3 visible, scrollable, centered in bg image) ───────
+function MobileNewArrivals({ products }) {
+  const [current, setCurrent] = useState(0)
+  const trackRef = useRef(null)
+  const total = products.length
+  const VISIBLE = 3
+
+  const GAP = 6
+
+  const goTo = (idx) => {
+    const newIdx = Math.max(0, Math.min(idx, total - VISIBLE))
+    setCurrent(newIdx)
+    if (trackRef.current) {
+      const cardWidth = trackRef.current.children[0]?.offsetWidth || 0
+      trackRef.current.scrollTo({ left: newIdx * (cardWidth + GAP), behavior: 'smooth' })
+    }
+  }
+
+  const onScroll = () => {
+    if (trackRef.current) {
+      const cardWidth = trackRef.current.children[0]?.offsetWidth || 0
+      const idx = Math.round(trackRef.current.scrollLeft / (cardWidth + GAP))
+      setCurrent(Math.min(idx, total - VISIBLE))
+    }
+  }
+
+  const activeDot = Math.min(current, total - VISIBLE)
+
+  return (
+    <div className="mobile-new-arrivals">
+      <div
+        className="mobile-new-arrivals-track"
+        ref={trackRef}
+        onScroll={onScroll}
+      >
+        {products.map(product => (
+          <div key={product._id} className="new-arr-mobile-card">
+            <div className="new-arr-mobile-img">
+              <img src={product.imageUrl || product.images?.[0] || product.image} alt={product.name} />
+              <div className="new-arr-mobile-badge">✦ {product.badge || 'New'}</div>
+              <div className="new-arr-mobile-heart"><Heart size={10} color="#C44569" /></div>
+            </div>
+            <div className="new-arr-mobile-footer">
+              <div className="new-arr-mobile-name">{product.name}</div>
+              <div className="new-arr-mobile-bottom">
+                <span className="new-arr-mobile-price">₹{product.price}</span>
+                <Link to={`/products/${product._id}`} style={{ textDecoration: 'none' }}>
+                  <button className="new-arr-mobile-btn"><ShoppingBag size={9} /> View</button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      {total > VISIBLE && (
+        <div className="mobile-new-arrivals-dots">
+          {Array.from({ length: total - VISIBLE + 1 }).map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => goTo(idx)}
+              style={{
+                width: idx === activeDot ? 22 : 7,
+                background: idx === activeDot ? '#eb677d' : 'rgba(235,103,125,0.28)',
+              }}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 // ─── Home Page ────────────────────────────────────────────────────────────────
 export default function Home() {
   const [zoomedImage, setZoomedImage] = useState(null)
@@ -923,7 +1145,7 @@ export default function Home() {
       </section>
 
       {/* ═══ FEATURED PRODUCTS ═══ */}
-      <section style={{ background: '#fff', padding: 'clamp(40px, 6vw, 72px) 0 clamp(24px, 4vw, 48px)', overflow: 'hidden' }}>
+      <section style={{ background: '#fff', padding: 'clamp(40px, 6vw, 72px) 0 clamp(0px, 2vw, 24px)', overflow: 'hidden' }}>
         <div className="page-container">
           <AnimatedSection>
             <div style={{ display: 'flex', flexDirection: 'column', marginBottom: 'clamp(24px, 4vw, 48px)' }}>
@@ -954,9 +1176,205 @@ export default function Home() {
         ) : apiError ? (
           <p style={{ color: '#C44569', textAlign: 'center', padding: '40px 0' }}>{apiError}</p>
         ) : (
-          <NewArrivalsSlider products={newArrivals.length > 0 ? newArrivals : featured} />
+          <NewArrivalsSlider products={featured.length > 0 ? featured : newArrivals} arrowsPosition="bottom" />
         )}
       </section>
+
+      {/* ═══ NEW ARRIVALS (CUSTOM BACKGROUND) ═══ */}
+      {false && (
+      <section className="new-arrivals-section" style={{
+        width: '100%',
+        marginTop: 'clamp(0px, 2vw, 30px)',
+        backgroundImage: 'url(/newarrival.png)',
+        backgroundSize: '100% auto',
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'top center',
+        backgroundColor: '#fff',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        paddingBottom: 'clamp(150px, 35vw, 450px)',
+      }}>
+
+        {/* Spacer to push content down to where the dashed boxes start in the background image */}
+        <div className="new-arrivals-spacer" style={{ width: '100%', paddingTop: 'clamp(100px, 28vw, 350px)' }}></div>
+
+        <style>
+          {`
+            .mobile-new-arrivals { display: none !important; }
+            @media (max-width: 600px) {
+              /* newarrival.png: 1806×871px → at 100vw width → rendered height = 48.2vw
+                 Title area (header text + decorations) ≈ top 40% = 19.3vw.
+                 Cards start at ~40% = 19vw spacer.
+                 Card: width=31vw, 3/2 aspect img = 20.7vw tall, footer ~28px.
+                 Total card height ≈ 20.7vw + 28px. Ends at ~40vw → inside the 48.2vw image. */
+              .new-arrivals-section {
+                padding-bottom: 5vw !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+              }
+              .new-arrivals-spacer {
+                padding-top: 19vw !important;
+              }
+              .desktop-new-arrivals { display: none !important; }
+              .mobile-new-arrivals {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                width: 100% !important;
+                padding: 0 !important;
+                position: static !important;
+                transform: none !important;
+                top: auto !important;
+              }
+              .mobile-new-arrivals-track {
+                display: flex !important;
+                gap: 6px;
+                width: 100%;
+                padding: 0 3%;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                scrollbar-width: none;
+                box-sizing: border-box;
+              }
+              .mobile-new-arrivals-track::-webkit-scrollbar {
+                display: none;
+              }
+              .new-arr-mobile-card {
+                flex: 0 0 calc(31% - 4px);
+                min-width: 0;
+                scroll-snap-align: start;
+                background: #fff;
+                border-radius: 8px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                box-shadow: 0 3px 12px rgba(196,69,105,0.15);
+                border: 1px solid rgba(196,69,105,0.12);
+              }
+              .new-arr-mobile-img {
+                position: relative;
+                aspect-ratio: 3/2;
+                overflow: hidden;
+                background: #fff5f8;
+              }
+              .new-arr-mobile-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+              }
+              .new-arr-mobile-badge {
+                position: absolute;
+                top: 5%;
+                left: 0;
+                background: linear-gradient(135deg, #C44569, #E8607B);
+                color: #fff;
+                font-size: 0.48rem;
+                font-weight: 800;
+                padding: 2px 7px 2px 4px;
+                clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+              }
+              .new-arr-mobile-heart {
+                position: absolute;
+                top: 5%;
+                right: 5%;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.9);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 1px 4px rgba(61,35,20,0.12);
+              }
+              .new-arr-mobile-footer {
+                padding: 4px 5px 5px;
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                flex: 1;
+              }
+              .new-arr-mobile-name {
+                font-weight: 700;
+                color: #1A0A05;
+                font-size: 0.55rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                line-height: 1.2;
+              }
+              .new-arr-mobile-bottom {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 2px;
+              }
+              .new-arr-mobile-price {
+                font-size: 0.62rem;
+                font-weight: 900;
+                background: linear-gradient(135deg, #C44569, #D4956B);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                white-space: nowrap;
+              }
+              .new-arr-mobile-btn {
+                background: linear-gradient(135deg, #C44569, #E8607B);
+                color: #fff;
+                border: none;
+                border-radius: 50px;
+                padding: 3px 7px;
+                font-size: 0.52rem;
+                font-weight: 700;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 2px;
+                white-space: nowrap;
+                box-shadow: 0 2px 6px rgba(196,69,105,0.3);
+                flex-shrink: 0;
+              }
+              .mobile-new-arrivals-dots {
+                display: flex;
+                justify-content: center;
+                gap: 6px;
+                margin-top: 10px;
+                padding-bottom: 4px;
+              }
+              .mobile-new-arrivals-dots button {
+                height: 7px;
+                border-radius: 50px;
+                border: none;
+                cursor: pointer;
+                padding: 0;
+                transition: all 0.2s;
+              }
+            }
+          `}
+        </style>
+
+        {/* DESKTOP: 5-Card Framer Motion Slider */}
+        <div className="desktop-new-arrivals" style={{
+          width: '100%',
+          maxWidth: '1400px',
+          margin: '0 auto',
+          padding: '0 8%',
+          position: 'relative'
+        }}>
+          {!loading && !apiError && (
+            <StaticFiveCardSlider products={newArrivals.length > 0 ? newArrivals : featured} />
+          )}
+        </div>
+
+        {/* MOBILE: Scrollable 3-visible cards with dots */}
+        {!loading && !apiError && (
+          <MobileNewArrivals products={newArrivals.length > 0 ? newArrivals : featured} />
+        )}
+
+      </section>
+      )}
 
 
       {/* ═══ KEYCHAIN CAROUSEL ═══ */}
@@ -1138,7 +1556,7 @@ export default function Home() {
                   <div className="custom-order-label">
                     Your desired tones and vibe
                   </div>
-                  
+
                 </div>
               </div>
 
