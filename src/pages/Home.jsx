@@ -1118,32 +1118,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ FEATURE STRIP ═══ */}
-      <section style={{ padding: 'clamp(24px, 4vw, 48px) 0', background: '#fff' }}>
-        <div className="page-container">
-          <AnimatedSection>
-            <div className="unified-feature-strip">
-              {FEATURES.map((f, i) => (
-                <div key={f.title} className="unified-feature-item">
-                  <div className="unified-feature-content">
-                    <div className="unified-feature-icon" style={{ background: f.color }}>
-                      <f.icon color={f.iconColor} strokeWidth={2.5} />
-                    </div>
-                    <div className="unified-feature-text">
-                      <div className="unified-feature-title">{f.title}</div>
-                      <div className="unified-feature-desc">{f.desc}</div>
-                    </div>
-                  </div>
-                  {i < FEATURES.length - 1 && (
-                    <div className="unified-feature-divider" />
-                  )}
-                </div>
-              ))}
-            </div>
-          </AnimatedSection>
-        </div>
-      </section>
-
       {/* ═══ FEATURED PRODUCTS ═══ */}
       <section style={{ background: '#fff', padding: 'clamp(40px, 6vw, 72px) 0 clamp(0px, 2vw, 24px)', overflow: 'hidden' }}>
         <div className="page-container">
@@ -1647,6 +1621,32 @@ export default function Home() {
               </div>
             </>
           )}
+        </div>
+      </section>
+
+      {/* ═══ FEATURE STRIP ═══ */}
+      <section style={{ padding: 'clamp(24px, 4vw, 48px) 0', background: '#fff' }}>
+        <div className="page-container">
+          <AnimatedSection>
+            <div className="unified-feature-strip">
+              {FEATURES.map((f, i) => (
+                <div key={f.title} className="unified-feature-item">
+                  <div className="unified-feature-content">
+                    <div className="unified-feature-icon" style={{ background: f.color }}>
+                      <f.icon color={f.iconColor} strokeWidth={2.5} />
+                    </div>
+                    <div className="unified-feature-text">
+                      <div className="unified-feature-title">{f.title}</div>
+                      <div className="unified-feature-desc">{f.desc}</div>
+                    </div>
+                  </div>
+                  {i < FEATURES.length - 1 && (
+                    <div className="unified-feature-divider" />
+                  )}
+                </div>
+              ))}
+            </div>
+          </AnimatedSection>
         </div>
       </section>
 
