@@ -279,6 +279,7 @@ export default function HeroSlider({ slides = [] }) {
             border-radius: clamp(2px, 2.5cqi, 32px);
             margin: 0 auto;
             font-family: 'Inter', sans-serif;
+            box-shadow: 0 16px 40px rgba(196, 69, 105, 0.12), 0 6px 16px rgba(0, 0, 0, 0.04);
         }
 
         .slide {
@@ -390,20 +391,6 @@ export default function HeroSlider({ slides = [] }) {
         .btn-outline:hover { background-color: #fcf4f5; border-color: #eb677d; }
 
         /* --- Slider Controls --- */
-        .nav-btn {
-            position: absolute; top: 50%; transform: translateY(-50%);
-            width: clamp(8px, 3.6cqi, 48px); height: clamp(8px, 3.6cqi, 48px);
-            background-color: #fff; border: 1px solid rgba(196,69,105,0.2); border-radius: 50%;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08); cursor: pointer; z-index: 30;
-            display: flex; justify-content: center; align-items: center; transition: all 0.3s ease;
-        }
-        .nav-btn svg { width: clamp(4px, 1.2cqi, 20px); fill: #C44569; transition: fill 0.3s; }
-        .nav-btn:hover { background-color: #C44569; }
-        .nav-btn:hover svg { fill: #fff; }
-        
-        .prev-btn { left: clamp(4px, 1.6cqi, 24px); }
-        .next-btn { right: clamp(4px, 1.6cqi, 24px); }
-
         .dots {
             position: absolute; bottom: clamp(4px, 2.5cqi, 32px); left: 50%; transform: translateX(-50%);
             display: flex; gap: 8px; z-index: 30;
@@ -458,13 +445,6 @@ export default function HeroSlider({ slides = [] }) {
                 gap: 8px;
                 flex-wrap: nowrap;
             }
-            .nav-btn {
-                width: 6vw;
-                height: 6vw;
-            }
-            .nav-btn svg { width: 3vw; }
-            .prev-btn { left: 8px; }
-            .next-btn { right: 8px; }
             .dots { bottom: 12px; }
             .dot { width: 4px; height: 4px; }
             .dot.active { width: 12px; }
@@ -585,13 +565,6 @@ export default function HeroSlider({ slides = [] }) {
       {/* ═══ Navigation Controls ═══ */}
       {slidesCount > 1 && (
         <>
-          <button className="nav-btn prev-btn" onClick={prevSlide}>
-            <svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"></path></svg>
-          </button>
-          <button className="nav-btn next-btn" onClick={nextSlide}>
-            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"></path></svg>
-          </button>
-
           <div className="dots">
             {Array.from({ length: slidesCount }).map((_, index) => (
               <div
