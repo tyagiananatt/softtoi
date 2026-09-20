@@ -1561,7 +1561,6 @@ export default function Home() {
                 {[
                   '/strip_logos/handmade.png',
                   '/strip_logos/gift.png',
-                  '/strip_logos/eco.png',
                   '/strip_logos/fast.png',
                   '/strip_logos/sustainable.png',
                   '/strip_logos/image.png',
