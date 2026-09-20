@@ -17,6 +17,7 @@ const LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [isHidden, setIsHidden] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchQ, setSearchQ] = useState('')
@@ -36,10 +37,19 @@ export default function Navbar() {
     return location.pathname === to
   }
 
-  // Handle scroll for glass effect
+  // Handle scroll for glass effect & mobile collapse
   useEffect(() => {
+    let lastScrollY = window.scrollY
     const handler = () => {
-      setScrolled(window.scrollY > 10)
+      const currentScrollY = window.scrollY
+      setScrolled(currentScrollY > 10)
+      
+      if (window.innerWidth <= 768 && currentScrollY > lastScrollY && currentScrollY > 110) {
+        setIsHidden(true)
+      } else {
+        setIsHidden(false)
+      }
+      lastScrollY = currentScrollY
     }
     window.addEventListener('scroll', handler, { passive: true })
     return () => window.removeEventListener('scroll', handler)
@@ -78,7 +88,8 @@ export default function Navbar() {
           background: (scrolled || mobileOpen) ? 'rgba(255,255,255,0.98)' : '#fff',
           backdropFilter: (scrolled || mobileOpen) ? 'blur(20px)' : 'none',
           boxShadow: (scrolled || mobileOpen) ? '0 4px 24px rgba(122,92,78,0.06)' : '0 1px 0 rgba(248,200,220,0.3)',
-          transition: 'all 0.3s ease',
+          transition: 'transform 0.3s cubic-bezier(0.3, 0, 0.2, 1), background 0.3s ease, box-shadow 0.3s ease',
+          transform: (isHidden && !mobileOpen) ? 'translateY(-70px)' : 'translateY(0)',
         }}
       >
         {/* Main Header Bar */}

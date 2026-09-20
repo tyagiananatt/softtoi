@@ -984,6 +984,365 @@ function MobileNewArrivals({ products }) {
   )
 }
 
+// ─── Layer Ups Showcase ───────────────────────────────────────────────────────
+const LU_STYLES = `
+  /* ─ section shell ─ */
+  .lu-section {
+    position: relative;
+    overflow: hidden;
+    background: #0d0608;
+    padding: clamp(52px, 7vw, 96px) 0 clamp(52px, 7vw, 96px);
+  }
+  .lu-section::before {
+    content: '';
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(145deg, #1a0810 0%, #0d0608 55%, #0e0d06 100%);
+  }
+  .lu-glow-a {
+    position: absolute; border-radius: 50%; pointer-events: none;
+    top: -120px; left: -100px; width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(196,69,105,0.22) 0%, transparent 68%);
+  }
+  .lu-glow-b {
+    position: absolute; border-radius: 50%; pointer-events: none;
+    bottom: -100px; right: -80px; width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(212,149,107,0.18) 0%, transparent 68%);
+  }
+  .lu-glow-c {
+    position: absolute; border-radius: 50%; pointer-events: none;
+    top: 40%; left: 50%; transform: translate(-50%, -50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(196,69,105,0.08) 0%, transparent 70%);
+  }
+  .lu-inner {
+    position: relative; z-index: 2;
+    max-width: 1380px; margin: 0 auto;
+    padding: 0 clamp(18px, 5vw, 72px);
+  }
+
+  /* ── HEADER — title centred, controls on the right ── */
+  .lu-header {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: clamp(28px, 4vw, 52px);
+    min-height: 60px;
+  }
+  .lu-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .lu-title em {
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(135deg, #F8C8DC 0%, #eb677d 45%, #D4956B 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+  }
+  /* controls sit in the right corner, absolute so they don't shift the title */
+  .lu-header-right {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .lu-ctrl-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.55);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.05rem;
+    transition: all 0.22s ease; flex-shrink: 0;
+  }
+  .lu-ctrl-btn:hover {
+    background: rgba(196,69,105,0.2); border-color: rgba(196,69,105,0.5);
+    color: #F8C8DC; box-shadow: 0 0 14px rgba(196,69,105,0.3);
+  }
+  .lu-view-all {
+    display: inline-flex; align-items: center; gap: 7px;
+    text-decoration: none;
+    font-size: clamp(0.72rem, 1.6vw, 0.84rem); font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: rgba(248,200,220,0.7);
+    padding: 4px 8px;
+    transition: all 0.22s ease; white-space: nowrap; flex-shrink: 0;
+  }
+  .lu-view-all:hover {
+    color: #fff;
+    text-shadow: 0 0 12px rgba(248,200,220,0.5);
+  }
+
+  /*
+   * ─ FIXED GRID ─
+   * Desktop:  hero col is 1.7× wider than side cols so images breathe
+   *   hero (col 1):   spans 2 rows  → 2×230 + 14 = 474px tall
+   *   side (cols 2-3): 2 rows × 230px, each ~28% viewport width
+   * Row heights are fixed px — ZERO layout shift on page change
+   */
+  .lu-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr;
+    grid-template-rows: 230px 230px;
+    gap: 14px;
+  }
+  .lu-card-hero {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  /* ─ CARD ─ */
+  .lu-card {
+    position: relative; border-radius: 20px;
+    overflow: hidden; background: #1a0a08;
+    display: block; text-decoration: none;
+    width: 100%; height: 100%;
+  }
+  .lu-card-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;   /* keep subject visible, don't crop faces/tops */
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .lu-card:hover .lu-card-img { transform: scale(1.06); }
+
+  .lu-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(8,2,1,0.96) 0%,
+      rgba(8,2,1,0.52) 32%,
+      rgba(8,2,1,0.08) 65%,
+      transparent 100%
+    );
+  }
+  .lu-card-hero .lu-card-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(8,2,1,0.94) 0%,
+      rgba(8,2,1,0.48) 30%,
+      rgba(8,2,1,0.05) 65%,
+      transparent 100%
+    );
+  }
+
+  /* ─ card info ─ */
+  .lu-card-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 14px 16px 17px;
+  }
+  .lu-card-name {
+    font-size: clamp(0.72rem, 1.4vw, 0.88rem);
+    font-weight: 700; color: rgba(255,255,255,0.92);
+    margin: 0 0 9px; line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lu-card-hero .lu-card-name {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    margin-bottom: 13px;
+    white-space: normal;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .lu-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .lu-card-price {
+    font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+    font-weight: 700; 
+    color: #fdf0f4;
+    flex-shrink: 0;
+  }
+  .lu-card-btn {
+    background: rgba(196, 69, 105, 0.1);
+    color: #F8C8DC;
+    border: 1px solid rgba(196, 69, 105, 0.3);
+    border-radius: 50px; padding: 6px 18px;
+    font-size: clamp(0.58rem, 1vw, 0.65rem); font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; text-align: center;
+    transition: all 0.3s ease;
+  }
+  .lu-card-btn:hover {
+    background: rgba(196, 69, 105, 0.9);
+    color: #fff;
+    border-color: rgba(196, 69, 105, 0.9);
+    box-shadow: 0 4px 16px rgba(196, 69, 105, 0.4);
+    transform: translateY(-2px);
+  }
+
+  @keyframes lu-appear {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .lu-card { animation: lu-appear 0.35s ease both; }
+
+  /* ─ skeleton ─ */
+  .lu-skeleton {
+    display: block; width: 100%; height: 100%; border-radius: 20px;
+    background: linear-gradient(90deg, #1a0a08 0%, #2e1410 50%, #1a0a08 100%);
+    background-size: 200% 100%;
+    animation: lu-shimmer 1.5s ease-in-out infinite;
+  }
+  @keyframes lu-shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+
+  /* ─ dots ─ */
+  .lu-dots {
+    display: flex; justify-content: center; gap: 7px;
+    margin-top: clamp(18px, 3vw, 30px);
+  }
+  .lu-dot {
+    height: 4px; width: 18px; border-radius: 50px; border: none;
+    padding: 0; cursor: pointer; background: rgba(255,255,255,0.14);
+    transition: all 0.3s ease;
+  }
+  .lu-dot.active {
+    width: 28px;
+    background: linear-gradient(90deg, #C44569, #E8607B);
+    box-shadow: 0 0 8px rgba(196,69,105,0.5);
+  }
+
+  /* ─ tablet ─ */
+  @media (max-width: 900px) {
+    .lu-grid { grid-template-rows: 185px 185px; gap: 11px; }
+  }
+
+  /* ─ mobile ─ */
+  @media (max-width: 650px) {
+    .lu-header { min-height: 48px; }
+    .lu-title { font-size: clamp(1.7rem, 8vw, 2.6rem); }
+    .lu-header-right { gap: 7px; top: -40px; transform: none; }
+    .lu-view-all { padding: 4px; font-size: 0.55rem; }
+    .lu-ctrl-btn { width: 32px; height: 32px; font-size: 0.85rem; }
+    .lu-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 220px 165px 165px;
+      gap: 9px;
+    }
+    .lu-card-hero { grid-column: 1 / span 2; grid-row: 1; }
+    .lu-card { border-radius: 14px; }
+    .lu-skeleton { border-radius: 14px; }
+    .lu-card-info { padding: 10px 11px 13px; }
+    .lu-card-name { font-size: 0.7rem; margin-bottom: 7px; }
+    .lu-card-hero .lu-card-name { font-size: 0.8rem; }
+    .lu-card-price { font-size: 0.8rem; padding: 0; }
+    .lu-card-btn { font-size: 0.5rem; padding: 4px 10px; }
+  }
+  @media (max-width: 400px) {
+    .lu-grid { grid-template-rows: 190px 148px 148px; gap: 7px; }
+    .lu-card-hero { grid-row: 1; }
+  }
+`
+
+function injectLuStyles() {
+  let tag = document.getElementById('lu-styles')
+  if (!tag) {
+    tag = document.createElement('style')
+    tag.id = 'lu-styles'
+    document.head.appendChild(tag)
+  }
+  tag.textContent = LU_STYLES
+}
+
+const LU_PAGE_SIZE = 5 // 1 hero + 2×2 (uses fewer slots when not enough products)
+
+function LayerUpsShowcase({ products = [], loading }) {
+  const [page, setPage] = useState(0)
+
+  useEffect(() => { injectLuStyles() }, [])
+
+  // Shuffle all products, then take exactly 10 — 2 fixed slides of 5 each
+  // New random order on every page visit/refresh
+  const shuffled = useMemo(() => {
+    if (products.length === 0) return []
+    const arr = [...products]
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]]
+    }
+    // Cap at 10 so we always have exactly 2 pages of 5
+    return arr.slice(0, 10)
+  }, [products])
+
+  // Always exactly 2 slides (page 0 = items 0-4, page 1 = items 5-9)
+  const TOTAL_PAGES = 2
+
+  // Auto-cycle between the two slides every 5s
+  useEffect(() => {
+    if (shuffled.length < LU_PAGE_SIZE) return
+    const t = setInterval(() => setPage(p => (p + 1) % TOTAL_PAGES), 5000)
+    return () => clearInterval(t)
+  }, [shuffled.length])
+
+  if (!loading && products.length === 0) return null
+
+  const isLoading = loading || products.length === 0
+
+  // Each slide: always exactly 5 slots, pad with null only during loading
+  const display = isLoading
+    ? Array(LU_PAGE_SIZE).fill(null)
+    : shuffled.slice(page * LU_PAGE_SIZE, (page + 1) * LU_PAGE_SIZE)
+
+  return (
+    <section className="lu-section">
+      <div className="lu-glow-a" />
+      <div className="lu-glow-b" />
+      <div className="lu-glow-c" />
+      <div className="lu-inner">
+
+        <div className="lu-header">
+          <h2 className="lu-title">Layer&nbsp;<em>Ups</em></h2>
+          <div className="lu-header-right">
+            <Link to="/products?search=layer+ups" className="lu-view-all">
+              Shop All <ArrowRight size={13} />
+            </Link>
+          </div>
+        </div>
+
+        <div className="lu-grid">
+          {display.map((p, i) => {
+            const isHero = i === 0
+            const cls = `lu-card${isHero ? ' lu-card-hero' : ''}`
+
+            if (!p) {
+              return <div key={`skel-${i}`} className={cls}><span className="lu-skeleton" /></div>
+            }
+            const imgSrc = p.imageUrl || p.images?.[0] || p.image || ''
+            return (
+              <Link key={`${page}-${i}`} to={`/products/${p._id}`} className={cls}>
+                <img src={imgSrc} alt={p.name} className="lu-card-img" loading="lazy" />
+                <div className="lu-card-overlay" />
+                <div className="lu-card-info">
+                  <div className="lu-card-bottom">
+                    <span className="lu-card-price">&#8377;{p.price}</span>
+                    <button className="lu-card-btn" onClick={e => { e.preventDefault(); window.location.href = `/products/${p._id}` }}>
+                      Shop Now
+                    </button>
+                  </div>
+                </div>
+              </Link>
+            )
+          })}
+        </div>
+
+        <div className="lu-dots">
+          {[0, 1].map(i => (
+            <button key={i} className={`lu-dot${i === page ? ' active' : ''}`} onClick={() => setPage(i)} />
+          ))}
+        </div>
+
+      </div>
+    </section>
+  )
+}
+
 // ─── Home Page ────────────────────────────────────────────────────────────────
 export default function Home() {
   const [zoomedImage, setZoomedImage] = useState(null)
@@ -992,6 +1351,7 @@ export default function Home() {
   const [newArrivals, setNewArrivals] = useState([])
   const [keychains, setKeychains] = useState([])
   const [flowers, setFlowers] = useState([])
+  const [layerUps, setLayerUps] = useState([])
   const [loading, setLoading] = useState(true)
   const [apiError, setApiError] = useState(null)
   const [recentReviews, setRecentReviews] = useState([])
@@ -1017,6 +1377,20 @@ export default function Home() {
       setApiError(null)
     }).catch(err => setApiError(err.response?.data?.message || err.message || 'Failed to load data'))
       .finally(() => setLoading(false))
+
+    // Layer Ups — find the real slug from categories list, then fetch
+    // (slug has a timestamp suffix, so we can't hardcode it)
+    api.get('/categories')
+      .then(r => {
+        const cat = r.data.find(c =>
+          c.name.toLowerCase().replace(/\s+/g, '') === 'layerups' ||
+          c.slug.startsWith('layer-ups')
+        )
+        const slug = cat ? cat.slug : 'layer-ups'
+        return api.get(`/products?category=${encodeURIComponent(slug)}&limit=50`)
+      })
+      .then(r => setLayerUps(r.data))
+      .catch(() => setLayerUps([]))
   }, [])
 
   useEffect(() => {
@@ -1154,201 +1528,20 @@ export default function Home() {
         )}
       </section>
 
-      {/* ═══ NEW ARRIVALS (CUSTOM BACKGROUND) ═══ */}
-      {false && (
-      <section className="new-arrivals-section" style={{
-        width: '100%',
-        marginTop: 'clamp(0px, 2vw, 30px)',
-        backgroundImage: 'url(/newarrival.png)',
-        backgroundSize: '100% auto',
-        backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'top center',
-        backgroundColor: '#fff',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        paddingBottom: 'clamp(150px, 35vw, 450px)',
-      }}>
+      {/* ═══ LAYER UPS ═══ */}
+      <LayerUpsShowcase
+        products={layerUps.length > 0 ? layerUps : (newArrivals.length > 0 ? newArrivals : featured)}
+        loading={loading}
+      />
 
-        {/* Spacer to push content down to where the dashed boxes start in the background image */}
-        <div className="new-arrivals-spacer" style={{ width: '100%', paddingTop: 'clamp(100px, 28vw, 350px)' }}></div>
 
-        <style>
-          {`
-            .mobile-new-arrivals { display: none !important; }
-            @media (max-width: 600px) {
-              /* newarrival.png: 1806×871px → at 100vw width → rendered height = 48.2vw
-                 Title area (header text + decorations) ≈ top 40% = 19.3vw.
-                 Cards start at ~40% = 19vw spacer.
-                 Card: width=31vw, 3/2 aspect img = 20.7vw tall, footer ~28px.
-                 Total card height ≈ 20.7vw + 28px. Ends at ~40vw → inside the 48.2vw image. */
-              .new-arrivals-section {
-                padding-bottom: 5vw !important;
-                display: flex !important;
-                flex-direction: column !important;
-                align-items: center !important;
-              }
-              .new-arrivals-spacer {
-                padding-top: 19vw !important;
-              }
-              .desktop-new-arrivals { display: none !important; }
-              .mobile-new-arrivals {
-                display: flex !important;
-                flex-direction: column !important;
-                align-items: center !important;
-                width: 100% !important;
-                padding: 0 !important;
-                position: static !important;
-                transform: none !important;
-                top: auto !important;
-              }
-              .mobile-new-arrivals-track {
-                display: flex !important;
-                gap: 6px;
-                width: 100%;
-                padding: 0 3%;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                scrollbar-width: none;
-                box-sizing: border-box;
-              }
-              .mobile-new-arrivals-track::-webkit-scrollbar {
-                display: none;
-              }
-              .new-arr-mobile-card {
-                flex: 0 0 calc(31% - 4px);
-                min-width: 0;
-                scroll-snap-align: start;
-                background: #fff;
-                border-radius: 8px;
-                overflow: hidden;
-                display: flex;
-                flex-direction: column;
-                box-shadow: 0 3px 12px rgba(196,69,105,0.15);
-                border: 1px solid rgba(196,69,105,0.12);
-              }
-              .new-arr-mobile-img {
-                position: relative;
-                aspect-ratio: 3/2;
-                overflow: hidden;
-                background: #fff5f8;
-              }
-              .new-arr-mobile-img img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
-              }
-              .new-arr-mobile-badge {
-                position: absolute;
-                top: 5%;
-                left: 0;
-                background: linear-gradient(135deg, #C44569, #E8607B);
-                color: #fff;
-                font-size: 0.48rem;
-                font-weight: 800;
-                padding: 2px 7px 2px 4px;
-                clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
-              }
-              .new-arr-mobile-heart {
-                position: absolute;
-                top: 5%;
-                right: 5%;
-                width: 18px;
-                height: 18px;
-                border-radius: 50%;
-                background: rgba(255,255,255,0.9);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                box-shadow: 0 1px 4px rgba(61,35,20,0.12);
-              }
-              .new-arr-mobile-footer {
-                padding: 4px 5px 5px;
-                display: flex;
-                flex-direction: column;
-                gap: 3px;
-                flex: 1;
-              }
-              .new-arr-mobile-name {
-                font-weight: 700;
-                color: #1A0A05;
-                font-size: 0.55rem;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                line-height: 1.2;
-              }
-              .new-arr-mobile-bottom {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 2px;
-              }
-              .new-arr-mobile-price {
-                font-size: 0.62rem;
-                font-weight: 900;
-                background: linear-gradient(135deg, #C44569, #D4956B);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-                white-space: nowrap;
-              }
-              .new-arr-mobile-btn {
-                background: linear-gradient(135deg, #C44569, #E8607B);
-                color: #fff;
-                border: none;
-                border-radius: 50px;
-                padding: 3px 7px;
-                font-size: 0.52rem;
-                font-weight: 700;
-                cursor: pointer;
-                display: flex;
-                align-items: center;
-                gap: 2px;
-                white-space: nowrap;
-                box-shadow: 0 2px 6px rgba(196,69,105,0.3);
-                flex-shrink: 0;
-              }
-              .mobile-new-arrivals-dots {
-                display: flex;
-                justify-content: center;
-                gap: 6px;
-                margin-top: 10px;
-                padding-bottom: 4px;
-              }
-              .mobile-new-arrivals-dots button {
-                height: 7px;
-                border-radius: 50px;
-                border: none;
-                cursor: pointer;
-                padding: 0;
-                transition: all 0.2s;
-              }
-            }
-          `}
-        </style>
 
-        {/* DESKTOP: 5-Card Framer Motion Slider */}
-        <div className="desktop-new-arrivals" style={{
-          width: '100%',
-          maxWidth: '1400px',
-          margin: '0 auto',
-          padding: '0 8%',
-          position: 'relative'
-        }}>
-          {!loading && !apiError && (
-            <StaticFiveCardSlider products={newArrivals.length > 0 ? newArrivals : featured} />
-          )}
-        </div>
 
-        {/* MOBILE: Scrollable 3-visible cards with dots */}
-        {!loading && !apiError && (
-          <MobileNewArrivals products={newArrivals.length > 0 ? newArrivals : featured} />
-        )}
 
-      </section>
-      )}
+
+
+
+
 
 
       {/* ═══ KEYCHAIN CAROUSEL ═══ */}

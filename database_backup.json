@@ -946,6 +946,57 @@
       "createdAt": "2026-09-10T08:10:51.214Z",
       "updatedAt": "2026-09-10T09:35:44.531Z",
       "__v": 0
+    },
+    {
+      "_id": "6ab014f49fce0fba35b0eee7",
+      "orderId": "ST-1789924596355-2138",
+      "user": "6ab012c99fce0fba35b0edf4",
+      "items": [
+        {
+          "product": "6a8b0ef191a6e4c9b4d54936",
+          "name": "Spiderman and Spider-Gwen Hanging Car Charm Duo",
+          "image": "http://softtoi.onrender.com/api/products/6a8b0ef191a6e4c9b4d54936/image",
+          "price": 349,
+          "quantity": 1,
+          "_id": "6ab014f49fce0fba35b0eee8"
+        },
+        {
+          "product": "6a8b10af91a6e4c9b4d549bd",
+          "name": "Monster Eyes Knitted Beanie",
+          "image": "http://softtoi.onrender.com/api/products/6a8b10af91a6e4c9b4d549bd/image",
+          "price": 249,
+          "quantity": 1,
+          "_id": "6ab014f49fce0fba35b0eee9"
+        },
+        {
+          "product": "6aae312bb5779f7d37d51446",
+          "name": "Sweater For Men | Handmade Sweater for men",
+          "image": "http://softtoi.onrender.com/api/products/6aae312bb5779f7d37d51446/image",
+          "price": 999,
+          "quantity": 1,
+          "_id": "6ab014f49fce0fba35b0eeea"
+        }
+      ],
+      "shipping": {
+        "firstName": "Moumita",
+        "lastName": "Maji",
+        "email": "moumitamaji002@gmail.com",
+        "phone": "9362063030",
+        "address": "LPU",
+        "city": "Phagwara",
+        "state": "Punjab",
+        "zipCode": "144411",
+        "notes": "",
+        "_id": "6ab014f49fce0fba35b0eeeb"
+      },
+      "subtotal": 1597,
+      "shippingCost": 0,
+      "total": 1597,
+      "paymentMethod": "COD",
+      "status": "pending",
+      "createdAt": "2026-09-20T17:16:36.360Z",
+      "updatedAt": "2026-09-20T17:16:36.360Z",
+      "__v": 0
     }
   ],
   "Product": [
@@ -4268,6 +4319,25 @@
       },
       "createdAt": "2026-09-19T14:07:46.676Z",
       "updatedAt": "2026-09-19T14:07:46.676Z",
+      "__v": 0
+    },
+    {
+      "_id": "6ab012c99fce0fba35b0edf4",
+      "fullName": "Moumita Maji",
+      "email": "moumitamaji002@gmail.com",
+      "password": "",
+      "phone": "",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocIoJr950YrJA7N-2TvGkEsHvbSP_il1LZ22pPXPNdFPIqQrukWd=s96-c",
+      "provider": "google",
+      "googleId": "110889088427603605410",
+      "defaultAddress": {
+        "address": "",
+        "city": "",
+        "state": "",
+        "zipCode": ""
+      },
+      "createdAt": "2026-09-20T17:07:21.347Z",
+      "updatedAt": "2026-09-20T17:07:21.347Z",
       "__v": 0
     }
   ]
