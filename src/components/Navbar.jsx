@@ -46,13 +46,18 @@ export default function Navbar() {
       
       if (window.innerWidth <= 768 && currentScrollY > lastScrollY && currentScrollY > 110) {
         setIsHidden(true)
+        document.body.classList.add('nav-hidden')
       } else {
         setIsHidden(false)
+        document.body.classList.remove('nav-hidden')
       }
       lastScrollY = currentScrollY
     }
     window.addEventListener('scroll', handler, { passive: true })
-    return () => window.removeEventListener('scroll', handler)
+    return () => {
+      window.removeEventListener('scroll', handler)
+      document.body.classList.remove('nav-hidden')
+    }
   }, [])
 
   // Close menus on navigation

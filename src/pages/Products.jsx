@@ -234,8 +234,14 @@ export default function Products() {
         
         @media (max-width: 768px) {
           .products-page-wrap { padding-top: 0; }
-          .filter-bar { top: 108px; }
-          body.nav-hidden .filter-bar { top: 39px; }
+          .filter-bar { 
+            top: 108px; 
+            transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+          body.nav-hidden .filter-bar { 
+            top: 0;
+            transform: translateY(-100%);
+          }
           .hide-on-mobile { display: none !important; }
           .show-on-mobile { display: flex !important; }
           .products-grid {

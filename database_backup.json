@@ -993,9 +993,9 @@
       "shippingCost": 0,
       "total": 1597,
       "paymentMethod": "COD",
-      "status": "pending",
+      "status": "confirmed",
       "createdAt": "2026-09-20T17:16:36.360Z",
-      "updatedAt": "2026-09-20T17:16:36.360Z",
+      "updatedAt": "2026-09-20T20:11:07.044Z",
       "__v": 0
     }
   ],
