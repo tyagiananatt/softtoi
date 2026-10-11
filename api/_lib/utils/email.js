@@ -76,7 +76,7 @@ async function sendOrderConfirmation(order) {
             ${order.shipping.phone}
           </div>
           <div style="margin-top: 24px; padding: 16px; background: #dcfce7; border-radius: 8px;">
-            <p style="margin: 0; color: #15803d; font-weight: 600;">✓ Payment: Cash on Delivery (COD)</p>
+            <p style="margin: 0; color: #15803d; font-weight: 600;">✓ Payment: ${order.paymentMethod === 'Razorpay' ? 'Paid Online (Razorpay)' : 'Cash on Delivery (COD)'}</p>
           </div>
           <p style="margin-top: 24px; color: #9E7B6C; font-size: 0.875rem;">
             Questions? <a href="mailto:ilovesoftoi@gmail.com" style="color: #C44569;">ilovesoftoi@gmail.com</a>

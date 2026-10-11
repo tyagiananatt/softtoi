@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Star, ShoppingBag, Heart, Share2, Truck, Shield, RotateCcw, ChevronLeft, ChevronRight, Minus, Plus, CheckCircle, MessageSquare, Send } from 'lucide-react'
 import AnimatedSection from '../components/AnimatedSection'
-import ProductCard from '../components/ProductCard'
+import ProductCard, { ProductCardSkeleton } from '../components/ProductCard'
 import LoadingQuote from '../components/LoadingQuote'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
@@ -69,6 +69,14 @@ export default function ProductDetail() {
             {[80, 60, 40, 100, 60, 40].map((w, i) => (
               <div key={i} className="skeleton" style={{ height: '20px', width: `${w}%`, borderRadius: '8px' }} />
             ))}
+          </div>
+        </div>
+        
+        {/* Skeleton for Related Products */}
+        <div style={{ marginTop: '64px' }}>
+          <div className="skeleton" style={{ height: '32px', width: '250px', borderRadius: '8px', marginBottom: '32px' }} />
+          <div className="products-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '24px' }}>
+            {[...Array(4)].map((_, i) => <ProductCardSkeleton key={i} />)}
           </div>
         </div>
       </div>
@@ -488,7 +496,7 @@ export default function ProductDetail() {
                 {/* COD badge */}
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#DCFCE7', border: '1px solid #86efac', borderRadius: '10px', padding: '10px 16px' }}>
                   <CheckCircle size={14} color="#16a34a" />
-                  <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#15803d' }}>Cash on Delivery Available</span>
+                  <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#15803d' }}>Cash on Delivery Available (Inside LPU)</span>
                 </div>
               </div>
             </AnimatedSection>

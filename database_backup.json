@@ -12,6 +12,16 @@
   ],
   "Category": [
     {
+      "_id": "6a872c5af3ae4526dcefb4b7",
+      "name": "Flowers",
+      "slug": "flowers",
+      "description": "Beautifully crafted floral arrangements that bring nature's beauty into your home.",
+      "image": "https://images.unsplash.com/photo-1490750967868-88df5691cc43?auto=format&fit=crop&w=600&h=750&q=82",
+      "__v": 0,
+      "createdAt": "2026-08-20T16:33:30.756Z",
+      "updatedAt": "2026-08-20T16:33:30.756Z"
+    },
+    {
       "_id": "6a872c5af3ae4526dcefb4b5",
       "name": "Keychains",
       "slug": "keychains",
@@ -27,16 +37,6 @@
       "slug": "soft-toys",
       "description": "Irresistibly soft and cuddly handmade plush companions for all ages.",
       "image": "https://images.unsplash.com/photo-1563396983906-b3795482a59a?auto=format&fit=crop&w=600&h=750&q=82",
-      "__v": 0,
-      "createdAt": "2026-08-20T16:33:30.756Z",
-      "updatedAt": "2026-08-20T16:33:30.756Z"
-    },
-    {
-      "_id": "6a872c5af3ae4526dcefb4b7",
-      "name": "Flowers",
-      "slug": "flowers",
-      "description": "Beautifully crafted floral arrangements that bring nature's beauty into your home.",
-      "image": "https://images.unsplash.com/photo-1490750967868-88df5691cc43?auto=format&fit=crop&w=600&h=750&q=82",
       "__v": 0,
       "createdAt": "2026-08-20T16:33:30.756Z",
       "updatedAt": "2026-08-20T16:33:30.756Z"
@@ -942,9 +942,9 @@
       "shippingCost": 39,
       "total": 457,
       "paymentMethod": "COD",
-      "status": "processing",
+      "status": "delivered",
       "createdAt": "2026-09-10T08:10:51.214Z",
-      "updatedAt": "2026-09-10T09:35:44.531Z",
+      "updatedAt": "2026-09-26T10:26:31.699Z",
       "__v": 0
     },
     {
@@ -996,6 +996,41 @@
       "status": "confirmed",
       "createdAt": "2026-09-20T17:16:36.360Z",
       "updatedAt": "2026-09-20T20:11:07.044Z",
+      "__v": 0
+    },
+    {
+      "_id": "6ac12f31ea449f1df18cabd5",
+      "orderId": "ST-1791045425115-2701",
+      "user": "6aa91b18b5779f7d37d4dcfc",
+      "items": [
+        {
+          "product": "6a8b0f2b91a6e4c9b4d54944",
+          "name": "Macrame Toy Hammock without Led",
+          "image": "http://softtoi.onrender.com/api/products/6a8b0f2b91a6e4c9b4d54944/image",
+          "price": 245,
+          "quantity": 1,
+          "_id": "6ac12f31ea449f1df18cabd6"
+        }
+      ],
+      "shipping": {
+        "firstName": "Rahil",
+        "lastName": "Khan",
+        "email": "rahil786fbdkhan@gmail.com",
+        "phone": "8081191353",
+        "address": "LPU",
+        "city": "Kapoorthala",
+        "state": "Punjab",
+        "zipCode": "144411",
+        "notes": "..",
+        "_id": "6ac12f31ea449f1df18cabd7"
+      },
+      "subtotal": 245,
+      "shippingCost": 0,
+      "total": 245,
+      "paymentMethod": "COD",
+      "status": "delivered",
+      "createdAt": "2026-10-03T16:37:05.119Z",
+      "updatedAt": "2026-10-04T03:21:44.885Z",
       "__v": 0
     }
   ],
@@ -1137,7 +1172,7 @@
       "variantGroup": "",
       "variantLabel": "",
       "createdAt": "2026-08-23T15:07:26.587Z",
-      "updatedAt": "2026-09-18T17:55:21.383Z",
+      "updatedAt": "2026-09-23T14:20:16.538Z",
       "__v": 0
     },
     {
@@ -1320,7 +1355,7 @@
         "Thick folded cuff for a comfortable, snug fit",
         "Perfect for Y2K and aesthetic streetwear styles"
       ],
-      "price": 249,
+      "price": 299,
       "originalPrice": 559,
       "category": "essential--accesories-1787549886328",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1786787536/softtoi/products/wadnvdafjmnwumwyddx5.png",
@@ -1335,7 +1370,7 @@
       "variantGroup": "",
       "variantLabel": "",
       "createdAt": "2026-08-23T15:11:25.604Z",
-      "updatedAt": "2026-08-24T05:38:40.321Z",
+      "updatedAt": "2026-09-23T14:20:54.377Z",
       "__v": 0
     },
     {
@@ -2041,7 +2076,7 @@
         "Classic ribbed cuff design for a secure, comfortable fit",
         "Unisex style perfect for streetwear and cold-weather fashion"
       ],
-      "price": 249,
+      "price": 289,
       "originalPrice": 559,
       "category": "essential--accesories-1787549886328",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787036280/softtoi/products/zgiqefxtpc8tafy7cm2j.png",
@@ -2054,7 +2089,7 @@
       "variantGroup": "monster-eyes-knitted-beanie-1787498671723-variants",
       "variantLabel": "Monster Eyes Knitted Beanie",
       "createdAt": "2026-08-23T15:24:31.724Z",
-      "updatedAt": "2026-08-24T05:41:53.541Z",
+      "updatedAt": "2026-09-23T14:20:26.763Z",
       "__v": 0
     },
     {
@@ -2068,7 +2103,7 @@
         "Fold-over ribbed brim for an adjustable fit",
         "One size fits most adults and teens"
       ],
-      "price": 259,
+      "price": 289,
       "originalPrice": 499,
       "category": "essential--accesories-1787549886328",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787036144/softtoi/products/bqwdvv28z9leriistofk.png",
@@ -2083,7 +2118,7 @@
       "variantGroup": "",
       "variantLabel": "",
       "createdAt": "2026-08-23T15:24:51.792Z",
-      "updatedAt": "2026-08-24T05:41:41.060Z",
+      "updatedAt": "2026-09-23T14:20:34.330Z",
       "__v": 0
     },
     {
@@ -2143,7 +2178,7 @@
       "slug": "pink-tulip-bouquet--handmade-tulip-flower-bouquet-1787500209021",
       "description": "Crochet Pink Tulip Bouquet \n\nA sweet and elegant handmade bouquet featuring a single soft pink crochet tulip with a detailed green stem and leaf. Wrapped in beautiful pastel pink paper with golden accents and finished with a delicate satin bow, this bouquet makes a simple yet meaningful gift.\n\nProduct Details\n\n* Product Type: Crochet Flower Bouquet\n* Flower Type: Tulip\n* Number of Flowers: 1\n* Flower Color: Pink\n* Stem & Leaf Color: Green\n* Material: Crochet Yarn\n* Wrapping: Pink & Gold Premium Wrapping\n* Ribbon: Pink Satin Ribbon\n* Finish: Handmade\n* Suitable For: Birthdays, Anniversaries, Valentine's Day, Gifting, Room Décor & Special Occasions\n\nUnlike fresh tulips, this crochet tulip does not wilt and can be kept as a lasting keepsake.\n\nOne little tulip, a whole lot of love. \n",
       "details": [],
-      "price": 159,
+      "price": 189,
       "originalPrice": 259,
       "category": "flowers",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1787500203/softtoi/products/whqxtriailjoz34rgpto.png",
@@ -2156,7 +2191,7 @@
       "variantGroup": "",
       "variantLabel": "",
       "createdAt": "2026-08-23T15:50:09.022Z",
-      "updatedAt": "2026-08-23T15:50:09.022Z",
+      "updatedAt": "2026-09-26T18:32:26.523Z",
       "__v": 0
     },
     {
@@ -2870,7 +2905,7 @@
       "slug": "white-cardigan-for-girls--crochet-cardigan--handmade-cardigan-for-girls-1789747435094",
       "description": "\nAdd a timeless handmade touch to your wardrobe with this elegant crochet cardigan. Crafted in a soft ivory shade, it features an intricate openwork crochet pattern, delicate textured detailing, and a relaxed silhouette that makes it easy to layer over different outfits.\n\nProduct Highlights\n\nHandmade crochet cardigan\n\nSoft ivory color\n\nIntricate openwork crochet design\n\nRelaxed and comfortable fit\n\nLightweight layering piece\n\nDetailed scalloped edges for an elegant finish\n\nCarefully handcrafted with attention to detail\n\n\nStyling\n\nLayer it over dresses, tops, camisoles, kurtas, or casual outfits. Its open crochet design adds a delicate and artistic touch while keeping the look effortlessly stylish.\n\nPerfect For\n\nCasual outings, vacations, café dates, festive occasions, evening gatherings, gifting, and everyday layering.\n\nCare Instructions\n\nHand wash gently in cold water with mild detergent. Do not wring or bleach. Reshape gently and lay flat to dry. Store folded in a clean, dry place.\n\nNote\n\nEach cardigan is handmade, so slight variations in stitching, pattern, and dimensions may occur. These variations are a natural part of handmade craftsmanship.\n\nSoftoi — Keep Heritage Alive.",
       "details": [],
-      "price": 799,
+      "price": 999,
       "originalPrice": 2199,
       "category": "layer-ups-1789747433053",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1789747250/softtoi/products/vls33zy4nqfbhzg3eh8l.png",
@@ -2885,7 +2920,7 @@
       "variantGroup": "",
       "variantLabel": "",
       "createdAt": "2026-09-18T16:03:55.096Z",
-      "updatedAt": "2026-09-18T16:14:23.214Z",
+      "updatedAt": "2026-09-23T16:41:59.215Z",
       "__v": 0
     },
     {
@@ -2894,7 +2929,7 @@
       "slug": "handmade-crochet-pullover-sweater--red-cardigan-for-girls--1789747548018",
       "description": "\nAdd a bold handcrafted touch to your wardrobe with this beautifully crocheted red pullover sweater. Designed with an intricate openwork pattern, long sleeves, a round ribbed neckline, and ribbed cuffs and hem, it combines a statement look with the charm of handmade craftsmanship.\n\nProduct Highlights\n\nHandmade crochet pullover sweater\n\nRich red color\n\nIntricate openwork crochet pattern\n\nRound ribbed neckline\n\nFull-length sleeves with ribbed cuffs\n\nRibbed bottom hem for a structured finish\n\nLightweight and stylish layering piece\n\nCarefully handcrafted with attention to detail\n\n\nStyling\n\nPair it with jeans, trousers, skirts, or layered over a basic top for a stylish everyday look. The textured crochet pattern makes it suitable for both casual and elevated outfits.\n\nPerfect For\n\nCasual outings, college wear, café dates, vacations, festive occasions, evening gatherings, and gifting.\n\nCare Instructions\n\nHand wash gently in cold water with mild detergent. Do not bleach or wring. Reshape gently and lay flat to dry. Store folded in a clean, dry place.\n\nNote\n\nEach piece is handmade, so slight variations in stitching, pattern, and dimensions may occur. These variations are a natural part of handmade craftsmanship.\n\nSoftoi — Keep Heritage Alive.",
       "details": [],
-      "price": 799,
+      "price": 999,
       "originalPrice": 2499,
       "category": "layer-ups-1789747433053",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1789747540/softtoi/products/skyv8vky8entwqhupekr.png",
@@ -2909,7 +2944,7 @@
       "variantGroup": "",
       "variantLabel": "",
       "createdAt": "2026-09-18T16:05:48.020Z",
-      "updatedAt": "2026-09-18T16:05:48.020Z",
+      "updatedAt": "2026-10-05T15:11:45.871Z",
       "__v": 0
     },
     {
@@ -2968,7 +3003,7 @@
       "slug": "white-beautiful-cardigan--best-handmade-cardigan-for-girls-1789747984672",
       "description": "\nAdd a playful and feminine touch to your wardrobe with this handmade crochet bow cardigan. Crafted in a classic ivory shade, it features an open-grid crochet pattern decorated with delicate pink crochet bows across the front and sleeves.\n\nProduct Highlights\n\nHandmade crochet cardigan\n\nSoft ivory/cream color\n\nIntricate open-grid crochet pattern\n\nLong flared sleeves\n\nRelaxed cropped silhouette\n\nMultiple handmade pink crochet bow embellishments\n\nLightweight and breathable design\n\nCarefully handcrafted with attention to detail\n\n\nStyling\n\nPair it with high-waisted jeans, skirts, shorts, dresses, or a simple camisole. The pink bow details add a charming statement to both casual and aesthetic outfits.\n\nPerfect For\n\nCasual outings, college wear, vacations, café dates, festive occasions, photoshoots, and gifting.\n\nCare Instructions\n\nHand wash gently in cold water with mild detergent. Do not bleach or wring. Reshape gently and lay flat to dry. Store folded in a clean, dry place.\n\nNote\n\nAs this product is handmade, slight variations in stitches, texture, bow placement, and dimensions may occur. These variations are a natural characteristic of handmade crochet products.\n\nSoftoi — Keep Heritage Alive.",
       "details": [],
-      "price": 899,
+      "price": 1150,
       "originalPrice": 1899,
       "category": "layer-ups-1789747433053",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1789747898/softtoi/products/unsaa66xvpl24asb9gwh.png",
@@ -2983,7 +3018,7 @@
       "variantGroup": "white-beautiful-cardigan--best-handmade-cardigan-for-girls-1789747984672-variants",
       "variantLabel": "White Beautiful Cardigan | Best Handmade Cardigan for girls",
       "createdAt": "2026-09-18T16:13:04.673Z",
-      "updatedAt": "2026-09-18T16:14:50.071Z",
+      "updatedAt": "2026-10-05T14:42:33.822Z",
       "__v": 0
     },
     {
@@ -3016,7 +3051,7 @@
       "slug": "black-stylish-cardigan-for-girls--winter-upper-for-girls-1789749507473",
       "description": "Handmade Crochet Sweater\n\nMake a statement with this handmade black crochet sweater, featuring an intricate openwork design and contrasting geometric textures. Its relaxed cropped silhouette, long sleeves, and ribbed finishes create a stylish contemporary look while keeping the handcrafted character of crochet.\n\nProduct Highlights\n\nHandmade crochet sweater\n\nClassic black color\n\nIntricate openwork crochet pattern\n\nDetailed geometric texture throughout\n\nRound ribbed neckline\n\nLong relaxed sleeves\n\nRibbed cuffs and hem\n\nCropped, comfortable silhouette\n\nLightweight and breathable construction\n\nCarefully handcrafted with attention to detail\n\n\nStyling\n\nPair it with high-waisted jeans, trousers, skirts, or shorts. Wear it over a camisole or fitted top for a layered look that highlights the open crochet pattern.\n\nPerfect For\n\nCasual outings, college wear, café dates, vacations, evening gatherings, photoshoots, and gifting.\n\nCare Instructions\n\nHand wash gently in cold water with mild detergent. Do not bleach or wring. Reshape gently and lay flat to dry. Store folded in a clean, dry place.\n\nNote\n\nAs this product is handmade, slight variations in stitches, texture, pattern, and dimensions may occur. These variations are a natural characteristic of handmade crochet products.\n\nSoftoi — Keep Heritage Alive.",
       "details": [],
-      "price": 849,
+      "price": 949,
       "originalPrice": 1699,
       "category": "layer-ups-1789747433053",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1789749436/softtoi/products/ag4deoq7mkzvqt1dcmvt.png",
@@ -3031,7 +3066,7 @@
       "variantGroup": "black-stylish-cardigan-for-girls--winter-upper-for-girls-1789749507473-variants",
       "variantLabel": "Black ",
       "createdAt": "2026-09-18T16:38:27.474Z",
-      "updatedAt": "2026-09-18T16:39:57.318Z",
+      "updatedAt": "2026-09-23T17:33:54.616Z",
       "__v": 0
     },
     {
@@ -3088,7 +3123,7 @@
       "slug": "pink-net-cardigan-for-women-1789750132684",
       "description": "Product Description\n\nAdd a soft, feminine touch to your wardrobe with this handmade crochet cardigan in a beautiful pastel pink shade. Featuring an airy open-knit pattern, relaxed fit, round neckline, and long flared sleeves, this lightweight cardigan is perfect for layering over casual and everyday outfits.\n\nEach piece is carefully handcrafted with crochet detailing, giving it a unique artisanal character while keeping the look stylish and comfortable.\n\nKey Features\n\nHandmade crochet cardigan\n\nSoft pastel pink color\n\nOpen-knit breathable design\n\nRelaxed, comfortable fit\n\nLong flared sleeves\n\nRound neckline\n\nLightweight and suitable for layering\n\nPerfect for casual, vacation and everyday styling\n\nEach piece may have slight handmade variations\n\n\nStyling\n\nPair it with a basic top and jeans, a tank top and skirt, or layer it over a dress for a relaxed, aesthetic look.\n\nCare Instructions\n\nHand wash gently in cold water. Do not bleach. Avoid wringing. Reshape and dry flat in shade.",
       "details": [],
-      "price": 799,
+      "price": 949,
       "originalPrice": 1599,
       "category": "layer-ups-1789747433053",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1789750024/softtoi/products/lhg7eucixsrnyshpewjj.png",
@@ -3104,7 +3139,7 @@
       "variantGroup": "",
       "variantLabel": "",
       "createdAt": "2026-09-18T16:48:52.686Z",
-      "updatedAt": "2026-09-18T16:48:52.686Z",
+      "updatedAt": "2026-09-23T17:34:11.370Z",
       "__v": 0
     },
     {
@@ -3137,7 +3172,7 @@
       "slug": "lavender-crop-cardigan-handmade-cardigan-for-girls--1789752420677",
       "description": "Product Description\n\nAdd a soft, elegant touch to your wardrobe with this handmade crochet lavender pullover. Designed with an airy open-knit pattern, relaxed silhouette, round neckline, and long sleeves, it offers a lightweight layered look that works beautifully across casual and aesthetic outfits.\n\nThe delicate crochet construction gives the piece a handcrafted character, while the soothing lavender shade adds a subtle pop of color.\n\nKey Features\n\nHandmade crochet pullover\n\nSoft lavender color\n\nOpen-knit, breathable design\n\nRelaxed fit\n\nLong sleeves\n\nRound neckline\n\nLightweight and comfortable for layering\n\nUnique handcrafted finish\n\nSuitable for casual, vacation and everyday styling\n\n\nStyling\n\nWear it over a camisole, crop top, or fitted tank with jeans, trousers, shorts, or a skirt for a relaxed layered look.\n\nCare Instructions\n\nHand wash gently in cold water. Do not bleach. Avoid wringing or twisting. Reshape and dry flat in shade.",
       "details": [],
-      "price": 799,
+      "price": 849,
       "originalPrice": 1899,
       "category": "layer-ups-1789747433053",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1789752341/softtoi/products/kcgelevvfz7jbz40vchh.png",
@@ -3152,7 +3187,7 @@
       "variantGroup": "",
       "variantLabel": "",
       "createdAt": "2026-09-18T17:27:00.678Z",
-      "updatedAt": "2026-09-18T17:27:00.678Z",
+      "updatedAt": "2026-09-23T17:41:05.978Z",
       "__v": 0
     },
     {
@@ -3186,7 +3221,7 @@
       "slug": "cubic-cardigan-for-girls--1789753454555",
       "description": "Product Description\n\nAdd a cozy, handcrafted touch to your wardrobe with this handmade crochet cardigan featuring classic granny-square motifs in beautiful shades of navy blue, lavender, light blue, and sage green, framed with a soft cream crochet base.\n\nDesigned with an open front and adjustable tie closure, this cardigan offers a relaxed, comfortable fit while the colorful granny-square detailing gives it a distinctive bohemian and vintage-inspired look. The wide sleeves add an effortless, laid-back silhouette.\n\nKey Features\n\nHandmade crochet cardigan\n\nClassic granny-square design\n\nCream base with blue, lavender, and sage-green accents\n\nOpen-front style with tie closure\n\nRelaxed, comfortable fit\n\nFull-length wide sleeves\n\nLightweight and versatile\n\nUnique handcrafted detailing\n\nVintage-inspired boho aesthetic\n\n\nStyling\n\nPair it with a basic camisole or fitted top, jeans, wide-leg trousers, shorts, or a flowy skirt. Perfect for casual outings, coffee dates, vacations, and relaxed everyday styling.\n\nCare Instructions\n\nHand wash gently in cold water. Do not bleach. Avoid wringing or twisting. Reshape gently and dry flat in shade.",
       "details": [],
-      "price": 1199,
+      "price": 1299,
       "originalPrice": 4399,
       "category": "layer-ups-1789747433053",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1789753448/softtoi/products/b9zwccsvada0iqswv7zm.png",
@@ -3199,7 +3234,7 @@
       "variantGroup": "",
       "variantLabel": "",
       "createdAt": "2026-09-18T17:44:14.556Z",
-      "updatedAt": "2026-09-18T17:44:14.556Z",
+      "updatedAt": "2026-09-23T17:33:21.013Z",
       "__v": 0
     },
     {
@@ -3208,7 +3243,7 @@
       "slug": "handmade-crochet-pink--burgundy-granny-square-cardigan-1789769494451",
       "description": "Product Description\n\nMake a statement with this handmade crochet granny square cardigan, featuring a rich combination of burgundy, pink, dusty rose, and lavender tones framed with a warm cream crochet base.\n\nThe cardigan features a cropped silhouette, open front, and adjustable tie closure, complemented by long sleeves decorated with vibrant granny-square motifs. Its bold floral-inspired color palette gives the piece a cozy vintage and bohemian character while keeping it versatile for everyday styling.\n\nKey Features\n\nHandmade crochet cardigan\n\nColorful granny-square crochet motifs\n\nBurgundy, pink, dusty rose, lavender, and cream tones\n\nCropped silhouette\n\nOpen-front design\n\nAdjustable front tie closure\n\nLong sleeves with granny-square detailing\n\nSoft, handcrafted texture\n\nUnique vintage-inspired aesthetic\n\nEach piece has handcrafted character\n\n\nStyling\n\nStyle it over a simple camisole, tank top, or fitted tee with high-waisted jeans, trousers, shorts, or a skirt. It can be layered for casual outings, coffee dates, vacations, and relaxed everyday looks.\n\nCare Instructions\n\nHand wash gently in cold water. Do not bleach. Avoid wringing or twisting. Reshape gently while damp and dry flat in shade.",
       "details": [],
-      "price": 1199,
+      "price": 1299,
       "originalPrice": 3699,
       "category": "layer-ups-1789747433053",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1789769481/softtoi/products/o8uafkkgs4nw2szxezhc.png",
@@ -3223,7 +3258,7 @@
       "variantGroup": "",
       "variantLabel": "",
       "createdAt": "2026-09-18T22:11:34.453Z",
-      "updatedAt": "2026-09-18T22:11:34.453Z",
+      "updatedAt": "2026-09-23T17:32:59.501Z",
       "__v": 0
     },
     {
@@ -3232,7 +3267,7 @@
       "slug": "sweater-for-men--handmade-sweater-for-men--1789771619950",
       "description": "Product Description\n\nStay cozy and effortlessly stylish with this handmade crochet cream sweater, crafted with a thick, textured stitch pattern for a warm and comfortable feel. Its classic crew neckline, relaxed silhouette, and ribbed cuffs and hem create a timeless everyday look.\n\nThe soft cream shade makes it easy to pair with a variety of outfits, while the chunky handcrafted texture adds a premium, cozy character to the piece.\n\nKey Features\n\nHandmade crochet sweater\n\nSoft cream color\n\nChunky textured stitch pattern\n\nClassic crew neckline\n\nRelaxed fit\n\nFull-length sleeves\n\nRibbed cuffs and hem\n\nWarm and cozy construction\n\nMinimal, timeless design\n\nUnique handcrafted finish\n\n\nStyling\n\nPair it with jeans, trousers, leggings, or a skirt for a cozy everyday outfit. Layer it over a basic top during cooler weather for a simple, comfortable look.\n\nCare Instructions\n\nHand wash gently in cold water. Do not bleach. Avoid wringing or twisting. Reshape gently and dry flat in shade.",
       "details": [],
-      "price": 999,
+      "price": 1299,
       "originalPrice": 1899,
       "category": "layer-ups-1789747433053",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1789771605/softtoi/products/a84kfslmxuhepo0hceyc.png",
@@ -3248,7 +3283,7 @@
       "variantGroup": "sweater-for-men--handmade-sweater-for-men--1789771619950-variants",
       "variantLabel": "Sweater For Men | Handmade Sweater for men",
       "createdAt": "2026-09-18T22:46:59.951Z",
-      "updatedAt": "2026-09-19T06:23:35.050Z",
+      "updatedAt": "2026-09-23T14:18:31.855Z",
       "__v": 0
     },
     {
@@ -3257,7 +3292,7 @@
       "slug": "sweater-for-men--handmade-sweater-for-men-1789798907657",
       "description": "\n\nProduct Description\n\nStay warm in timeless style with this handmade crochet black sweater, featuring a chunky textured stitch pattern and a classic relaxed silhouette. The deep black color gives it a versatile, sophisticated look, while the thick handcrafted texture adds warmth and visual depth.\n\nDesigned with a classic crew neckline, long sleeves, and ribbed cuffs and hem, this sweater is an effortless everyday essential for cooler days.\n\nKey Features\n\nHandmade crochet sweater\n\nClassic black color\n\nChunky textured crochet stitch\n\nClassic crew neckline\n\nRelaxed fit\n\nFull-length sleeves\n\nRibbed neckline, cuffs, and hem\n\nWarm and cozy construction\n\nMinimal and versatile design\n\nHandcrafted finish\n\n\nStyling\n\nPair it with jeans, cargo pants, trousers, or a skirt for an effortless everyday outfit. The black color makes it easy to layer and style with both casual and streetwear looks.\n\nCare Instructions\n\nHand wash gently in cold water. Do not bleach. Avoid wringing or twisting. Reshape gently and dry flat in shade.",
       "details": [],
-      "price": 999,
+      "price": 1299,
       "originalPrice": 1899,
       "category": "layer-ups-1789747433053",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1789798893/softtoi/products/z3hyezjb92cxawuqjymi.png",
@@ -3273,7 +3308,7 @@
       "variantGroup": "sweater-for-men--handmade-sweater-for-men--1789771619950-variants",
       "variantLabel": "Black",
       "createdAt": "2026-09-19T06:21:47.658Z",
-      "updatedAt": "2026-09-19T06:23:19.803Z",
+      "updatedAt": "2026-09-23T14:18:44.085Z",
       "__v": 0
     },
     {
@@ -3282,7 +3317,7 @@
       "slug": "sweater-for-men--handmade-sweater-for-men-1789798988725",
       "description": "\n\nProduct Description\n\nAdd warmth and rich color to your wardrobe with this handmade crochet burgundy sweater, crafted with a chunky textured stitch pattern for a cozy and distinctive finish. The deep burgundy shade gives the sweater a sophisticated look, while the relaxed silhouette keeps it comfortable for everyday wear.\n\nFeaturing a classic crew neckline, full-length sleeves, and ribbed cuffs and hem, this sweater combines timeless styling with the charm of handcrafted crochet.\n\nKey Features\n\nHandmade crochet sweater\n\nRich burgundy color\n\nChunky textured crochet pattern\n\nClassic crew neckline\n\nRelaxed, comfortable fit\n\nFull-length sleeves\n\nRibbed neckline, cuffs, and hem\n\nWarm and cozy construction\n\nMinimal yet sophisticated design\n\nHandcrafted finish\n\n\nStyling\n\nPair it with black or blue jeans, trousers, cargo pants, or a skirt. Layer it over a basic tee or top for a cozy casual look during cooler weather.\n\nCare Instructions\n\nHand wash gently in cold water. Do not bleach. Avoid wringing or twisting. Reshape gently and dry flat in shade.",
       "details": [],
-      "price": 999,
+      "price": 1299,
       "originalPrice": 1899,
       "category": "layer-ups-1789747433053",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1789798980/softtoi/products/b7q4jvxq4aubaqcu1cve.png",
@@ -3297,7 +3332,7 @@
       "variantGroup": "sweater-for-men--handmade-sweater-for-men--1789771619950-variants",
       "variantLabel": "Maroon",
       "createdAt": "2026-09-19T06:23:08.727Z",
-      "updatedAt": "2026-09-19T06:23:08.727Z",
+      "updatedAt": "2026-09-23T14:18:55.309Z",
       "__v": 0
     },
     {
@@ -3306,7 +3341,7 @@
       "slug": "sweater-for-men--handmade-sweater-for-men-1789800747437",
       "description": "\n\nProduct Description\n\nAdd a warm, timeless touch to your wardrobe with this handmade crochet chocolate brown sweater. Crafted with a chunky textured stitch pattern, it features a rich brown tone, classic crew neckline, relaxed silhouette, and full-length sleeves for a cozy everyday look.\n\nThe deep chocolate shade gives the sweater a sophisticated and versatile character, while the pronounced crochet texture highlights its handcrafted appeal.\n\nKey Features\n\nHandmade crochet sweater\n\nRich chocolate brown color\n\nChunky textured crochet pattern\n\nClassic crew neckline\n\nRelaxed fit\n\nFull-length sleeves\n\nRibbed neckline, cuffs, and hem\n\nWarm and comfortable design\n\nMinimal, timeless aesthetic\n\nHandcrafted finish\n\n\nStyling\n\nPair it with blue or black jeans, beige trousers, cargo pants, or a skirt. It also works well layered over a basic tee or worn on its own for a cozy, understated look.\n\nCare Instructions\n\nHand wash gently in cold water. Do not bleach. Avoid wringing or twisting. Reshape gently and dry flat in shade.",
       "details": [],
-      "price": 999,
+      "price": 1299,
       "originalPrice": 1899,
       "category": "layer-ups-1789747433053",
       "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1789800738/softtoi/products/wtumaufmi5nt0cohu3n7.png",
@@ -3321,7 +3356,139 @@
       "variantGroup": "sweater-for-men--handmade-sweater-for-men--1789771619950-variants",
       "variantLabel": "Brown ",
       "createdAt": "2026-09-19T06:52:27.438Z",
-      "updatedAt": "2026-09-19T06:52:27.438Z",
+      "updatedAt": "2026-09-23T14:19:13.463Z",
+      "__v": 0
+    },
+    {
+      "_id": "6ab3b3c9ea449f1df18c7dc4",
+      "name": "Softoi Handmade Crochet Floral Heart Frame with Bow",
+      "slug": "softoi-handmade-crochet-floral-heart-frame-with-bow-1790161865956",
+      "description": "\n### Product Description\n\nAdd a charming handcrafted touch to your space with this **handmade crochet floral heart frame**. The design features a delicate arrangement of crochet flowers in soft pink, cream, beige, and white shades, complemented by handcrafted green leaves and a beautiful pink crochet bow at the top.\n\nSet inside a natural wooden frame, this decorative piece combines cozy crochet artistry with a soft, romantic aesthetic. It makes a thoughtful handmade gift or a lovely addition to bedrooms, dressing areas, nurseries, and cozy home corners.\n\n### Key Features\n\n* Handmade crochet wall decor\n* Floral heart-shaped arrangement\n* Soft pink, cream, beige, and white flowers\n* Handcrafted crochet leaves\n* Decorative pink crochet bow\n* Natural wooden frame\n* Lightweight decorative piece\n* Soft and elegant aesthetic\n* Unique handcrafted detailing\n* Suitable for gifting and home decoration\n\n### Styling & Use\n\nPerfect for bedroom decor, nursery decoration, dressing-room spaces, gallery walls, or as a thoughtful handmade gift for birthdays, anniversaries, Valentine's Day, or special occasions.\n\n### Care Instructions\n\nKeep away from moisture and direct water. Gently dust with a soft, dry cloth or use low-pressure air to remove dust. Avoid pulling or pressing the crochet elements.\n",
+      "details": [],
+      "price": 559,
+      "originalPrice": 999,
+      "category": "gallery-1788514853838",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1790161857/softtoi/products/fuotgjq7tatarwq38nhg.png",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-09-23T11:11:05.969Z",
+      "updatedAt": "2026-09-23T11:11:05.969Z",
+      "__v": 0
+    },
+    {
+      "_id": "6ab3b4d6ea449f1df18c8148",
+      "name": "Softoi Handmade Crochet Floral Photo Frame",
+      "slug": "softoi-handmade-crochet-floral-photo-frame-1790162134993",
+      "description": "\n### Product Description\n\nBring a cheerful handmade touch to your favorite memories with this **handcrafted crochet floral photo frame**. The frame is beautifully decorated with colorful crochet flowers in shades of yellow, pink, blue, purple, red, orange, white, and green, creating a vibrant garden-inspired border.\n\nEach flower is carefully crocheted and arranged around the frame, giving every piece a unique handmade character. The colorful design makes it a lovely way to display photographs while adding warmth and personality to your space.\n\n### Key Features\n\n* 100% handmade crochet floral decoration\n* Colorful mix of crochet flowers and leaves\n* Vibrant, cheerful aesthetic\n* Unique handcrafted detailing\n* Designed to hold and display photographs\n* Perfect for bedroom, study table, nursery, or gallery wall\n* Makes a thoughtful handmade gift\n* Suitable for birthdays, anniversaries, Valentine's Day, and special occasions\n\n### Styling & Use\n\nPerfect for displaying **favorite photographs, couple pictures, family memories, polaroids, or special moments**. It can be placed on a bedside table, shelf, desk, or used as colorful wall decor.\n\n### Care Instructions\n\nKeep the crochet flowers dry and away from excessive moisture. Gently remove dust with a soft brush or dry cloth. Avoid pulling or pressing the crocheted flowers and leaves.\n",
+      "details": [],
+      "price": 599,
+      "originalPrice": 999,
+      "category": "gallery-1788514853838",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1790162115/softtoi/products/jptn4qhxuvg48um0nbjf.png",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-09-23T11:15:34.996Z",
+      "updatedAt": "2026-09-23T11:15:34.996Z",
+      "__v": 0
+    },
+    {
+      "_id": "6ab41004ea449f1df18c8948",
+      "name": "Handmade Crochet Flower Light-Up Frame",
+      "slug": "handmade-crochet-flower-light-up-frame-1790185476722",
+      "description": "Product Description\n\nAdd a warm, handcrafted touch to your space with this beautiful handmade crochet flower frame. Designed like a miniature floral arrangement, it features delicate crochet flowers in soft pink, coral, and cream shades, each finished with a small pearl-like center.\n\nThe flowers are arranged on dark green crocheted stems and leaves, complemented by a large satin bow at the base. Warm fairy lights illuminate the arrangement, creating a cozy glowing effect, while decorative pearls and a butterfly accent add an elegant finishing touch.\n\nThe combination of handmade crochet flowers, warm lighting, ribbon detailing, and framed presentation makes this piece a charming décor accent and a thoughtful handmade gift.\n\nKey Features\n🌸 Handmade crochet flowers\n✨ Integrated warm LED/fairy lighting\n🎀 Large satin ribbon bow\n🌿 Handmade crochet-style leaves and stems\n🤍 Pearl embellishments\n🦋 Decorative butterfly accent\n🖼️ Elegant framed presentation\n💕 Soft pink, coral & cream floral palette\n🎁 Ideal for gifting and room décor\nPerfect For\nBedroom décor\nStudy or desk decoration\nBedside table\nLiving-room décor\nBirthday & anniversary gifts\nValentine's Day\nHandmade gifting\nMemory and keepsake décor\nCare Instructions\n\nKeep the frame away from water and excessive moisture. Dust gently using a soft brush or dry cloth. Handle the crochet flowers and decorative elements carefully to preserve their shape.",
+      "details": [],
+      "price": 559,
+      "originalPrice": 999,
+      "category": "gallery-1788514853838",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1790185464/softtoi/products/xswvcb5z2xrjzyvg9mac.png",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-09-23T17:44:36.725Z",
+      "updatedAt": "2026-10-05T15:01:30.818Z",
+      "__v": 0
+    },
+    {
+      "_id": "6ab41071ea449f1df18c894c",
+      "name": "Handmade Crochet Blossom Frame",
+      "slug": "handmade-crochet-blossom-frame-1790185585369",
+      "description": "Product Description\n\nBring the beauty of blooming flowers into your space with this handcrafted crochet blossom frame. The design features delicate pink crochet flowers arranged along dark braided stems, complemented by textured green crochet leaves for a natural floral-branch look.\n\nEach flower is carefully handmade with layered petals and detailed centers, giving the arrangement a soft, three-dimensional appearance. The clean white frame creates a beautiful contrast with the pink blossoms and green foliage, making the artwork feel elegant and timeless.\n\nA meaningful floral quote adds an extra sentimental touch, making this more than just décor—it can become a beautiful handmade keepsake for your home or a loved one.\n\nKey Features\n🌸 Handmade crochet blossom flowers\n🌿 Textured crochet leaves\n🧶 Carefully handcrafted floral arrangement\n🖼️ Elegant white shadow-box style frame\n💗 Soft pink and green color palette\n✨ 3D layered floral detailing\n💬 Decorative inspirational quote\n🎁 Unique handmade gifting option\nPerfect For\nBedroom décor\nLiving-room walls\nStudy or workspace\nNursery décor\nFloral-themed interiors\nAnniversary & birthday gifting\nValentine's Day\nHandmade keepsake gifts\nCare Instructions\n\nKeep the frame dry and away from excessive moisture. Dust gently with a soft brush or dry cloth. Avoid pulling or pressing the crochet flowers, stems, or leaves to maintain their shape.",
+      "details": [],
+      "price": 549,
+      "originalPrice": 799,
+      "category": "gallery-1788514853838",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1790185579/softtoi/products/vf5en0o1sh1vryo3wxv2.png",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-09-23T17:46:25.371Z",
+      "updatedAt": "2026-09-23T17:46:25.371Z",
+      "__v": 0
+    },
+    {
+      "_id": "6ab4125bea449f1df18c89c3",
+      "name": "Softoi Handmade Crochet Blossom Wall Hanging",
+      "slug": "softoi-handmade-crochet-blossom-wall-hanging-1790186075887",
+      "description": "\n### Product Description\n\nAdd a delicate floral touch to your home with this handcrafted crochet blossom wall hanging. Designed as a cascading flowering branch, it features beautifully crocheted flowers in soft shades of pink and white, carefully arranged along a textured brown crochet stem.\n\nThe flowing branch design creates a natural and elegant look, making it a beautiful addition to bedrooms, study spaces, living rooms, or cozy gallery walls. Each flower is handmade with care, giving every piece its own unique character.\n\n### Key Features\n\n* Handmade crochet flowers\n* Cascading branch-inspired design\n* Textured handcrafted crochet stem\n* Soft pink and white floral combination\n* Ready-to-hang wall décor\n* Lightweight decorative design\n* Unique handmade aesthetic\n* Suitable for gifting\n\n### Perfect For\n\n* Bedroom décor\n* Nursery and kids' room décor\n* Study or workspace\n* Boho-inspired interiors\n* Gallery walls\n* Bedside wall decoration\n* Birthday and anniversary gifting\n* Handmade home décor lovers\n\n### Care Instructions\n\nKeep the wall hanging dry and away from excessive moisture. Gently remove dust using a soft brush or dry cloth. Avoid pulling or pressing the flowers and branches to maintain their shape.\n\n**Handmade with care by Softoi — Keep Heritage Alive.**\n",
+      "details": [],
+      "price": 546,
+      "originalPrice": 999,
+      "category": "gallery-1788514853838",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1790186061/softtoi/products/vj4csdqsdn2ygkeerx4t.png",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-09-23T17:54:35.888Z",
+      "updatedAt": "2026-09-23T17:54:35.888Z",
+      "__v": 0
+    },
+    {
+      "_id": "6ab412e5ea449f1df18c8a3b",
+      "name": "Handmade Crochet Flower Bouquet Frame",
+      "slug": "handmade-crochet-flower-bouquet-frame-1790186213612",
+      "description": "Product Description\n\nAdd a charming floral touch to your space with this handcrafted crochet flower bouquet frame. The design features a beautiful arrangement of delicate pink and white crochet flowers, complemented by textured green leaves and stems.\n\nThe bouquet is finished with an elegant cream-colored ribbon bow, creating the appearance of a preserved flower arrangement inside a clean white frame. Each flower and leaf is carefully handcrafted, giving the piece a detailed three-dimensional look and a warm handmade character.\n\nKey Features\nHandmade crochet flowers\nPink and white floral arrangement\nTextured crochet leaves and stems\nElegant cream ribbon bow\nPearl-style floral detailing\nThree-dimensional bouquet design\nWhite decorative frame\nReady-to-display wall décor\nUnique handmade craftsmanship\nPerfect For\nBedroom décor\nLiving room décor\nStudy or workspace\nDressing area\nNursery décor\nGallery walls\nBirthday and anniversary gifting\nValentine's Day and special occasions\nHandmade home décor lovers\nCare Instructions\n\nKeep the frame dry and away from excessive moisture. Gently clean the crochet elements with a soft brush or dry cloth. Avoid pulling or pressing the flowers, leaves, and ribbon to maintain their original shape.\n\nHandmade with care by Softoi — Keep Heritage Alive.",
+      "details": [],
+      "price": 549,
+      "originalPrice": 999,
+      "category": "gallery-1788514853838",
+      "image": "https://res.cloudinary.com/dvobdamjr/image/upload/v1790186207/softtoi/products/d2b6g1dtkaypevpjtuxj.png",
+      "images": [],
+      "badge": "",
+      "rating": 4.5,
+      "reviewCount": 0,
+      "inStock": true,
+      "featured": false,
+      "variantGroup": "",
+      "variantLabel": "",
+      "createdAt": "2026-09-23T17:56:53.613Z",
+      "updatedAt": "2026-09-23T17:56:53.613Z",
       "__v": 0
     }
   ],

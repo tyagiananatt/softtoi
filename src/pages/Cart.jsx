@@ -91,7 +91,7 @@ export default function Cart() {
                 <div style={{ marginBottom: '20px', background: 'rgba(248,200,220,0.1)', borderRadius: '12px', padding: '12px' }}>
                   <div style={{ fontSize: '0.8rem', color: '#9E7B6C', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Truck size={14} color="#E8A0B8" />
-                    ₹39 delivery charge applies · <span style={{ color: '#16a34a', fontWeight: 600 }}>Free inside LPU campus</span>
+                    ₹99 delivery charge applies · <span style={{ color: '#16a34a', fontWeight: 600 }}>Free inside LPU campus</span>
                   </div>
                 </div>
               )}
@@ -106,7 +106,7 @@ export default function Cart() {
 
               {/* COD */}
               <div style={{ background: '#DCFCE7', borderRadius: '10px', padding: '10px 12px', marginBottom: '16px', fontSize: '0.8125rem', color: '#15803d', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Tag size={14} /> Cash on Delivery Available
+                <Tag size={14} /> Cash on Delivery Available (Inside LPU Campus)
               </div>
 
               <Link to="/checkout" style={{ display: 'block' }}>

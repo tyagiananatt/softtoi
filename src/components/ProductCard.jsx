@@ -302,3 +302,30 @@ export default function ProductCard({ product, index = 0 }) {
     </motion.div>
   )
 }
+
+export function ProductCardSkeleton() {
+  return (
+    <div
+      className="product-card"
+      style={{
+        background: '#fff',
+        borderRadius: '22px',
+        border: '1px solid rgba(196,69,105,0.08)',
+        overflow: 'hidden',
+        display: 'flex', flexDirection: 'column'
+      }}
+    >
+      <div className="skeleton" style={{ width: '100%', paddingTop: '100%', borderRadius: 0 }} />
+      <div className="card-info" style={{ padding: '16px 18px 18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+        <div className="skeleton card-chip" style={{ width: '35%', height: '14px', borderRadius: '50px', marginBottom: '8px' }} />
+        <div className="skeleton card-name" style={{ width: '85%', height: '18px', borderRadius: '4px', marginBottom: '4px' }} />
+        <div className="skeleton card-name" style={{ width: '55%', height: '18px', borderRadius: '4px', marginBottom: '12px' }} />
+        <div className="skeleton card-price" style={{ width: '30%', height: '22px', borderRadius: '4px', marginBottom: '10px', marginTop: 'auto' }} />
+        <div className="card-buttons" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
+          <div className="skeleton" style={{ height: '36px', borderRadius: '50px' }} />
+          <div className="skeleton" style={{ height: '36px', borderRadius: '50px' }} />
+        </div>
+      </div>
+    </div>
+  )
+}

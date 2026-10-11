@@ -19,11 +19,11 @@ export default function Checkout() {
   const [selectedAddressId, setSelectedAddressId] = useState(null)
   const [isNewAddress, setIsNewAddress] = useState(false)
   const [savingAddress, setSavingAddress] = useState(false)
-  const [paymentMethod, setPaymentMethod] = useState('COD')
+  const { items: cartItems, clearCart, isLPU, setIsLPU } = useCart()
+  const [paymentMethod, setPaymentMethod] = useState(isLPU ? 'COD' : 'Razorpay')
   const [errors, setErrors] = useState({})
   const [placing, setPlacing] = useState(false)
   const [order, setOrder] = useState(null)
-  const { items: cartItems, clearCart, isLPU, setIsLPU } = useCart()
   const { addToast } = useToast()
   const { customerUser, isCustomerAuth, refreshCustomer } = useAuth()
   const navigate = useNavigate()
@@ -32,8 +32,14 @@ export default function Checkout() {
   const directBuyItem = location.state?.directBuy
   const items = directBuyItem ? [directBuyItem] : cartItems
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0)
-  const shippingCost = subtotal === 0 ? 0 : (isLPU ? 0 : 39)
+  const shippingCost = subtotal === 0 ? 0 : (isLPU ? 0 : 99)
   const total = subtotal + shippingCost
+
+  useEffect(() => {
+    if (!isLPU && paymentMethod !== 'Razorpay') {
+      setPaymentMethod('Razorpay')
+    }
+  }, [isLPU, paymentMethod])
 
   useEffect(() => {
     if (!customerUser) return
@@ -120,11 +126,22 @@ export default function Checkout() {
   };
 
   const handlePlace = async () => {
+    if (!isLPU && paymentMethod === 'COD') {
+      addToast('Cash on Delivery is only available inside LPU Campus. Please select Online Payment.', 'error')
+      setPaymentMethod('Razorpay')
+      return
+    }
+
     setPlacing(true)
     try {
       const payload = {
         items: items.map(i => ({ product: i._id, name: i.name, image: i.imageUrl || i.image, price: i.price, quantity: i.quantity })),
-        shipping: form, subtotal, shippingCost, total, paymentMethod
+        shipping: { ...form, isLPU },
+        isLPU,
+        subtotal,
+        shippingCost,
+        total,
+        paymentMethod
       }
       
       if (paymentMethod === 'Razorpay') {
@@ -300,7 +317,10 @@ export default function Checkout() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => setIsLPU(false)}
+                        onClick={() => {
+                          setIsLPU(false)
+                          setPaymentMethod('Razorpay')
+                        }}
                         style={{
                           padding: '14px 12px', borderRadius: '14px', cursor: 'pointer', textAlign: 'left',
                           border: `2px solid ${!isLPU ? '#C44569' : '#EED6C4'}`,
@@ -310,7 +330,7 @@ export default function Checkout() {
                       >
                         <div style={{ fontSize: '1.1rem', marginBottom: '4px' }}>🚚</div>
                         <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#7A5C4E' }}>Outside LPU Campus</div>
-                        <div style={{ fontSize: '0.72rem', color: '#C44569', fontWeight: 600, marginTop: '2px' }}>₹39 Delivery Charge</div>
+                        <div style={{ fontSize: '0.72rem', color: '#C44569', fontWeight: 600, marginTop: '2px' }}>₹99 Delivery Charge</div>
                       </button>
                     </div>
 
@@ -417,15 +437,29 @@ export default function Checkout() {
                           </div>
                         </div>
                       </label>
-                      <label style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', background: paymentMethod === 'COD' ? 'rgba(248,200,220,0.1)' : '#FFF6EC', borderRadius: '16px', padding: '20px', border: `2px solid ${paymentMethod === 'COD' ? '#C44569' : 'transparent'}`, cursor: 'pointer', transition: 'all 0.2s' }}>
-                        <input type="radio" name="payment" value="COD" checked={paymentMethod === 'COD'} onChange={() => setPaymentMethod('COD')} style={{ marginTop: '2px', accentColor: '#C44569' }} />
-                        <div>
-                          <div style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '4px' }}>Cash on Delivery (COD)</div>
-                          <div style={{ fontSize: '0.8125rem', color: '#9E7B6C', lineHeight: 1.6 }}>
-                            Pay in cash when your order arrives at your doorstep. Safe and convenient.
+                      {isLPU ? (
+                        <label style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', background: paymentMethod === 'COD' ? 'rgba(248,200,220,0.1)' : '#FFF6EC', borderRadius: '16px', padding: '20px', border: `2px solid ${paymentMethod === 'COD' ? '#C44569' : 'transparent'}`, cursor: 'pointer', transition: 'all 0.2s' }}>
+                          <input type="radio" name="payment" value="COD" checked={paymentMethod === 'COD'} onChange={() => setPaymentMethod('COD')} style={{ marginTop: '2px', accentColor: '#C44569' }} />
+                          <div>
+                            <div style={{ fontWeight: 700, color: '#7A5C4E', marginBottom: '4px' }}>Cash on Delivery (COD)</div>
+                            <div style={{ fontSize: '0.8125rem', color: '#9E7B6C', lineHeight: 1.6 }}>
+                              Pay in cash when your order arrives at your doorstep. Safe and convenient.
+                            </div>
+                          </div>
+                        </label>
+                      ) : (
+                        <div style={{ background: '#FFF6EC', borderRadius: '16px', padding: '16px 20px', border: '1.5px dashed #EED6C4', display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                          <div style={{ fontSize: '1.25rem', lineHeight: 1 }}>ℹ️</div>
+                          <div>
+                            <div style={{ fontWeight: 700, color: '#7A5C4E', fontSize: '0.875rem', marginBottom: '2px' }}>
+                              Cash on Delivery (COD) is only available inside LPU Campus
+                            </div>
+                            <div style={{ fontSize: '0.8125rem', color: '#9E7B6C', lineHeight: 1.5 }}>
+                              For all orders delivered outside LPU campus, only 100% secure Online Payment (UPI, Cards, NetBanking) is supported.
+                            </div>
                           </div>
                         </div>
-                      </label>
+                      )}
                     </div>
                     <div style={{ display: 'flex', gap: '12px', marginTop: '24px', flexWrap: 'wrap' }}>
                       <button onClick={() => setStep(1)} className="btn-secondary">← Back</button>

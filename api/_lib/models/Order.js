@@ -18,6 +18,7 @@ const shippingSchema = new mongoose.Schema({
   state: String,
   zipCode: String,
   notes: String,
+  isLPU: { type: Boolean, default: false },
 });
 
 const orderSchema = new mongoose.Schema({
@@ -25,10 +26,13 @@ const orderSchema = new mongoose.Schema({
   user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
   items: [orderItemSchema],
   shipping: shippingSchema,
+  isLPU: { type: Boolean, default: false },
   subtotal: Number,
   shippingCost: Number,
   total: Number,
   paymentMethod: { type: String, default: 'COD' },
+  razorpayOrderId: { type: String },
+  razorpayPaymentId: { type: String },
   status: {
     type: String,
     enum: ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'],
