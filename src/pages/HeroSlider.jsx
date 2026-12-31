@@ -249,7 +249,7 @@ export default function HeroSlider({ slides = [] }) {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const dynamicSlidesCount = slides ? slides.length : 0;
-  const slidesCount = 2 + dynamicSlidesCount; // 2 hardcoded slides + dynamic slides
+  const slidesCount = 1 + dynamicSlidesCount; // 2 hardcoded slides + dynamic slides
 
   // Auto-play interval
   useEffect(() => {
@@ -517,7 +517,7 @@ export default function HeroSlider({ slides = [] }) {
 
       {/* ═══ DYNAMIC SLIDES ═══ */}
       {slides && slides.map((slide, index) => {
-        const slideIndex = index + 2; // Offset by 2 static slides
+        const slideIndex = index + 1; // Offset by 2 static slides
         
         if (slide.isFullPhoto) {
           return (
