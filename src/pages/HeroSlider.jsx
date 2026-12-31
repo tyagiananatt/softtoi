@@ -487,7 +487,7 @@ export default function HeroSlider({ slides = [] }) {
       </div>
 
       {/* ═══ SLIDE 2: Background Image (Original) ═══ */}
-      <div className={`slide ${currentSlide === 1 ? 'active' : ''}`}>
+      {/*<div className={`slide ${currentSlide === 1 ? 'active' : ''}`}>
         <div
           className="slide-bg-img"
           style={{ backgroundImage: "url('/slider_images/slide2.webp')" }}
@@ -513,7 +513,7 @@ export default function HeroSlider({ slides = [] }) {
             <button className="btn btn-outline">Explore Collection</button>
           </div>
         </div>
-      </div>
+      </div>*/}
 
       {/* ═══ DYNAMIC SLIDES ═══ */}
       {slides && slides.map((slide, index) => {
